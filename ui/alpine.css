@@ -18,7 +18,7 @@ main{width:min(100%,1170px);padding:max(12px,env(safe-area-inset-top)) max(16px,
 main>*{min-width:0}
 header,body.aw-scrolled header{height:auto;min-height:60px;position:relative;z-index:10;gap:8px;margin:0 0 14px;padding:0;background:none;backdrop-filter:none}
 header h1,body.aw-scrolled header h1{font:750 24px/1.12 "Segoe UI",sans-serif;letter-spacing:-1px}
-header .brand-subline{flex-direction:row;gap:10px;flex-wrap:wrap}
+header .brand-subline{flex-direction:column;gap:0}
 header small,header .brand-credit{font:11px/1.6 "Segoe UI";letter-spacing:0;opacity:1}
 header svg{width:42px}
 button,input,select,.linkrow a{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:12px;min-height:44px;font:inherit;padding:6px 12px;max-width:100%}
@@ -68,8 +68,8 @@ header button,header .glass-tool #glassToggle,header #refresh{background:var(--p
 .sr3-heat-scroll{direction:ltr}
 .sr3-heat-grid>small:not(.aw-numeric){position:sticky;left:0;z-index:2;background:var(--bg);direction:rtl}
 #tlStage .tl-hills{display:none}
-#tlStage{background:linear-gradient(120deg,#90cce4,#dceef9);border-radius:16px;height:104px}
-#tlStage.night{background:linear-gradient(120deg,#21324a,#345d82)}
+#tlStage{border-radius:16px;height:104px;color:white}
+
 #tlStage .tl-head{height:100%;padding:16px 24px}
 #tlStage #tlTime{font-weight:500;font-size:36px}
 #tlMetrics.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -180,7 +180,6 @@ footer{padding:15px;line-height:2}
  main{padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
  header{gap:4px;margin:0 0 8px}
  header h1,body.aw-scrolled header h1{font-size:20px}
- header .brand-credit{display:none}
  header>svg{width:34px}
  header button,header #refresh,header .glass-tool #glassToggle{padding:0 7px}
  .summit-tools{display:grid;grid-template-columns:1fr auto;gap:4px}
@@ -328,7 +327,7 @@ body[data-skier-mode=professional] .best-shortcut{display:none}
 #appSky .relief:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 62%,#091e35 98%)}
 [data-app-sky=fog] #appSky .relief{opacity:.23}
 :is([data-app-sky=snow],[data-app-sky=cloud],[data-app-sky=storm],[data-app-sky=rain]) #appSky .relief{opacity:.76}
-#appSky .sky-cloud{background-color:transparent;background-position:center;background-size:100% 100%;background-repeat:no-repeat;border-radius:0;filter:brightness(var(--light));animation:alpine-drift var(--travel) ease-in-out infinite alternate;transition:opacity 1.3s,filter 1.3s;z-index:1;transform:none}
+#appSky .sky-cloud{box-shadow:none;background-color:transparent;background-position:center;background-size:100% 100%;background-repeat:no-repeat;border-radius:0;filter:brightness(var(--light));animation:alpine-drift var(--travel) ease-in-out infinite alternate;transition:opacity 1.3s,filter 1.3s;z-index:1;transform:none}
 #appSky .sky-cloud:before,#appSky .sky-cloud:after,#appSky .sky-sun:after{content:none}
 #appSky .cloud1{width:85%;height:28%;top:-5%;left:30%}
 #appSky .cloud2{width:80%;height:24%;top:39%;left:-24%;animation-delay:-13s}
@@ -355,7 +354,7 @@ body[data-skier-mode=professional] .best-shortcut{display:none}
   @keyframes slope{to{transform:translateY(-4%)}}
  }
 }
-body.page-hidden *,body #appSky.at-rest .sky-cloud.cloud4,#appSky.at-rest *,#tlStage.at-rest *{animation-play-state:paused!important}
+body.page-hidden *,body #appSky.at-rest .sky-cloud.cloud4,body #appSky.at-rest .sky-snow i,#appSky.at-rest *,#tlStage.at-rest *{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){#appSky,#appSky *,body main *{animation:none!important;transition:none!important}}
 /* Glass and full-width outlook */
 body{--panel:rgba(9,30,51,calc(.57 + var(--glass-opacity,1)*.26));--muted:#c5dbe9;--rim:#d4f4ff38}
@@ -383,7 +382,7 @@ header,body.aw-scrolled header,.report-line{padding:6px 10px}
 #overview .hero-top h2{font-weight:650}
 #weatherIcon .wx{width:72px;height:72px;filter:drop-shadow(0 5px 7px #07294752)}
 .wx .cloud path:first-child,.wx .moon{fill:url(#ice-cap);stroke:#deefff;stroke-width:.7}
-.wx .cloud path+path{display:none}
+
 .wx circle{fill:url(#solar);stroke:#ffd56a}
 .wx .sun-rays{stroke:#ffc438;stroke-width:3.6}
 .wx .fall{stroke:#39b0ec;stroke-width:2.6}
@@ -391,7 +390,7 @@ header,body.aw-scrolled header,.report-line{padding:6px 10px}
 #smart-indicators div,#tlMetrics .metric{border:0;background:var(--soft);box-shadow:inset 0 1px var(--line);border-radius:15px;padding:9px 4px}
 #smart-hours button{border-radius:24px;padding:9px 6px;gap:5px}
 #smart-hours button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--accent)}
-#tlStage,#tlStage.night{background:linear-gradient(115deg,#102a48,#38688e);color:white;box-shadow:inset 0 1px #fff5}
+
 #tlStage.night{background:linear-gradient(110deg,#08182b,#243e66)}
 #tlRange{accent-color:var(--accent)}
 .aw-compass{background:radial-gradient(circle,#ecfcff 3%,#4fa5bd 4%,transparent 6% 65%,var(--line) 66%),var(--soft);box-shadow:inset 0 2px 12px #05274a24}
@@ -438,7 +437,7 @@ body:not(.light) #appSky:after{background:linear-gradient(#0720394a,transparent 
  #dailySource{text-align:center}
 }
 @media(max-width:640px){
- #appSky .sky-orb{top:62%!important}
+ #appSky .sky-orb{top:63%!important}
  #appSky .cloud2{top:44%}
  #daily .rank-link{line-height:38px}
  #daily>h3{font-size:14px}
@@ -451,7 +450,7 @@ body:not(.light) #appSky:after{background:linear-gradient(#0720394a,transparent 
 [data-app-windy=true] #appSky .cloud4{animation:alpine-drift 8s linear infinite alternate;opacity:.5}
 [data-app-sky=clear][data-app-windy=true] #appSky .cloud4{height:6%;opacity:.4;animation-play-state:running!important}
 #appSky .sky-snow i:nth-child(3n){box-shadow:4vw 13vh 0 #fff9,-7vw 33vh 0 #fff9}
-#appSky .sky-snow i:nth-child(odd){box-shadow:6vw -26vh 1px #fff9,-5vw 27vh 1px #fff9,9vw 10vh 0 #fffd}
+
 #appSky .sky-snow i:nth-child(5n){box-shadow:8vw 22vh 3px #fffa}
 #appSky .sky-fog{transition:opacity 1.1s}
 body:not([data-app-sky=snow]):not(.day-flurries) #appSky .sky-snow i,body:not([data-app-sky=rain]):not([data-app-sky=storm]) #appSky .sky-rain i{animation:none}
@@ -476,3 +475,122 @@ body.day-flurries:not([data-app-sky=snow]) #appSky[data-hourly] .sky-snow{opacit
 body.day-flurries:not([data-app-sky=snow]) #appSky[data-hourly] .sky-snow i{animation:none}
 body.day-flurries[data-app-sky=snow] #appSky[data-hourly] .sky-snow{opacity:1}
 body.day-flurries[data-app-sky=snow] #appSky[data-hourly] .sky-snow i:nth-child(-n+20){display:block}
+/* Alpine glass · fixed branding and controls */
+header,body.aw-scrolled header{padding:9px 14px;min-height:78px;margin-bottom:9px}
+header .grow{min-width:0}
+header .brand-subline{line-height:1.32;direction:ltr}
+header #snowradar-version{font-size:11px;line-height:1.4;font-variant-numeric:tabular-nums}
+header .brand-credit{display:block;color:var(--text);font:500 12px/1.35 "Segoe UI",sans-serif}
+header>svg{width:46px;flex-shrink:0}
+header button,header .glass-tool #glassToggle,header #refresh{background:var(--soft);border:none;box-shadow:inset 0 1px var(--rim)}
+header #theme{font-size:13px;font-weight:600}
+header .brand-credit{white-space:normal;text-align:left}
+.summit-tools{border-radius:20px 20px 0 0;padding:7px 10px}
+.report-line{margin:0 0 10px;padding:4px 10px 7px;border-radius:0 0 20px 20px;box-shadow:inset 0 1px var(--line)}
+#elevChoices button[aria-pressed=true],.smart-toolbar button[aria-pressed=true]{background-image:linear-gradient(155deg,#fff2,transparent);box-shadow:inset 0 1px #fff3,0 2px 6px #001c301a}
+#days .day{box-shadow:none;background:linear-gradient(160deg,var(--soft),transparent);padding:9px!important;border-radius:16px}
+#days .day.active{background:linear-gradient(135deg,#7ce8ef2e,transparent),var(--surface);box-shadow:inset 0 0 0 1.5px var(--accent)}
+#days .day small:first-child{font-size:13px}
+#days .day .day-description{color:var(--muted)}
+#days .day b{font-weight:650;font-size:15px;letter-spacing:-.25px}
+#days .day .aw-range{height:4px;margin:2px 0 5px}
+#days .aw-range i{background:linear-gradient(90deg,#3898f1,#70dbde 53%,#ffb562)}
+#days .day .snow-volume{background:linear-gradient(to right,#42b3ed36 var(--amount),var(--soft) var(--amount));font-weight:600}
+#days .day small:last-child{line-height:1.55}
+#overview .hero-top{background:linear-gradient(270deg,#051d37db,transparent 76%),linear-gradient(0deg,#081f3a99,transparent 58%)}
+#overview .hero-top #dateLabel{background:#0d2b46aa;border:0}
+#overview .hero-top h2{font-size:clamp(25px,3vw,39px);line-height:1.35}
+#overview .hero-readout #temperature{font-variant-numeric:tabular-nums;font-weight:500}
+#overview .highlights{padding-inline:13px}
+#smart-indicators div,#tlMetrics .metric{background:linear-gradient(145deg,var(--soft),transparent);box-shadow:inset 0 1px var(--rim);border-radius:16px}
+#smart-indicators .sr-reading{font-weight:650}
+#smart-indicators small,#tlMetrics small{font-weight:500}
+.sr-reading{font-variant-numeric:tabular-nums}
+#days .day .wx,#smart-hours .wx,#tlIcon .wx{filter:drop-shadow(0 2px 2px #0e345532)}
+.wx .cloud path+path{display:block;stroke:#e6fbff;stroke-width:1;opacity:.5}
+.wx .sun-rays{stroke:#ffc039;stroke-width:3}
+.wx.snow .fall{stroke:#69caff;stroke-width:2.7}
+body.light .wx.snow .fall{stroke:#1686c4}
+.wx.fog .fogline{stroke:currentColor;opacity:.72}
+#appSky .relief{filter:brightness(var(--light)) saturate(.88)}
+[data-app-phase=night] #appSky{--light:.43}
+:is([data-app-phase=dawn],[data-app-phase=dusk]) #appSky .relief{filter:brightness(.91) sepia(.35) saturate(1.34)}
+#appSky .cloud2{height:19%;top:38%;width:73%}
+#appSky .cloud3{height:26%;top:32%;left:29%;width:91%}
+#appSky .cloud4{left:-15%;width:115%;top:61%;height:23%;opacity:.18}
+#appSky .sky-fog .fogband{background:radial-gradient(ellipse at 38% 50%,#dae8f7ab,transparent 69%)}
+[data-app-sky=fog] #appSky .cloud4{opacity:.79}
+[data-app-sky=snow] #appSky .cloud4{opacity:.45}
+[data-app-phase=night] #appSky .sky-fog .fogband{opacity:.24}
+#appSky .sky-moon{width:40px;height:40px;background:radial-gradient(circle at 30% 20%,white 4%,#e0eeff 42%,#9fb5cf 81%,#708daa);box-shadow:0 0 14px #c1e1ff80,0 0 70px 20px #97caff45}
+#appSky .sky-snow i:nth-child(odd){box-shadow:6vw -26vh 1px #fffa,-5vw 27vh 1px #fffc,9vw 10vh 0 #fffd}
+#appSky .sky-snow i:nth-child(3n){box-shadow:4vw 13vh 0 #fffa,-7vw 33vh 0 #fffb,13vw -29vh 0 #fff8,19vw 9vh 0 #fffe}
+#appSky .sky-snow i:nth-child(5n){width:5px;height:5px;box-shadow:8vw 22vh 2px #fffd,-9vw -38vh 2px #fff9}
+#appSky .sky-snow i{animation-name:alpine-fall}
+@keyframes alpine-fall{0%{transform:translate3d(0,0,0)}50%{transform:translate3d(calc(11px + var(--drift)*.5),57vh,0)}100%{transform:translate3d(var(--drift),115vh,0)}}
+/* Instrument surfaces */
+#tlStage{background:radial-gradient(ellipse at 16% -35%,#9bdffa99,transparent 68%),linear-gradient(125deg,#2c7098,#133457 75%);box-shadow:inset 0 1px #fff6,inset 0 -12px 30px #0c264520}
+#tlStage.night{background:radial-gradient(ellipse at top left,#445b93,transparent 68%),#0a1e39}
+#tlStage.fog{background:linear-gradient(130deg,#7693a6,#293f54)}
+#tlStage #tlTime{font-weight:550;letter-spacing:-.8px;font-variant-numeric:tabular-nums}
+#tlRange,#glassRange{accent-color:var(--accent);height:32px;cursor:pointer}
+#tlPrev,#tlNext,#tlPlay{border:0;border-radius:50%;min-width:44px;background:var(--soft);box-shadow:inset 0 1px var(--rim);font-size:16px}
+#sr3Heat .sr3-heat-grid button{font:600 12px/1.3 "Segoe UI",Tahoma,sans-serif;box-shadow:inset 0 1px #fff3;border-radius:9px;font-variant-numeric:tabular-nums}
+#sr3Heat .sr3-heat-grid small{font-size:11px}
+#sr3Heat .sr3-heat-grid small:first-child,#sr3Heat .sr3-heat-grid small:nth-child(25n+1){border-radius:9px;background:var(--surface)}
+#sr3Heat .sr3-heat-grid .sr4-ski{font-size:10px}
+#sr3Line svg{background:linear-gradient(0deg,var(--soft),transparent 90%)}
+#sr3Line svg line{stroke-dasharray:3 5}
+#sr3Line svg text{font-weight:600}
+#sr3Line svg circle[r="4"]{stroke:var(--surface);stroke-width:3;r:8}
+#sr3Line .sr3-chart-days button,#chartTabs button{border:0;background:var(--soft)}
+#sr3Line .sr3-chart-days button[aria-pressed=true],#chartTabs button.active{background:var(--accent);color:var(--bg);font-weight:600}
+.aw-compass{background:radial-gradient(circle,var(--surface) 3%,var(--accent) 4%,transparent 6% 62%,var(--line) 63%,transparent 64%),linear-gradient(145deg,var(--surface),var(--soft));box-shadow:inset 0 2px 8px #08183133,0 1px var(--rim)}
+.aw-compass .aw-needle{width:4px;left:calc(50% - 2px);border-radius:50%;background:linear-gradient(#ff834c 50%,#6bb8df 50%)}
+.aw-compass .aw-needle:before{left:-3px}
+.aw-compass .aw-needle:after{content:'';position:absolute;top:calc(50% - 4px);left:-2px;width:8px;height:8px;background:var(--surface);box-shadow:0 0 0 2px var(--accent);border-radius:50%}
+.aw-snow-row .aw-snow-track{height:12px;background:var(--line);border-radius:20px}
+.aw-snow-row .aw-snow-track i{background:linear-gradient(180deg,#ffffff4d,transparent 44%),linear-gradient(90deg,#187bd0,#27bfdf 70%,#8df1ec)}
+.sr3-bottom{border:0;border-radius:26px;box-shadow:inset 0 1px var(--rim),0 6px 26px #00163438}
+.sr3-bottom a{font-size:11px;gap:4px}
+.sr3-bottom a[data-current]{background:var(--surface);font-weight:650}
+.sr3-bottom .sr-icon,.sr3-bottom .sr-icon svg{width:22px;height:22px}
+.sr3-bottom .sr-icon svg{stroke-width:1.75}
+@media(min-width:901px){
+ .summit-tools{padding-inline:14px}
+ #daily{padding:10px 16px}
+ #days{gap:9px}
+ #overview .hero-top{padding:26px 34px}
+}
+@media(max-width:640px){
+ header,body.aw-scrolled header{gap:4px;padding:7px 6px;min-height:74px}
+ header>svg{width:32px}
+ header .brand-credit{font-size:10.5px;letter-spacing:-.15px}
+ header #snowradar-version{font-size:10.5px;line-height:1.55}
+ .summit-tools{padding:5px 7px}
+ .report-line{padding:2px 6px 4px}
+ #days .day{flex-basis:141px;padding:7px!important}
+ #appSky .sky-moon{height:29px;width:29px}
+ #appSky .cloud2{top:45%;height:17%}
+ #overview .hero-top{padding:16px}
+}
+@media(max-width:365px){
+ header,body.aw-scrolled header{gap:2px;padding:6px 4px}
+ header .brand-credit{font-size:10px;letter-spacing:-.25px;margin-left:-28px;margin-top:3px}
+ header>svg{width:26px;transform:translateY(-9px)}
+ header #theme{font-size:11px;padding-inline:3px}
+ header h1,body.aw-scrolled header h1{font-size:18px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .sr3-bottom a,.sr3-bottom svg,#chartTabs button,#tlPlay,#tlNext,#tlPrev{transition:transform .18s ease,background-color .2s ease}
+ .sr3-bottom a[data-current] svg{transform:translateY(-1px)}
+ .sr3-bottom a:active,#chartTabs button:active,#tlPlay:active,#tlNext:active,#tlPrev:active{transform:scale(.94)}
+}
+
+@supports (d:path("M0 0h1")){
+ .wx .cloud path+path{d:path("M9 32Q10 25 17 25Q23 7 37 15Q30 14 26 19Q20 21 19 29Q14 26 9 32Z");fill:#fff;stroke:none;opacity:.73}
+}
+.sr3-bottom .rank-star{display:grid;place-items:center}
+.sr3-bottom .rank-star svg{width:21px;height:21px}
+#overview .hero-top .grow #locmeta{text-shadow:0 1px 5px #071a2b}
+@media(min-width:366px) and (max-width:385px){header .brand-credit{font-size:10px}}
