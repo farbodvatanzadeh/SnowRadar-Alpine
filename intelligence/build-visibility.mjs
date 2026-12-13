@@ -2,7 +2,7 @@ import fs from 'node:fs';
 const file=new URL('../index.html',import.meta.url),read=n=>fs.readFileSync(new URL(n,import.meta.url),'utf8');let html=fs.readFileSync(file,'utf8');
 for(const name of ['style','section','script'])html=html.replace(new RegExp('<!-- srv-'+name+'-start -->[\\s\\S]*?<!-- srv-'+name+'-end -->','g'),'');
 const wrap=(name,text)=>'<!-- srv-'+name+'-start -->'+text+'<!-- srv-'+name+'-end -->';
-html=html.replace('</head>',wrap('style','<style>'+read('visibility.css')+'\n'+read('smart-skier.css')+'\n'+read('numeric-display.css')+'</style>')+'</head>');
+html=html.replace('</head>',wrap('style','<style>'+read('visibility.css')+'\n'+read('smart-skier.css')+'\n'+read('numeric-display.css')+'\n'+read('../ui/alpine.css')+'</style>')+'</head>');
 const anchor='<!-- sri-section-start -->';if(!html.includes(anchor))throw Error('Footer anchor missing');html=html.replace(anchor,wrap('section',read('smart-skier.html')+read('visibility-card.html'))+anchor);
 html=html.replace('SnowRadar Intelligence 1.0</span>','SnowRadar Intelligence 1.1</span>');
 const report=JSON.stringify(JSON.parse(read('operational-reports.json'))).replaceAll('<','\\u003c');
@@ -23,4 +23,4 @@ function excludedFromWindow(h,i){const at=(i,k)=>h?.[k]?.[i];return ${windowRule
 function productionQuality(data,day){const h=data?.hourly,ii=dataDays(data)[day]||[],s=summary(data,day),at=(i,k)=>h?.[k]?.[i];${setup};return ${quality[1]}}
 ${read('smart-skier.js')}
 })();`;
-html=html.replace('<script id="snowradar-updater">',wrap('script','<script type="application/x-snowradar" id="snowradar-visibility-ui">'+source+'</script><script type="application/x-snowradar" id="snowradar-visibility-layout">'+read('visibility-layout.js')+'\n'+smart+'\n'+numeric+'\n'+dailyPresentation+'</script>')+'<script id="snowradar-updater">');fs.writeFileSync(file,html);console.log('Integrated read-only Visibility 1.1 overlay. Run prepare-release with a NEW build.');
+html=html.replace('<script id="snowradar-updater">',wrap('script','<script type="application/x-snowradar" id="snowradar-visibility-ui">'+source+'</script><script type="application/x-snowradar" id="snowradar-visibility-layout">'+read('visibility-layout.js')+'\n'+smart+'\n'+numeric+'\n'+dailyPresentation+'\n'+read('../ui/alpine.js')+'\n'+read('../ui/range.js')+'</script>')+'<script id="snowradar-updater">');fs.writeFileSync(file,html);console.log('Integrated read-only Visibility 1.1 overlay. Run prepare-release with a NEW build.');

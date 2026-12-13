@@ -1,0 +1,328 @@
+/* SnowRadar 2 · alpine field guide */
+body {
+ --bg:#081520;--text:#f2f8fc;--muted:#a9c1cf;--accent:#72ded8;--good:#81dfbb;--warn:#ffd08c;
+ --line:#9ac8de26;--soft:#74c9ec12;--surface:#203446;--surface2:#88bfdf13;
+ --panel:rgba(20,40,56,calc(.72 + var(--glass-opacity,1)*.18));
+ --aw-soft:141,207,239;--aw-ink:180,224,255;--ring:var(--line);--gridline:var(--line);
+ background:radial-gradient(ellipse 75% 640px at 85% 0,#17364b,transparent),var(--bg);
+ font:14px/1.7 "Segoe UI",Tahoma,sans-serif;
+}
+body.light {
+ --bg:#edf3f6;--text:#102d40;--muted:#47657a;--accent:#006e72;--good:#166952;--warn:#894511;
+ --line:#214e6924;--soft:#1465820c;--surface:#e4eff4;--surface2:#2769860c;
+ --panel:rgba(255,255,255,calc(.64 + var(--glass-opacity,1)*.22));
+ background:radial-gradient(ellipse 80% 620px at 86% 0,#cce4ee,transparent),var(--bg);
+}
+html{scroll-padding-top:14px;scroll-padding-bottom:100px}
+main{width:min(100%,1170px);padding:max(12px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) calc(112px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+main>*{min-width:0}
+header,body.aw-scrolled header{height:auto;min-height:60px;position:relative;z-index:10;gap:8px;margin:0 0 14px;padding:0;background:none;backdrop-filter:none}
+header h1,body.aw-scrolled header h1{font:750 24px/1.12 "Segoe UI",sans-serif;letter-spacing:-1px}
+header .brand-subline{flex-direction:row;gap:10px;flex-wrap:wrap}
+header small,header .brand-credit{font:11px/1.6 "Segoe UI";letter-spacing:0;opacity:1}
+header svg{width:42px}
+button,input,select,.linkrow a{background:var(--surface2);color:var(--text);border:1px solid var(--line);border-radius:12px;min-height:44px;font:inherit;padding:6px 12px;max-width:100%}
+button,select{cursor:pointer}
+select option{background:var(--bg);color:var(--text)}
+button:focus-visible,summary:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+header button,header .glass-tool #glassToggle,header #refresh{background:var(--panel);color:var(--text);border:1px solid var(--line);min-width:44px;height:44px;border-radius:50px;padding:0 12px}
+#refresh{font-size:0}#refresh svg,#glassToggle svg{width:19px;height:19px}
+#glassPop{background:var(--bg)!important;z-index:20}
+.summit-tools,.report-line,.smart-toolbar,.highlights,.panel>h3,.sr-fold-details>summary,.deck-title{display:flex;align-items:center;gap:10px}
+.summit-tools{background:var(--panel);border-radius:18px;padding:6px}
+#resort{width:24%;font-size:16px;font-weight:650;background:transparent;border:0}
+#elevChoices{flex:2;gap:4px}
+#elevChoices button{display:flex;align-items:center;justify-content:center;gap:6px;border:0;background:transparent;box-shadow:none}
+#elevChoices button[aria-pressed=true],.smart-toolbar button[aria-pressed=true],.sr3-modes button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+#elevChoices button[aria-pressed=true] small{color:inherit}
+#elevChoices b{font:600 15px "Segoe UI"}
+#elevChoices .sr3-elev{color:inherit;width:22px;height:20px}
+.options-toggle{font-size:13px}
+.report-line{justify-content:space-between;margin:9px 0}
+#status{font-size:12px}
+.smart-toolbar [role=group]{padding:0;background:none;gap:3px}
+.smart-toolbar button{min-height:40px;padding:6px 14px;font-size:13px;border-radius:12px}
+.control-deck,.panel,body.sr3-compact .panel{border:0;background:var(--panel);border-radius:22px;padding:18px;margin:14px 0;box-shadow:0 5px 25px #031a3010;backdrop-filter:none}
+.toolbar{position:static;background:none}
+.panel h3,.deck-title,.panel>details>summary{font-size:16px;font-weight:650;line-height:1.55;margin:0;min-height:44px;cursor:pointer}
+.panel h3:not(:last-child),details[open]>summary{margin-bottom:10px}
+.panel h3 small{font-size:11px;font-weight:400;margin-inline-start:auto}
+.sr-fold-button,.sr-icon{padding:0;background:none;border:none;box-shadow:none;color:var(--accent);min-height:32px}
+.sr-fold-button{min-height:44px;min-width:44px}
+.sr-detail-indicator{margin-inline-start:auto}
+.outlook{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(355px,1fr);gap:16px;align-items:start}
+.primary-column{min-width:0}
+.outlook .panel{margin:0;min-width:0}
+#overview{padding:0;border:0}
+#overview:before,.hero-kicker,#smart-place,.sky-ridge,.sky-flash{display:none}
+#overview .sr-overview-title{font-size:14px;padding:4px 14px;margin:0;min-height:48px}
+.confidence-tag,.guide-time{margin-inline-start:auto;color:var(--accent);font-size:13px;font-weight:600}
+#overview .hero-top{position:relative;isolation:isolate;overflow:hidden;padding:24px;min-height:258px;display:flex;flex-direction:column;justify-content:space-between;color:white;background:#295777}
+.app-sky{position:absolute;z-index:-1}
+.app-sky canvas{position:absolute;width:100%;height:100%;inset:0;z-index:2;pointer-events:none}
+body[data-app-phase=night] canvas{filter:brightness(.5) saturate(.8)}
+#appSky:after,body.light #appSky:after{content:'';position:absolute;inset:0;z-index:6;background:linear-gradient(270deg,#08233edb,transparent 78%),linear-gradient(0deg,#082438d6,transparent 55%);opacity:1}
+#appSky .sky-cloud{animation:none;z-index:1;transform:scaleY(.38);filter:blur(12px);max-width:65%}
+#appSky .sky-stars i,.wx *{animation:none!important}
+#appSky .sky-rain i:nth-child(n+16),#appSky .sky-snow i:nth-child(n+19){display:none}
+body:not([data-app-sky="fog"]) #appSky .fogband{animation:none}
+#appSky.resting .sky-snow i,#appSky.resting .sky-rain i{display:none}
+.report-age{font-size:12px;border:0;background:none;color:var(--muted)}
+.report-age:before{content:'';display:inline-block;width:7px;height:7px;background:var(--accent);border-radius:50%;margin-inline-end:7px}
+#overview #smart-title{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;font-size:16px;color:var(--accent);margin:0 0 4px;line-height:1.55}
+#smart-title .sr-reading{font-weight:650;font-size:19px}
+#smart-hours .wx{width:26px;height:26px}
+#smart-hours button{min-height:65px}
+.sr3-heat-scroll{direction:ltr}
+.sr3-heat-grid>small:not(.aw-numeric){position:sticky;left:0;z-index:2;background:var(--bg);direction:rtl}
+#tlStage .tl-hills{display:none}
+#tlStage{background:linear-gradient(120deg,#90cce4,#dceef9);border-radius:16px;height:104px}
+#tlStage.night{background:linear-gradient(120deg,#21324a,#345d82)}
+#tlStage .tl-head{height:100%;padding:16px 24px}
+#tlStage #tlTime{font-weight:500;font-size:36px}
+#tlMetrics.grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+#tlMetrics .metric .risk-jump{white-space:normal;line-height:1.55;padding:4px}
+#tlMetrics .metric{padding:9px}
+#tlMetrics .metric b{font-size:15px}
+#tlMetrics .metric small{font-size:12px}
+#tlMetrics .metric .sr-reading{font-size:1em}
+#tlMetrics .metric .sr-reading-unit{font-size:.76em}
+#tlMetrics .metric .risk-jump[data-level=no_signal]{background:none;border:0;min-height:0;font-size:11px}
+#days .day .wx{filter:drop-shadow(0 1px 2px #0f375333)}
+#daily .day>.muted{direction:rtl}
+#elevChoices .sr3-elev svg{width:21px;height:21px}
+#elevChoices .sr3-elev:after{display:none}
+#elevChoices button{gap:7px!important}
+#days .day small:last-child{font-family:inherit}
+#glassPop{width:min(235px,72vw);left:auto;right:-60px;direction:rtl}
+#overview #temperature{font-size:clamp(23px,6.6vw,42px)!important;letter-spacing:0}
+#overview .hero-top .row{flex-wrap:nowrap}
+#overview .hero-top .hero-readout{align-items:flex-end}
+#overview #locmeta{font-size:12px}
+@media(max-width:375px){
+ #tlMetrics.grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #elevChoices button{gap:3px!important}
+ #overview #temperature{font-size:6.5vw!important}
+ #overview .hero-top .hero-readout{gap:3px}
+ #dateLabel{padding:3px 6px}
+ #overview .sr-overview-title{flex-wrap:wrap}
+}
+
+.app-sky .sky-sun,.app-sky .sky-moon{left:10%!important;top:8%!important;width:42px;height:42px}
+.app-sky.resting *,body.page-hidden *,body .day .wx *{animation-play-state:paused!important}
+.hero-top h2{font-size:32px;line-height:1.3;margin:0;letter-spacing:0}
+#locmeta,#dateLabel,#condition,.hero-top .sr-reading-unit{color:#f3faff;opacity:1}
+#dateLabel{background:#0b294985;border:1px solid #fff4;border-radius:30px;font-size:12px;padding:4px 12px}
+#condition{font-size:13px;line-height:1.7}
+.hero-readout{direction:rtl;justify-content:space-between;align-items:center;margin-top:24px}
+#temperature{display:block;font:400 clamp(29px,3.2vw,45px)/1.35 "Segoe UI";text-align:right}
+#temperature .sr-reading-unit{font-size:.52em}
+.highlights{padding:16px 10px 6px;flex-direction:column}
+#smart-indicators{width:100%;grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+#smart-indicators div{padding:4px 6px;background:none;border-radius:0;text-align:center;align-content:start;gap:5px}
+#smart-indicators div+div{border-inline-start:1px solid var(--line)}
+#smart-indicators strong{font-size:14px;font-weight:550}
+#smart-indicators .sr-reading{font-size:20px}
+#smart-indicators small{font-size:13px}
+#smart-warnings:empty{display:none}
+#smart-warnings button{color:var(--warn);background:#ffa14412;font-size:13px}
+.day-data{margin:4px 16px 0;border-top:1px solid var(--line)}
+.day-data summary{color:var(--muted);font-size:13px;line-height:44px;text-align:center}
+#smart-skier{margin-top:14px}
+#smart-skier h2{font-size:19px;color:var(--accent);margin:0}
+#smart-skier p{margin:5px 0 12px;font-size:14px}
+#smart-hours button{border-radius:10px;background:var(--surface2);gap:4px;font-size:16px}
+#smart-hours bdi{font-size:13px}
+#smart-hours button[aria-pressed=true]{background:var(--accent);color:var(--bg)}
+#smart-skier .smart-foot{margin-top:14px}
+#smart-skier summary{min-height:40px;line-height:2}
+#smart-skier table{font-size:14px}
+#smart-compare{overflow:auto}
+#smart-compare table{table-layout:auto}
+#daily{padding:14px}
+#daily>h3{flex-wrap:wrap;gap:5px}
+#dailySource{display:block;font-size:11px;flex-basis:100%}
+#days{display:flex;flex-direction:column;gap:2px;padding:0;max-height:720px;overflow:auto;scrollbar-width:thin}
+#days .day{display:grid;flex:none;width:100%;min-width:0;min-height:0!important;grid-template-columns:40px minmax(0,1fr) max-content;gap:3px 8px!important;align-items:center;justify-items:start;padding:13px 10px!important;border:0;border-radius:14px;background:none;text-align:right}
+#days .day.active{background:var(--surface);box-shadow:inset -3px 0 var(--accent)}
+#days .day .wx{grid-area:1/1/3/2;width:38px;height:38px}
+#days .day small:first-child{grid-area:1/2;font-size:14px;font-weight:600;color:var(--text)}
+#days .day .day-description{grid-area:2/2;max-width:none;max-inline-size:none;font-size:12px}
+#days .day b{grid-area:1/3;font-size:14px;font-weight:550;direction:ltr}
+#days .day .aw-range{grid-area:2/3;width:100%;height:5px;background:var(--line)}
+#days .day small:nth-last-child(2){grid-area:3/3;color:var(--accent);font-size:13px}
+#days .day small:last-child{grid-area:3/2;font-size:10px;white-space:normal;width:auto}
+.grid,#overview .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(140px,100%),1fr));gap:7px}
+.metric,.sourcecard,.sri-stat,.srv-metric,.sr3-gauge{background:var(--surface2);border:0;border-radius:14px;padding:13px;min-width:0}
+.metric b,.metric small{display:block}
+.metric b{font-weight:550;font-size:17px}
+.metric small,.sub,.sr3 small{font-size:13px;color:var(--muted)}
+.tabs,.row{flex-wrap:wrap}
+#periods,#compact16,.sr-scroll,.scroll,.sri-scroll,#periodTable{overflow-x:auto}
+#periodTable table{min-width:425px}
+#sr3Line svg{max-height:250px}
+#sr3Line,#sr3Heat,#sr3Compare,.aw-wind{background:none;border:0;padding:10px 0}
+#sr3Gauges{grid-template-columns:repeat(auto-fit,minmax(132px,1fr))}
+.sr3-gauge b{font-size:17px}
+.sr3-ring{width:54px;height:54px}
+#ranking .rankrow{display:flex;align-items:center;gap:14px;padding:10px 0;background:none;border:0;border-bottom:1px solid var(--line)}
+.score{color:var(--accent);direction:ltr;font-size:18px}
+.sri details,.srv details details,.more-models,.rank-details{border:0;border-top:1px solid var(--line);border-radius:0;padding:12px 0;margin-top:10px}
+details summary{min-height:40px}
+.sr3-bottom{width:min(650px,calc(100% - 24px));padding:5px;border-radius:24px;background:var(--panel);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);bottom:calc(10px + env(safe-area-inset-bottom));box-shadow:0 6px 32px #05172638}
+.sr3-bottom a{min-width:0;min-height:52px;font-size:12px;border-radius:18px}
+.sr3-bottom a[data-current]{color:var(--accent);background:var(--surface)}
+.sr3-bottom .sr-icon{width:20px;min-height:20px;height:20px}
+footer{padding:15px;line-height:2}
+@media(max-width:900px){
+ .outlook{display:flex;flex-direction:column;gap:12px}
+ .primary-column,#daily{width:100%}
+ #days{flex-direction:row;overflow-x:auto;scroll-snap-type:x proximity}
+ #days .day{width:max-content;min-width:145px;grid-template-columns:1fr;justify-items:center;text-align:center;scroll-snap-align:start}
+ #days .day>:is(small,b,.aw-range,.wx){grid-area:auto!important}
+ #days .day .day-description{max-inline-size:17ch;min-height:33px}
+ .report-line{flex-wrap:wrap;gap:2px}
+ #status{font-size:11px}
+}
+@media(max-width:640px){
+ main{padding-inline:max(10px,env(safe-area-inset-left)) max(10px,env(safe-area-inset-right))}
+ header{gap:4px;margin:0 0 8px}
+ header h1,body.aw-scrolled header h1{font-size:20px}
+ header .brand-credit{display:none}
+ header>svg{width:34px}
+ header button,header #refresh,header .glass-tool #glassToggle{padding:0 7px}
+ .summit-tools{display:grid;grid-template-columns:1fr auto;gap:4px}
+ #resort{width:100%}
+ #elevChoices{grid-area:2/1/3/-1}
+ #elevChoices button{flex-wrap:wrap;gap:2px}
+ #elevChoices b{font-size:13px}
+ #elevChoices .sr3-elev{display:none}
+ #overview .hero-top{padding:14px;min-height:214px}
+ #overview .sr-overview-title{font-size:12px;padding:2px 8px;gap:4px}
+ .confidence-tag{font-size:11px}
+ .hero-top h2{font-size:25px}
+ #condition{font-size:12px}
+ #temperature{font-size:clamp(21px,6.6vw,32px)}
+ #weatherIcon .wx{width:44px;height:44px}
+ .highlights{padding:10px 4px 5px}
+ #smart-indicators{grid-template-columns:1fr 1fr;row-gap:8px}
+ #smart-indicators div:nth-child(3){border:0}
+ #smart-indicators div{gap:0}
+ #smart-indicators .sr-reading{font-size:18px}
+ .panel,.control-deck{padding:13px}
+ .grid,#overview .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .metric{padding:10px}
+ .metric b{font-size:15px}
+ .sr3-bottom a{font-size:11px}
+ .sr3-bottom a[href="#compare"],.sr3-bottom a[href="#uvPanel"]{display:none}
+ .model{grid-template-columns:minmax(70px,1fr) 1fr 55px 64px;gap:4px}
+ #displayModel{min-width:0;width:100%;flex-basis:100%}
+ input,select{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+#overview .hero-top .hero-readout{align-items:center}
+#appSky .sky-sun,#appSky .sky-moon{left:32%!important;top:10%!important;width:32px;height:32px}
+#overview .hero-top{padding-block:20px}
+#overview #weatherIcon{display:grid;place-items:center}
+#overview #smart-title{font-size:15px}
+#days .day .snow-volume{background:linear-gradient(to right,#42b3ed42 var(--amount),transparent var(--amount));width:100%;border-radius:5px;padding:1px 5px;text-align:left;direction:ltr}
+#dailySource{order:3}
+.rank-link{margin-inline-start:auto;text-decoration:none;color:var(--accent);font-size:13px;font-weight:600;line-height:44px}
+.fresh-key,#smart-skier .hours-key{display:block;color:var(--muted);font:12px/1.8 "Segoe UI",Tahoma;margin-top:8px}
+#smart-hours [data-state=missing]{background-image:repeating-linear-gradient(45deg,transparent 0 4px,var(--line) 4px 6px)}
+.forecast-drawer{display:flex;align-items:center;flex-wrap:wrap;gap:8px;flex:1}
+#forecast-options .toolbar select{max-width:100%}
+#forecast-options #displayModel{min-width:0;flex:auto}
+#forecast-options .deck-title{justify-content:space-between;flex-wrap:wrap}
+#forecast-options .deck-note{color:var(--muted);font-size:12px}
+#smart-skier .smart-foot summary{font-weight:500}
+#smart-skier .smart-foot{gap:4px}
+#smart-skier #smart-hours .wx{width:26px;height:26px}
+#metrics .metric b,#skiProBody .metric b{font-size:16px!important;white-space:normal;overflow-wrap:anywhere}
+#smart-skier .smart-foot,#smart-skier .smart-foot summary{font-size:13px}
+#status{overflow-wrap:anywhere}
+#sr3Compare .sr3-model b{font-size:13px}
+#sr3Compare .sr3-model{grid-template-columns:75px minmax(0,1fr) 82px}
+#overview .day-data .metric small:not([data-wind-label]){font-size:13px}
+#overview .day-data .metric{display:flex;flex-direction:column;justify-content:center}
+#overview .day-data .metric b{display:block}
+#overview .day-data .metric .risk-jump{margin-top:5px}
+#overview .hero-top .row .grow{min-width:0}
+#smart-skier .guide-time[hidden]{display:none}
+#smart-skier .sr-detail-indicator{margin-inline-start:auto}
+body.sr3-compact .outlook .panel{margin:0}
+body.sr3-compact #smart-skier{margin-top:10px}
+#overview.sr-folded .hero-top{display:none!important}
+#smart-skier .smart-foot details[open]{width:100%}
+@media(max-width:640px){
+ #overview .hero-top{min-height:196px}
+ #overview .hero-top .hero-readout{margin-top:16px}
+ #smart-skier .smart-foot{flex-wrap:wrap}
+ #smart-skier #smart-hours{padding-bottom:4px}
+ #smart-skier .smart-foot summary{font-size:12px}
+ .sr3-bottom{width:calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right))}
+ .report-line{margin:5px 0}
+ #days .day .snow-volume{text-align:center}
+ #overview #smart-title .sr-reading{font-size:17px}
+ #overview .hero-top .row{gap:6px}
+ #overview #temperature{font-size:clamp(20px,6.6vw,32px)!important}
+}
+
+.highlights{position:relative;min-height:110px}
+.highlights .sr4-skeleton{inset:0;align-content:center;background:var(--panel)}
+.highlights .sr4-skeleton>div{height:65px}
+.rank-star{font:24px/21px "Segoe UI Symbol",sans-serif}
+body[data-skier-mode=professional] .best-shortcut{display:none}
+#overview .day-data .aw-wind{padding:10px}
+#overview .day-data .aw-wind small{font-size:13px}
+#overview .day-data .aw-wind .aw-numeric{font-size:16px}
+#sr3Gauges .sr3-segments span{font-size:11px}
+#overview .day-data .metric small{overflow-wrap:anywhere}
+#smart-skier summary,#srv-title,.sri>details>summary{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#smart-skier summary{cursor:pointer}
+#smart-skier summary:not(#smart-heading)::before{content:'⌄';color:var(--accent)}
+#smart-skier details[open]>summary:not(#smart-heading)::before{transform:rotate(180deg)}
+#smart-skier summary::-webkit-details-marker{display:none}
+#smart-skier .smart-foot>details{min-width:0}
+#smart-skier #smart-time{overflow-wrap:anywhere}
+#srv-title small{font-size:11px}
+.sr3-bottom a:focus-visible{outline-offset:0}
+.sr3-bottom a[href="#uvPanel"]{direction:ltr}
+#overview .hero-top .hero-readout .grow{flex:1}
+body.page-hidden .app-sky *{animation-play-state:paused!important}
+@media(max-width:640px){
+ .highlights{min-height:154px}
+ .sr3-bottom a{min-height:48px}
+ #smart-skier .smart-foot summary{line-height:1.55}
+}
+
+#sr3Line svg text{font-size:15px}
+#sr3Line .sr3-chart-days button{font-size:13px}
+#sr3Line .sr3-chart-days [aria-pressed=true]{color:var(--accent);border-color:var(--accent)}
+#sr3Line svg circle{stroke:var(--panel);stroke-width:1}
+#sr3Line svg path{stroke-width:3}
+#sr3Line svg circle[r="4"]{r:6;fill:var(--accent)}
+#srv-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}
+#srv-metrics .srv-metric{display:flex;flex-direction:column;justify-content:space-between;font-size:16px;padding:10px}
+#srv-metrics .srv-metric small{font-size:12px}
+#srv-metrics .srv-metric strong{margin-top:5px}
+#srv-warning{background:var(--surface2);padding:10px;border-radius:8px}
+#sri-stats .sri-stat{padding:14px}
+.sri select,.sri button,.srv select{font-size:16px;color:var(--text);background:var(--surface)}
+.srv p,.sri p{font-size:14px}
+.srv table,.sri table{font-size:13px}
+#smart-skier details>summary{min-height:44px}
+.sr3-gauge .sr3-ring{align-self:center}
+#ranking .rankrow:first-child{background:var(--surface2);border-radius:14px;padding-inline:12px}
+#ranking .rankrow .score{font-size:16px}
+#ranking .rankrow button{padding-inline:10px}
+#ranking .rankrow .grow{min-width:0}
+@media(max-width:480px){
+ #srv-metrics{grid-template-columns:1fr 1fr}
+ #srv-metrics .srv-metric:last-child{grid-column:1/-1;flex-direction:row;align-items:center}
+ #sr3Line svg text{font-size:18px}
+ #sr3Line svg{max-width:96%}
+ #sr3Gauges{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #ranking .rankrow{gap:7px}
+}

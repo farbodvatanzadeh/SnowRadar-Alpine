@@ -44,6 +44,8 @@ function showDayViews(){
  $('dailySource').textContent=picker.value==='auto'?selectedMode.title+' · '+selectedMode.source:selectedMode.source;
  const cards=$('days').querySelectorAll('button.day');
  const statusRow=$('compact16Body').querySelector('tbody > tr:first-child');
+ const snowTotals=Array.from(days.keys(),date=>summary(data,date).snow);
+ const peakSnow=Math.max(0,...snowTotals.filter(Number.isFinite));
  let i=0;
  for(const [date,day] of days){
   const card=cards[i];
@@ -52,13 +54,20 @@ function showDayViews(){
    caption.className='day-description';caption.textContent=description(day);
    card.querySelector('.wx')?.replaceWith(image);
    image.after(caption);
-   card.querySelector('small.muted').textContent=mode(dayModelCount(date)).source;
+   const source=card.querySelector('small.muted');
+   source.textContent=mode(dayModelCount(date)).source;
+   const snow=source.previousElementSibling;
+   if(peakSnow&&Number.isFinite(snowTotals[i])){
+    snow.classList.add('snow-volume');
+    snow.style.setProperty('--amount',100*snowTotals[i]/peakSnow+'%');
+    snow.title='برف تازه نسبت به پربرف‌ترین روز این پیش‌بینی';
+   }
   }
   if(statusRow?.cells[i+1])statusRow.cells[i+1].textContent=description(day);
   i++;
  }
  $('weatherIcon').replaceChildren(icon(view));
- $('condition').textContent=description(view)+' · ساعات اسکی 08:00 – 16:00 · دمای کمینه / بیشینه';
+ $('condition').textContent=description(view)+' · کمینه / بیشینه';
  $('overview').dataset.sky=skyType(view.icon);
  document.body.dataset.appSky=skyType(view.icon);
  document.body.classList.toggle('day-flurries',view.flurries);

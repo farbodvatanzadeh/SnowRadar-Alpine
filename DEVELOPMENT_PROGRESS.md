@@ -79,3 +79,5 @@ Final integration complete. Build 20261202.6 passed 63 regression tests and prod
 Smart skier branch started from production 63ad55e. Adding a local presentation layer and viewport checks.
 
 Smart Skier build 20261202.8 complete on feature/smart-skier-experience. 63 regression tests and 5 responsive Edge viewport comparisons passed. Validation: intelligence/docs/SMART_VALIDATION.txt. Local delivery only.
+2026-12-13 · 2.0 audit complete. Verified main bd151e1, SHA-256 578574fbf4593e2e0d5b5feb3b5a1c0c5ceeae3b30b4658adc642769bc49b832. Recovery branch backup/snowradar-20261202.16. Work on feature/snowradar-2. Keep all distinct tools. Consolidate duplicate navigation, redundant scene and conflicting legacy styling.
+SnowRadar 2.0 candidate 20261213.3 complete. 71 tests passed, both browser regressions and seven-width review complete. Audit and release instructions under intelligence/docs/SNOWRADAR_2_*. Review assets in sibling SnowRadar-2-review folder. Await owner approval for publication.

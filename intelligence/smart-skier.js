@@ -12,6 +12,27 @@
  const order=['unknown','no_signal','reduced','poor','severe'];
  const adverse=row=>row&&order.indexOf(row.level)>=2;
  const text=(tag,value,parent)=>{const e=document.createElement(tag);e.textContent=value;parent.append(e);return e};
+ // Share the original weather artwork across matching hours.
+ const symbols=new Map();
+ const ns='http://www.w3.org/2000/svg';
+ const library=document.createElementNS(ns,'svg');
+ library.setAttribute('width','0');library.setAttribute('height','0');
+ library.setAttribute('aria-hidden','true');library.style.position='absolute';
+ document.body.append(library);
+ function hourIcon(code,night){
+  const key=skyType(code)+(night?'-night':'-day');
+  if(!symbols.has(key)){
+   const svg=wxIcon(code,night).firstElementChild;
+   svg.id='hour-'+key;
+   library.append(svg);symbols.set(key,svg.id);
+  }
+  const image=document.createElementNS(ns,'svg');
+  image.setAttribute('class','wx');image.setAttribute('aria-hidden','true');
+  const use=document.createElementNS(ns,'use');
+  use.setAttribute('href','#'+symbols.get(key));
+  use.setAttribute('width','100%');use.setAttribute('height','100%');
+  image.append(use);return image;
+ }
  const modeKey='snowradar-skier-mode';
  function mode(value,save){
   const choice=value==='professional'?'professional':'simple';
@@ -72,13 +93,13 @@
   const extra=prefix=>[...get('skiProBody').querySelectorAll('.metric')].find(e=>e.querySelector('small')?.textContent.startsWith(prefix))?.querySelector('b')?.textContent||'—';
   const best=extra('بهترین بازه'),quality=extra('کیفیت احتمالی'),lift=extra('ریسک اختلال'),white=extra('ریسک Whiteout');
   get('smart-place').textContent=[point().name,measure(point().elev,'m'),day?dateText(day):'—'].join(' · ');
-  get('smart-title').textContent=adverse(low)?labels[low.level]:best!=='—'?'بازه پیشنهادی اسکی '+best:'شرایط اسکی روز';
+  get('smart-title').textContent=adverse(low)?labels[low.level]:best!=='—'?'بازه پیشنهادی اسکی '+best:'بازهٔ مناسب مشخص نیست';
   const reasons=[];
-  if(s.snow!==null)reasons.push('برف تازه '+measure(s.snow,'cm')+'؛ '+quality);
+
   if(s.gust!==null)reasons.push('بیشترین تندباد '+measure(s.gust,'km/h'));
   if(lift!=='—')reasons.push('احتمال اختلال بالابر '+lift);
-  if(low)reasons.push(labels[low.level]+' در ساعت '+low.time.slice(11));
-  if(best!=='—'&&adverse(low))reasons.push('بازه پیشنهادی '+best);
+  if(adverse(low))reasons.push(labels[low.level]+' در ساعت '+low.time.slice(11));
+
   get('smart-reason').textContent=reasons.join(' · ')||'اطلاعات کافی برای جمع‌بندی موجود نیست.';
   get('smart-best').textContent=best;
   const indicators=get('smart-indicators');indicators.replaceChildren();
@@ -96,13 +117,13 @@
    const state=adverse(row)||excludedFromWindow(hours,i)?'adverse':!complete?'missing':inside?'best':'unrated';
    const b=text('button','',strip);b.type='button';b.dataset.hour=hh;b.dataset.state=state;
    b.title=state==='adverse'?(adverse(row)?labels[row.level]:'باد، دید یا وضعیت هوا نامناسب است'):state==='missing'?'اطلاعات ناکافی':inside?'بازه مناسب‌تر اسکی':'خارج از بازه پیشنهادی';
-   text('span',weather(hours.weather_code?.[i])[0],b);text('bdi',hh.slice(0,2),b);
-   b.setAttribute('aria-label',hh+' · '+b.title);b.onclick=()=>{const range=get('tlRange');range.value=+hh.slice(0,2);range.dispatchEvent(new Event('input'))};
+   b.append(hourIcon(hours.weather_code?.[i],+hh.slice(0,2)<6||+hh.slice(0,2)>=18));text('bdi',hh.slice(0,2),b);
+   b.setAttribute('aria-label',hh+' · '+weather(hours.weather_code?.[i])[1]+' · '+b.title);b.onclick=()=>{const range=get('tlRange');range.value=+hh.slice(0,2);range.dispatchEvent(new Event('input'))};
   }
   strip.scrollLeft=strip.querySelector('[data-hour="08:00"]')?.offsetLeft||0;
   compare(data);updateHour();age();
  }
- function age(){const stamp=Math.max(0,...results.map(r=>r?.stamp||0));get('smart-age').textContent=stamp?measure(Math.max(0,Math.floor((Date.now()-stamp)/60000)),'دقیقه پیش'):'زمان دریافت نامشخص';get('smart-time').textContent=stamp?new Date(stamp).toLocaleString('fa-IR-u-nu-latn',{timeZone:'Asia/Tehran'}):'—'}
+ function age(){const stamp=Math.max(0,...results.map(r=>r?.stamp||0));get('smart-age').textContent=stamp?(Date.now()-stamp<60000?'همین حالا':measure(Math.max(0,Math.floor((Date.now()-stamp)/60000)),'دقیقه پیش')):'زمان دریافت نامشخص';get('smart-time').textContent=stamp?new Date(stamp).toLocaleString('fa-IR-u-nu-latn',{timeZone:'Asia/Tehran'}):'—'}
  let frame=0;function schedule(){if(!frame&&!document.hidden)frame=requestAnimationFrame(()=>{frame=0;render()})}
  const observer=new MutationObserver(schedule);
  for(const id of ['metrics','skiProBody','tlMetrics','status'])observer.observe(get(id),{childList:true});
