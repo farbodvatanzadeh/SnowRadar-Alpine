@@ -1,6 +1,6 @@
 # SnowRadar 2.0 · release candidate 20261213.3
 
-Prepared locally on feature/snowradar-2 from main bd151e1. No push, merge or publication. The release preserves the existing Snow-Radar Pages path, app identity and data keys.
+Prepared locally on feature/snowradar-2 from main bd151e1. No push, merge or publication. The release preserves the existing SnowRadar-Alpine Pages path, app identity and data keys.
 
 ## Validation
 
@@ -49,7 +49,7 @@ The packaged HTML is already prepared. After a later source edit, rebuild with n
 1. Review the local feature branch and compare against the current main. Preserve any subsequent production changes. If another build has gone live, prepare a higher build and rerun validation.
 2. With approval, push the branch to the existing repository. Open a pull request to main. Check the Intelligence validation workflow and review the diff before approving the merge.
 3. Confirm Pages uses GitHub Actions and the repository variable SNOWRADAR_PAGES_ENABLED is true. Merge only with approval. The existing Pages workflow stages index.html, sw.js, version.json, update.html, manifest.webmanifest, the three PNG icons and .nojekyll together. Keep the validation folder and archive outside the published site.
-4. Verify https://farbodvatanzadeh.github.io/Snow-Radar/ and version.json. Verify the served HTML SHA-256, header version, normal Safari reload, Home Screen launch, a cached offline reload and saved selections. The existing update.html route provides manual recovery. Check the six-hour collection separately.
+4. Verify https://farbodvatanzadeh.github.io/SnowRadar-Alpine/ and version.json. Verify the served HTML SHA-256, header version, normal Safari reload, Home Screen launch, a cached offline reload and saved selections. The existing update.html route provides manual recovery. Check the six-hour collection separately.
 
 ## Rollback after owner approval
 

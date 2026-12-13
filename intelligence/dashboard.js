@@ -1,7 +1,7 @@
 /* Separate opt-in UI. Never accesses production engine variables or refresh APIs. */
 (()=>{'use strict';
  const root=document.getElementById('snowradar-intelligence');if(!root)return;
- const $=id=>document.getElementById('sri-'+id),url='https://raw.githubusercontent.com/farbodvatanzadeh/Snow-Radar/intelligence-data/dashboard.json',key='snowradar-intelligence-v1',enabledKey=key+'-enabled';
+ const $=id=>document.getElementById('sri-'+id),url='https://raw.githubusercontent.com/farbodvatanzadeh/SnowRadar-Alpine/intelligence-data/dashboard.json',key='snowradar-intelligence-v1',enabledKey=key+'-enabled';
  const siteNames={'tochal-1771':'توچال · پایه 1771 m','tochal-2836':'توچال · میانی 2836 m','tochal-3901':'توچال · قله 3901 m','dizin-2649':'دیزین · پایه 2649 m','dizin-3124':'دیزین · میانی 3124 m','dizin-3599':'دیزین · قله 3599 m','darbandsar-2638':'دربندسر · پایه 2638 m','darbandsar-3098':'دربندسر · میانی 3098 m','darbandsar-3558':'دربندسر · قله 3558 m'};
  const vars={temperature_2m:['دما','°C'],snowfall:['برف تازه','cm'],wind_speed_10m:['سرعت باد','km/h'],wind_gusts_10m:['تندباد','km/h'],wind_direction_10m:['جهت باد','°'],visibility:['دید افقی','m'],rain:['باران','mm'],freezing_level_height:['تراز انجماد','m'],snow_depth:['عمق برف','m'],apparent_temperature:['دمای احساسی','°C']};
  const names={best_match:'Open-Meteo Best Match',ecmwf_ifs025:'ECMWF',gfs_seamless:'GFS',icon_seamless:'ICON',gem_global:'GEM',jma_seamless:'JMA',ukmo_global_deterministic_10km:'UKMO'};

@@ -90,5 +90,5 @@ visibility values without network access. The full database is deliberately outs
 the application package; it remains in the release archive and the local audit folder.
 
 Sources:
-https://raw.githubusercontent.com/farbodvatanzadeh/Snow-Radar/intelligence-data/catalog.json
-https://github.com/farbodvatanzadeh/Snow-Radar/releases/tag/snowradar-intelligence-archive-v1
+https://raw.githubusercontent.com/farbodvatanzadeh/SnowRadar-Alpine/intelligence-data/catalog.json
+https://github.com/farbodvatanzadeh/SnowRadar-Alpine/releases/tag/snowradar-intelligence-archive-v1

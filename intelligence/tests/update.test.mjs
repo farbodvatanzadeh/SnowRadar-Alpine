@@ -1,14 +1,14 @@
 import {fileURLToPath} from 'node:url';
 import test from 'node:test';import fs from 'node:fs';import vm from 'node:vm';import crypto from 'node:crypto';import assert from 'node:assert/strict';
-const dir=fileURLToPath(new URL('../../',import.meta.url)),base='https://farbodvatanzadeh.github.io/Snow-Radar/',metadata=JSON.parse(fs.readFileSync(dir+'/version.json'));
+const dir=fileURLToPath(new URL('../../',import.meta.url)),base='https://farbodvatanzadeh.github.io/SnowRadar-Alpine/',metadata=JSON.parse(fs.readFileSync(dir+'/version.json'));
 let assertions=0;function ok(value,label){assert(value,label);assertions++}
 const tick=()=>new Promise(r=>setImmediate(r));
 class MemoryCache{constructor(){this.data=new Map()}async put(k,v){this.data.set(String(k),v.clone())}async match(k){return this.data.get(String(k))?.clone()}}
 async function workerTest(){const events={},stores=new Map(),deleted=[],calls=[];let offline=false,broken=false,claimed=false;
  const caches={open:async k=>{if(!stores.has(k))stores.set(k,new MemoryCache());return stores.get(k)},keys:async()=>[...stores.keys()],delete:async k=>{deleted.push(k);return stores.delete(k)}};
- const prefix='snowradar-shell-v1:'+encodeURIComponent('/Snow-Radar/')+':';for(const name of [prefix+'old','snowradar-weather','other-app', 'snowradar-shell-v1:'+encodeURIComponent('/other/')+':old'])await caches.open(name);
+ const prefix='snowradar-shell-v1:'+encodeURIComponent('/SnowRadar-Alpine/')+':';for(const name of [prefix+'old','snowradar-weather','other-app', 'snowradar-shell-v1:'+encodeURIComponent('/other/')+':old'])await caches.open(name);
  const scope={location:{href:base+'sw.js'},registration:{update:async()=>{}},clients:{claim:async()=>{claimed=true},matchAll:async()=>[]},skipWaiting:async()=>{},addEventListener:(name,fn)=>events[name]=fn};
- const context={self:scope,caches,URL,Response,AbortController,setTimeout,clearTimeout,TextEncoder,crypto:crypto.webcrypto,fetch:async(url,options)=>{calls.push({url,options});if(offline)throw Error('offline');const path=new URL(url).pathname.slice('/Snow-Radar/'.length)||'index.html';if(broken&&path==='index.html')return new Response('<html>old deployment</html>');try{return new Response(fs.readFileSync(dir+'/'+path),{status:200})}catch{return new Response('missing',{status:404})}}};
+ const context={self:scope,caches,URL,Response,AbortController,setTimeout,clearTimeout,TextEncoder,crypto:crypto.webcrypto,fetch:async(url,options)=>{calls.push({url,options});if(offline)throw Error('offline');const path=new URL(url).pathname.slice('/SnowRadar-Alpine/'.length)||'index.html';if(broken&&path==='index.html')return new Response('<html>old deployment</html>');try{return new Response(fs.readFileSync(dir+'/'+path),{status:200})}catch{return new Response('missing',{status:404})}}};
  vm.runInNewContext(fs.readFileSync(dir+'/sw.js','utf8'),context);
  async function event(name,args={}){let promise;events[name]({...args,waitUntil:p=>{promise=p}});return promise}
  broken=true;let failed=false;try{await event('install')}catch{failed=true}ok(failed,'bad HTML prevents installation');ok(!deleted.length&&stores.has(prefix+'old'),'failed install preserves old caches');broken=false;
@@ -23,7 +23,7 @@ async function workerTest(){const events={},stores=new Map(),deleted=[],calls=[]
 }
 async function clientCase({remote=metadata,current=metadata.build,query='',offline=false,badHtml=false,sessionBlocked=false,records=[],editing=false}={}){
  const handlers={},messages={},sources=[{dataset:{},textContent:'forecast engine'},{dataset:{legacySw:'true'},textContent:'old registration'},{dataset:{},textContent:'ui layer'}],executed=[],storage=new Map(),requests=[],nav=[];let href=base+'index.html'+query;let registerOptions;
- storage.set('snowradar-update-attempts:/Snow-Radar/',JSON.stringify(records));
+ storage.set('snowradar-update-attempts:/SnowRadar-Alpine/',JSON.stringify(records));
  const elements={'snowradar-version':{},refresh:{disabled:false}};
  const document={hidden:false,activeElement:{matches:()=>editing},querySelector:()=>({content:current}),getElementById:id=>elements[id],querySelectorAll:()=>sources,createElement:()=>({remove(){}}),body:{append:s=>executed.push(s.textContent)},addEventListener:(n,f)=>handlers[n]=f};
  const sw={register:async(url,options)=>{registerOptions={url,options};return {update:async()=>{}}},addEventListener:(n,f)=>messages[n]=f};
@@ -32,7 +32,7 @@ async function clientCase({remote=metadata,current=metadata.build,query='',offli
  return {executed,requests,nav,registerOptions,handlers,messages,context,href,storage,elements};
 }
 async function clientTest(){
- let c=await clientCase();ok(c.executed.join(',')==='forecast engine,ui layer','original scripts execute once in order and legacy registration skipped');ok(c.requests.length===1,'current build checks metadata only');ok(c.registerOptions.options.updateViaCache==='none','worker update bypasses HTTP cache');ok(c.registerOptions.options.scope==='/Snow-Radar/','project subpath scope correct');ok(!c.nav.length,'first install does not reload');
+ let c=await clientCase();ok(c.executed.join(',')==='forecast engine,ui layer','original scripts execute once in order and legacy registration skipped');ok(c.requests.length===1,'current build checks metadata only');ok(c.registerOptions.options.updateViaCache==='none','worker update bypasses HTTP cache');ok(c.registerOptions.options.scope==='/SnowRadar-Alpine/','project subpath scope correct');ok(!c.nav.length,'first install does not reload');
  c.handlers.pageshow({persisted:true});for(let i=0;i<5;i++)await tick();ok(c.executed.length===2,'BFCache recheck never reruns scripts');ok(c.requests.every(r=>!r.url.includes('open-meteo')),'updater never calls weather API');
  c=await clientCase({current:'20261129.1'});if(c.nav.length!==1)console.log({nav:c.nav,executed:c.executed,requests:c.requests.length,note:c.elements['snowradar-version']});ok(c.nav.length===1&&!c.executed.length,'verified newer shell navigates before weather startup');ok(new URL(c.nav[0]).searchParams.get('sr_build')===metadata.build,'reload uses version token');
  c=await clientCase({current:'20261129.1',badHtml:true});ok(!c.nav.length&&c.executed.length===2,'partial deployment retains and starts existing app');
