@@ -13,7 +13,19 @@
  const primary=make('div','primary-column');
  daily.before(layout);
  primary.append(hero,guide);
- layout.append(primary,daily);
+ layout.append(daily,primary);
+ // Selecting a date in the chart or ranking must also reveal it in the RTL strip.
+ const dates=get('days');
+ function revealDate(){
+  const active=dates.querySelector('.day.active');
+  if(!active)return;
+  const item=active.getBoundingClientRect(),rail=dates.getBoundingClientRect();
+  if(item.left<rail.left||item.right>rail.right)
+   dates.scrollLeft+=(item.left+item.right-rail.left-rail.right)/2;
+ }
+ new MutationObserver(revealDate).observe(dates,{childList:true});
+ daily.querySelector('.sr-fold-button')?.addEventListener('click',revealDate);
+ revealDate();
  const tools=make('div','summit-tools');
  deck.before(tools);
  const options=make('button','options-toggle','گزینه‌ها');
@@ -42,9 +54,7 @@
   for(const button of switcher.querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.mode===document.body.dataset.skierMode));
  }
  syncMode();
- const scene=get('appSky');
- const top=find('.hero-top');
- top.prepend(scene);
+
  find('.alpine-scene')?.remove();
  const info=find('.hero-info');
  const more=make('details','day-data sr-fold-content');
@@ -183,6 +193,5 @@
  stamp();
  // Sometimes hidden at first render in Simple mode.
  switcher.addEventListener('click',()=>requestAnimationFrame(positionHeat));
- const view=new IntersectionObserver(([entry])=>scene.classList.toggle('resting',!entry.isIntersecting));
- view.observe(top);
+
 })();

@@ -2,7 +2,9 @@ import fs from 'node:fs';
 const file=new URL('../index.html',import.meta.url),read=n=>fs.readFileSync(new URL(n,import.meta.url),'utf8');let html=fs.readFileSync(file,'utf8');
 for(const name of ['style','section','script'])html=html.replace(new RegExp('<!-- srv-'+name+'-start -->[\\s\\S]*?<!-- srv-'+name+'-end -->','g'),'');
 const wrap=(name,text)=>'<!-- srv-'+name+'-start -->'+text+'<!-- srv-'+name+'-end -->';
-html=html.replace('</head>',wrap('style','<style>'+read('visibility.css')+'\n'+read('smart-skier.css')+'\n'+read('numeric-display.css')+'\n'+read('../ui/alpine.css')+'</style>')+'</head>');
+// Inline the two pre-rendered textures for atomic, offline shell updates.
+const textures=['ridge','vapor'].map(name=>'#appSky '+(name==='ridge'?'.relief':'.sky-cloud')+'{background-image:url(data:image/webp;base64,'+fs.readFileSync(new URL('../ui/'+name+'.webp',import.meta.url)).toString('base64')+')}').join('\n');
+html=html.replace('</head>',wrap('style','<style>'+read('visibility.css')+'\n'+read('smart-skier.css')+'\n'+read('numeric-display.css')+'\n'+textures+'\n'+read('../ui/alpine.css')+'</style>')+'</head>');
 const anchor='<!-- sri-section-start -->';if(!html.includes(anchor))throw Error('Footer anchor missing');html=html.replace(anchor,wrap('section',read('smart-skier.html')+read('visibility-card.html'))+anchor);
 html=html.replace('SnowRadar Intelligence 1.0</span>','SnowRadar Intelligence 1.1</span>');
 const report=JSON.stringify(JSON.parse(read('operational-reports.json'))).replaceAll('<','\\u003c');
