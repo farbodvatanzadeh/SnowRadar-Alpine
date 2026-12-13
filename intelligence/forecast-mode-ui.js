@@ -28,15 +28,46 @@ function icon(view){
  if(view.flurries)el.classList.add('day-flurries');
  return el;
 }
-// Keep the page sky on the daily description while retaining the timeline's day/night
-// phase and wind animation. The timeline stage and its icon still use the actual hour.
-const paintSky=updateAppSky;
-updateAppSky=function(code,hour,wind){
- const view=dayViews(activeData()).get(selected)||empty;
- paintSky(view.icon,hour,wind);
- document.body.classList.toggle('day-flurries',view.flurries);
+// A day selection represents the skiing window. Only an explicit timeline
+// selection (including playback) switches the scene to an individual hour.
+const paintSky=updateAppSky,selectHour=setTl;
+let hourContext=null;
+setTl=function(hour){
+ hourContext=tlContext;
+ selectHour(hour);
 };
+function syncSky(){
+ if(tlContext!==hourContext)hourContext=null;
+ const data=activeData(),view=dayViews(data).get(selected)||empty;
+ const h=data?.hourly;
+ const i=selected?(dataDays(data)[selected]||[]).find(j=>+h.time[j].slice(11,13)===tlHour):undefined;
+ const code=h?.weather_code?.[i],hourly=hourContext!==null&&finite(code);
+ paintSky(hourly?code:view.icon,tlHour,h?.wind_speed_10m?.[i]);
+ // Preserve the daily scattered-snow indicator independently of the hourly scene.
+ document.body.classList.toggle('day-flurries',view.flurries);
+ $('appSky').toggleAttribute('data-hourly',hourly);
+ const phase=skyPhase(tlHour);
+ const orbit=phase==='night'?$('appMoon'):$('appSun');
+ orbit.style.setProperty('--arc',(parseFloat(orbit.style.top)-19)*.12+'vh');
+ orbit.style.setProperty('--east',parseFloat(orbit.style.left)*.28+'vw');
+ const badge=$('weatherIcon');
+ if(hourly){
+  const time=String(tlHour).padStart(2,'0')+':00';
+  const image=wxIcon(code,phase==='night');
+  image.setAttribute('aria-label',time+' · '+image.getAttribute('aria-label'));
+  badge.replaceChildren(image);
+  badge.dataset.hour=time;
+ }else if(badge.hasAttribute('data-hour')){
+  delete badge.dataset.hour;
+  badge.replaceChildren(icon(view));
+ }
+}
+updateAppSky=syncSky;
+function aimRange(){
+ $('appSky').style.setProperty('--bearing', (30+Array.from(locKey()).reduce((v,c)=>(v*31+c.charCodeAt(0))%18,0))+'%');
+}
 function showDayViews(){
+ aimRange();
  const data=activeData(),days=dayViews(data),view=days.get(selected)||empty;
  const mode=value=>forecastMode(picker.value,picker.selectedOptions[0]?.textContent,value);
  const selectedMode=mode(dayModelCount(selected));
@@ -69,8 +100,7 @@ function showDayViews(){
  $('weatherIcon').replaceChildren(icon(view));
  $('condition').textContent=description(view)+' · کمینه / بیشینه';
  $('overview').dataset.sky=skyType(view.icon);
- document.body.dataset.appSky=skyType(view.icon);
- document.body.classList.toggle('day-flurries',view.flurries);
+ syncSky();
  // Display names only; leave the stored model configuration and export identifiers intact.
  const name=forecastMode('0').source;
  const label=$('models').querySelector('.model > div:first-child')?.firstChild;
