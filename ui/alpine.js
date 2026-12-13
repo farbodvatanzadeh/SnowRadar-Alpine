@@ -119,7 +119,8 @@
  const nav=find('.sr3-bottom');
  const rankingShortcut=make('a','best-shortcut','برترین‌ها');
  rankingShortcut.href='#skiRanking';
- const badge=make('span','rank-star','☆');
+ const badge=make('span','rank-star');
+ badge.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"><path d="m12 2.8 2.9 6 6.6.9-4.8 4.7 1.2 6.6-5.9-3.1L6.1 21l1.2-6.6-4.8-4.7 6.6-.9Z"/></svg>';
  badge.setAttribute('aria-hidden','true');
  rankingShortcut.prepend(badge);
  nav.querySelector('[href="#settings"]').before(rankingShortcut);

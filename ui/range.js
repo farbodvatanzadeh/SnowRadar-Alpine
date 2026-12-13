@@ -5,13 +5,13 @@
  defs.setAttribute('width','0');
  defs.setAttribute('height','0');
  defs.innerHTML=`<defs>
- <radialGradient id="ice-cap" cx=".35" cy=".2" r=".83">
- <stop stop-color="#fff"/><stop offset=".42" stop-color="#f2fcff"/><stop offset=".74" stop-color="#b6d6ef"/><stop offset=".94" stop-color="#719ac4"/><stop offset="1" stop-color="#9fc8ee"/>
+ <radialGradient id="ice-cap" cx=".29" cy=".15" r=".86">
+ <stop stop-color="#fff"/><stop offset=".42" stop-color="#f2fcff"/><stop offset=".74" stop-color="#b3dcfa"/><stop offset=".94" stop-color="#6992c0"/><stop offset="1" stop-color="#beddff"/>
  </radialGradient>
  <radialGradient id="solar" cx=".33" cy=".22" r=".82">
- <stop stop-color="#fffddd"/><stop offset=".4" stop-color="#ffe681"/><stop offset=".8" stop-color="#ffb01d"/><stop offset="1" stop-color="#f57920"/>
+ <stop stop-color="#fffef6"/><stop offset=".4" stop-color="#ffe681"/><stop offset=".8" stop-color="#ffb01d"/><stop offset="1" stop-color="#ed6c0b"/>
  </radialGradient>
- <linearGradient id="polar-line"><stop stop-color="#299ad8"/><stop offset="1" stop-color="#11b39e"/></linearGradient>
+ <linearGradient id="polar-line"><stop stop-color="#3296eb"/><stop offset="1" stop-color="#11b3a5"/></linearGradient>
  </defs>`;
  sky.append(defs);
  const terrain=document.createElement('div');
