@@ -1,4 +1,4 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta name="application-name" content="SnowRadar"><meta name="snowradar-build" content="20261213.10"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SnowRadar"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="author" content="Farbod Vatanzadeh"><meta name="copyright" content="© 2026 Farbod Vatanzadeh. All rights reserved."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.open-meteo.com https://raw.githubusercontent.com 'self'; img-src data: 'self'; worker-src 'self'; manifest-src 'self';"><title>SnowRadar 2.0</title><style>
+<!doctype html><html lang="fa" dir="rtl"><head><meta name="application-name" content="SnowRadar"><meta name="snowradar-build" content="20261215.4"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SnowRadar"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="author" content="Farbod Vatanzadeh"><meta name="copyright" content="© 2026 Farbod Vatanzadeh. All rights reserved."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.open-meteo.com https://raw.githubusercontent.com 'self'; img-src data: 'self'; worker-src 'self'; manifest-src 'self';"><title>SnowRadar 2.0</title><style>
 :root{color-scheme:dark;--bg:#0c1624;--panel:#16263a;--line:#2b4057;--text:#eaf3fb;--muted:#9eb5c9;--accent:#76d1f5;--good:#77d7ba;--warn:#ffc57d}*{box-sizing:border-box}body.light{color-scheme:light;--bg:#edf3f8;--panel:#fff;--line:#d1dfe9;--text:#16283b;--muted:#506981;--accent:#087ca9;--good:#087b61;--warn:#a55a00}body{margin:0;background:transparent;color:var(--text);font:14px/1.65 Tahoma,Arial,sans-serif}main{max-width:1000px;margin:auto;padding:16px 15px 36px;position:relative;z-index:1}header{display:flex;align-items:center;gap:12px;direction:ltr;margin:0 0 18px}header svg{width:42px;height:42px;flex:none}h1{font:800 23px Arial;margin:0;letter-spacing:1.5px}small,.muted{color:var(--muted);font-size:12px}header small{letter-spacing:1px}header .brand-subline{display:flex;flex-direction:column;gap:2px;align-items:flex-start}header .brand-credit{opacity:.8;font-size:11px;letter-spacing:.3px}button,input,select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px}button{cursor:pointer}button.primary{background:var(--accent);color:#0b2030;font-weight:bold;border:0}button:disabled{opacity:.55;cursor:wait}a{color:var(--accent)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}.grow{flex:1}.hero{background:linear-gradient(135deg,var(--panel),var(--bg));padding:20px}.hero h2{margin:0;font-size:20px}.hero .temp{font:700 45px Arial;direction:ltr;display:inline-block;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.metric{padding:10px;border:1px solid var(--line);border-radius:10px}.metric b{display:block;font:700 17px Arial;direction:ltr;text-align:right;margin-top:6px}.metric small{display:block}h3{font-size:15px;margin:0 0 12px}.scroll{overflow-x:auto}.days{display:flex;gap:8px;direction:rtl;padding:2px 1px 8px}.day{min-width:92px;flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 5px}.day.active{border:2px solid var(--accent);background:var(--bg)}.day .emoji{font-size:22px}.bartrack{height:6px;border-radius:5px;background:var(--line);width:100%;overflow:hidden}.bar{height:100%;background:var(--accent);border-radius:5px}.model{display:grid;grid-template-columns:95px 1fr 65px 65px;gap:8px;align-items:center;direction:ltr;padding:9px 0;border-bottom:1px solid var(--line)}.model:last-child{border:0}.model span{text-align:right;font:13px Arial}.note{color:var(--warn);font-size:12px}.good{color:var(--good)}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:12px}th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:center}th{color:var(--muted);font-weight:normal}td{font-variant-numeric:tabular-nums}details summary{cursor:pointer;font-weight:bold}label{font-size:12px;color:var(--muted)}.field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:80px}input[type=number]{width:100%;direction:ltr}footer{font-size:12px;color:var(--muted);margin-top:20px}#status{min-height:22px}.pill{font-size:11px;padding:3px 7px;border-radius:8px;border:1px solid var(--line);color:var(--accent)}@media(max-width:420px){main{padding:12px 10px}.panel{padding:12px}.grid{gap:5px}.metric{padding:8px}.metric b{font-size:15px}.model{grid-template-columns:85px 1fr 52px 48px;gap:5px}}
 
 body{font-family:Tahoma,Arial,sans-serif}main{max-width:1180px}.panel{box-shadow:0 5px 18px #0000000b}.hero{border-color:var(--accent);position:relative;overflow:hidden}.hero:before{content:"";position:absolute;pointer-events:none;inset:0;background:radial-gradient(ellipse at 0 0,#69c6f51a,transparent 65%)}.hero>*{position:relative}header{margin-bottom:14px}header h1{letter-spacing:2px}.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two>.panel{margin:0}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{padding:7px 10px}.tabs button.active{border-color:var(--accent);color:var(--accent)}.chart{display:flex;align-items:end;gap:6px;min-height:158px;overflow-x:auto;padding:10px 0 5px;direction:ltr}.chartcol{min-width:43px;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;border:0;padding:0;color:var(--text)}.chartcol.active{color:var(--accent);font-weight:bold}.plottrack{height:105px;display:flex;align-items:flex-end;width:100%;justify-content:center;background:var(--bg);border-radius:6px}.plotbar{width:65%;max-width:28px;border-radius:5px 5px 0 0;background:var(--accent);min-height:1px}.plotmissing{font-size:11px;color:var(--muted);align-self:center}.chartlabel{font-size:10px;white-space:nowrap}.sourcecard{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:11px 0;border-bottom:1px solid var(--line)}.sourcecard:last-child{border:0}.sourcecard .detail{grid-column:1/-1;overflow-wrap:anywhere}.rankrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.rankrow:last-child{border:0}.rankrow button{font-size:12px}.score{font:700 19px Arial;color:var(--accent);direction:ltr}.linkrow{display:flex;flex-wrap:wrap;gap:8px}.linkrow a{border:1px solid var(--line);border-radius:8px;padding:7px 10px;text-decoration:none;font-size:12px}.day.active{padding:11px 4px}.day{min-width:98px}.statusline{margin:5px 0;overflow-wrap:anywhere}.topmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.hero .temp{font-size:clamp(30px,6vw,48px)}.metric b{white-space:nowrap}.hourride{background:#76d1f50b}.sub{font-size:12px;color:var(--muted);margin:4px 0 10px}.btnsmall{font-size:12px;padding:7px 10px}select{max-width:100%}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:680px){.two{grid-template-columns:1fr}.toolbar select{max-width:52%}.chartcol{min-width:40px}}
@@ -882,7 +882,295 @@ body.light .wx.snow .fall{stroke:#1686c4}
 .sr3-bottom .rank-star svg{width:21px;height:21px}
 #overview .hero-top .grow #locmeta{text-shadow:0 1px 5px #071a2b}
 @media(min-width:366px) and (max-width:385px){header .brand-credit{font-size:10px}}
-</style><!-- srv-style-end --></head><body data-app-sky="clear" data-app-phase="day"><div class="app-sky" id="appSky" aria-hidden="true"><div class="sky-orb sky-sun" id="appSun"></div><div class="sky-orb sky-moon" id="appMoon"></div><div class="sky-stars" id="appStars"></div><div class="sky-cloud cloud1"></div><div class="sky-cloud cloud2"></div><div class="sky-cloud cloud3"></div><div class="sky-cloud cloud4"></div><div class="sky-rain" id="appRain"></div><div class="sky-snow" id="appSnow"></div><div class="sky-fog"><div class="fogband fog1"></div><div class="fogband fog2"></div><div class="fogband fog3"></div></div><div class="sky-flash"></div></div><main><header><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#21364b"/><path d="M4 37 19 10 29 28 34 19 45 37Z" fill="#76d1f5"/><path d="M13 21 19 10 25 21 19 18Z" fill="white"/></svg><div class="grow"><h1>SnowRadar</h1><div class="brand-subline"><small id="snowradar-version" dir="ltr">v2.0 · 20261213.10</small><small class="brand-credit">Created by Farbod Vatanzadeh</small></div></div><div class="glass-tool"><button id="glassToggle" class="icon-button" type="button" aria-label="شفافیت شیشه" title="شفافیت Liquid Glass" aria-expanded="false" aria-controls="glassPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3C8 9 5 12 5 15a7 7 0 0 0 14 0c0-3-3-6-7-12Z"/><path d="M8 15a4 4 0 0 0 4 4"/></svg></button><div id="glassPop" hidden><label for="glassRange">شفافیت شیشه <output id="glassValue" dir="ltr">35%</output></label><input id="glassRange" type="range" min="0" max="80" step="5" value="35"><small>کمتر: خواناتر · بیشتر: آسمان واضح‌تر</small></div></div><button id="theme" class="icon-button" type="button" aria-label="تغییر تم" title="حالت روشن / تاریک">☀</button></header>
+
+/* Approved SnowRadar interface. Reuse shell variables, saved transparency and phase. */
+body{--text:#f7fbff;--muted:#c8dbee;--accent:#8feaff;--soft:#aed9ff12;--line:#d8f3ff26;--panel:rgba(11,33,57,calc(.49 + var(--glass-opacity,1)*.25));--ring-edge:#b9ddff57;--glint:#d6ecff13;--wash:#091b32;--on:#062b40;--scene-height:clamp(780px,100vh,1140px)}
+body.light{--text:#0c2a43;--muted:#37556e;--accent:#056485;--soft:#3979a411;--line:#25577526;--panel:rgba(244,251,255,calc(.54 + var(--glass-opacity,1)*.23));--ring-edge:#ffffffab;--glint:#fff4;--wash:#b3cfe0;--on:white}
+body[data-app-phase=day]:is([data-app-sky=clear],[data-app-sky=partly]) #appSky{--sky-top:#174674;--sky-mid:#699ac0;--sky-bottom:#ffc693}
+#appSky{transition:none!important;background:linear-gradient(180deg,var(--sky-top),var(--sky-mid) 36%,var(--sky-bottom) 57%,#416581 80%);--reach:1;--mist:.07;--warm:1}
+#appSky:before,#appSky:after,body.light #appSky:after{display:none}
+#appSky .relief{inset:calc(var(--scene-height)*.265) -3% auto;height:max(52vw,calc(var(--scene-height)*.72));opacity:var(--reach);filter:brightness(var(--light))}
+#appSky .relief:after{display:none}
+#appSky .relief.far{height:max(34vw,calc(var(--scene-height)*.51));transform:scaleX(-1);opacity:calc(var(--reach)*.26);background-size:120% 100%;mask-image:linear-gradient(#000 30%,transparent 80%);-webkit-mask-image:linear-gradient(#000 30%,transparent 80%);animation:none}
+#appSky .sky-orb{top:calc(var(--scene-height)*.265)!important;left:1%!important;transform:translate(var(--east,14vw),var(--arc,1vh));box-shadow:none}
+#appSky .sky-sun{width:clamp(28px,3.8vw,60px);height:auto;aspect-ratio:1;background:#fffeed}
+#appSky .sky-sun:before{content:"";position:absolute;inset:-460%;background:radial-gradient(circle,#fffbe9 0 7%,#fff5bfc9 9%,#ffd48691 17%,#ffc58744 32%,#ffb36914 48%,transparent 68%)}
+#appSky .sky-moon{box-shadow:0 0 40px 10px #bee6ff66}
+#appSky .cloud1{top:-12%;left:30%;height:calc(var(--scene-height)*.27);width:67vw}
+#appSky .cloud2{top:calc(var(--scene-height)*.123);left:-27%;height:calc(var(--scene-height)*.14);width:67vw}
+#appSky .cloud3{top:calc(var(--scene-height)*.29);left:34%;width:81vw;z-index:3;right:auto}
+#appSky .cloud4{height:13%;top:38%;opacity:.14}
+#appSky :is(.sky-shade,.sky-mist,.sky-tone){position:absolute;inset:0;pointer-events:none;z-index:3}
+#appSky .sky-mist{background:linear-gradient(transparent 25%,var(--sky-mid) 55%,transparent 79%);opacity:var(--mist);transition:opacity .9s}
+#appSky .sky-tone{background:radial-gradient(ellipse at 18% 33%,#ffd1a2a3,transparent 46%);mix-blend-mode:soft-light;opacity:var(--warm);transition:opacity .8s}
+#appSky .sky-shade{background:linear-gradient(180deg,#0617345e,transparent 24%,transparent 45%,var(--wash) 96%),linear-gradient(270deg,#061e3eaa,transparent 66%)}
+body:is([data-app-phase=night],[data-app-sky=snow],[data-app-sky=cloud],[data-app-sky=rain],[data-app-sky=fog],[data-app-sky=storm]) #appSky{--warm:0;--mist:.23;--reach:.83}
+body[data-app-sky=fog] #appSky{--reach:.35;--mist:.78}
+body[data-app-sky=fog] #appSky .cloud3{top:22%;height:37%}
+body[data-app-sky=snow] #appSky{--mist:.34}
+main{width:min(1120px,93%);padding:calc(22px + env(safe-area-inset-top)) 0 calc(106px + env(safe-area-inset-bottom))}
+.sr-glyph{display:block;width:21px;height:21px;flex-shrink:0;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+header,body.aw-scrolled header,.summit-tools,.report-line{background:transparent;box-shadow:none;border:0;border-radius:0;color:white;margin:0;padding:0}
+header,body.aw-scrolled header{display:flex;direction:ltr;min-height:60px;height:auto;gap:10px;overflow:visible}
+header>svg{width:42px}
+header h1,body.aw-scrolled header h1{font:700 25px/1.1 "Segoe UI",sans-serif;letter-spacing:-.9px;color:white}
+header .brand-credit,header #snowradar-version{font:11px/1.55 "Segoe UI",sans-serif;display:block;color:#f5fbff}
+header .smart-toolbar{direction:rtl}
+header .smart-toolbar [role=group],header .glass-tool #glassToggle,.vista-place,.vista-pin,#elevChoices.elev-choices{background:#10284444;border:1px solid #ebfaff40;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:50px;color:#fff;box-shadow:none}
+header .smart-toolbar [role=group],#elevChoices.elev-choices{width:fit-content;padding:4px;display:flex;gap:3px;flex:none}
+header .smart-toolbar button,#elevChoices.elev-choices button{color:white;border:0;min-height:36px;font:550 14px/1.5 "Segoe UI",Tahoma;padding:4px 20px;box-shadow:none;border-radius:30px}
+header .smart-toolbar button[aria-pressed=true],#elevChoices.elev-choices button[aria-pressed=true]{background:#f9fcff;color:#113550;box-shadow:0 2px 6px #152b4230}
+#elevChoices.elev-choices button{min-width:86px}
+#elevChoices:empty{display:none!important}
+#elevChoices .sr3-elev,#elevChoices button b{display:none}
+header .glass-tool #glassToggle{padding:0;width:44px}
+header .glass-tool #glassPop{right:0;left:auto;top:calc(100% + 10px);width:min(310px,88vw);padding:18px;border:1px solid var(--ring-edge);border-radius:22px;color:var(--text);background:var(--bg)!important}
+.vista-theme{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#glassPop #theme{width:auto;min-width:82px;height:42px;color:var(--text);padding:5px 14px}
+#glassRange{accent-color:var(--accent)}
+.report-line{position:absolute;left:0;top:92px;display:flex;justify-content:start;direction:ltr;gap:4px;z-index:3}
+.report-line button{direction:rtl;color:white;background:#10284444;border-radius:28px;min-height:39px;font-size:12px;border:0;padding:6px 12px}
+.report-line #refresh{font-size:0;display:grid;place-items:center}
+.report-line .report-age{background:none;text-shadow:0 1px 5px #112c45}
+.report-line .report-age:before{background:#ffcc85}
+.summit-tools{position:relative;display:flex;min-height:clamp(314px,36vh,446px);padding:22px 10px;align-items:center}
+.vista-focus{display:flex;flex-direction:column;align-items:start;gap:12px}
+.vista-place,.vista-pin,.vista-caption,.vista-heading{display:flex;align-items:center;gap:10px}
+.vista-place{position:relative;padding:7px 16px;min-height:44px;font-size:21px;font-weight:650;max-width:100%}
+.vista-place #resort{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+.vista-place:focus-within{outline:2px solid #fff}
+.vista-place bdi{padding-right:12px;border-right:1px solid #fff5;font-size:16px;font-weight:500}
+.vista-heading{direction:ltr;justify-content:flex-end;gap:20px}
+.vista-heading>bdi{font:300 clamp(78px,7vw,110px)/1 "Segoe UI",sans-serif;letter-spacing:-5px;text-shadow:0 5px 25px #0f274143}
+.vista-heading small{font-size:.32em;letter-spacing:0;vertical-align:top;display:inline-block;margin-top:.62em;margin-left:.23em;color:inherit}
+.vista-heading .wx{width:132px;height:122px;filter:drop-shadow(0 10px 12px #163c6355)}
+.vista-caption{font-size:16px;text-shadow:0 1px 6px #082444}
+.vista-caption b{font-size:21px}
+.vista-caption>bdi{border-right:1px solid #fff5;padding-right:10px;font-size:14px}
+.vista-pin{position:absolute;left:34%;top:28%;transform:translateX(-50%);padding:7px 15px;font-size:13px;font-weight:600}
+.vista-pin:after,.vista-pin:before{content:'';position:absolute;top:100%;left:50%;background:#fff9;width:1px;height:46px}
+.vista-pin:before{margin:43px 0 0 -3px;width:7px;height:7px;border-radius:50%;background:white;box-shadow:0 0 0 5px #fff4}
+.vista-deck,main .panel,body.sr3-compact main .panel,main .control-deck,body main #overview,body.sr3-compact main #overview,main footer,main dialog{
+ background:linear-gradient(135deg,var(--glint),transparent 65%),var(--panel);color:var(--text);border:1px solid var(--ring-edge);border-radius:26px;box-shadow:0 12px 40px #06192f1a,inset 0 1px #fff1;min-width:0}
+.vista-deck{padding:0 24px;backdrop-filter:blur(12px) saturate(1.15);-webkit-backdrop-filter:blur(12px) saturate(1.15);border-radius:28px;width:100%}
+.vista-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:16px 0}
+.vista-stat{display:flex;gap:14px;align-items:center;justify-content:center}
+.vista-stat+.vista-stat{border-right:1px solid var(--line)}
+.vista-stat .sr-glyph{color:var(--accent);width:29px;height:29px}
+.vista-stat span{font-size:13px;color:var(--muted);display:block}
+.vista-stat bdi{font-size:23px;font-weight:600;line-height:1.4}
+.vista-stat small{font-size:14px;font-weight:450;color:var(--muted)}
+.vista-alert{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;border-top:1px solid var(--line);padding:7px 0}
+.vista-alert #smart-title{display:flex;align-items:center;flex-wrap:wrap;justify-content:center;gap:9px;font-size:15px;margin:0;color:var(--accent)}
+#smart-warnings:empty{display:none}
+.vista-deck #daily,body.sr3-compact .vista-deck #daily,.vista-hours{background:none;box-shadow:none;color:inherit;border:none;border-top:1px solid var(--line);border-radius:0;padding:6px 0 12px;margin:0;width:100%}
+#daily .fresh-key{display:none}
+#daily>h3{margin:0 0 3px}
+#days{gap:7px;padding:1px;scrollbar-width:none}
+#days .day{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1 0 133px;min-width:133px;gap:3px!important;padding:9px 5px!important;border-radius:18px;background:var(--soft);border:0}
+#days .day.active,.vista-strip button[aria-pressed=true]{background:linear-gradient(155deg,#60d4ff30,#79c1ff10);box-shadow:inset 0 0 0 1px var(--accent)}
+#days .day.active small:first-child{color:var(--accent)}
+#days .day>.wx{width:46px;height:46px}
+#days .day>b{font-size:14px;margin:0;letter-spacing:0;font-weight:600}
+#days .day small:nth-last-child(2){font-size:13px;color:var(--accent);background:none;padding:0;text-align:center}
+body[data-skier-mode=simple] #days .day>:is(.day-description,.aw-range,small:last-child){display:none}
+#days .day .day-description{min-height:0}
+#days .day .aw-range{width:85%}
+#days .day small:last-child{font-size:10px;color:var(--muted)}
+.vista-title,.vista-title h3,.vista-arrows,.vista-switch{display:flex;align-items:center;gap:9px}
+.vista-title{justify-content:space-between}
+.vista-title h3{margin:0;font-size:16px;font-weight:650}
+.vista-title .sr-glyph,.sr-icon .sr-glyph{color:var(--accent);width:19px;height:19px}
+.vista-title bdi,.vista-switch bdi{font-size:13px;color:var(--muted)}
+.vista-arrows{direction:ltr;gap:5px}
+.vista-arrows button{padding:0;width:40px;height:40px;min-height:40px;display:grid;place-items:center;background:var(--soft);border:0;border-radius:50%}
+.vista-arrows button:disabled{opacity:.35}
+.vista-switch{margin:7px 0}
+.vista-switch bdi{margin-inline-start:auto}
+body[data-skier-mode=simple] .vista-switch{display:none}
+.vista-window{overflow-x:auto;position:relative;scrollbar-width:none;direction:ltr;overscroll-behavior-inline:contain;scroll-snap-type:x proximity}
+.vista-strip{display:flex;position:relative}
+.vista-strip button{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:0;flex:1 0 calc(100% / 11);height:144px;min-width:0;border-radius:17px;font-size:15px;padding:8px 0 7px;background:none;border:0;scroll-snap-align:start}
+.vista-strip .wx{width:39px;height:39px;margin-bottom:43px}
+.vista-strip time{font-size:13px;color:var(--muted)}
+.vista-strip button[aria-pressed=true] time{color:var(--accent);font-weight:700}
+.vista-strip>svg{position:absolute;left:0;bottom:32px;height:41px;max-width:none;pointer-events:none;overflow:visible;color:var(--accent)}
+.vista-strip bdi{font-variant-numeric:tabular-nums}
+.vista-window::-webkit-scrollbar,#days::-webkit-scrollbar{display:none}
+/* Shared disclosure, data and navigation surfaces */
+#overview .hero-top,#overview .sr-overview-title,#overview .highlights,#overview .day-data{background:none;color:var(--text);text-shadow:none}
+#overview .hero-top{padding:10px 20px;min-height:0;display:grid;grid-template-columns:1fr 1.15fr;align-items:center;gap:14px}
+#overview .hero-top .hero-readout{margin:0}
+#overview #temperature{font-size:clamp(20px,2.1vw,30px)!important}
+#overview .hero-top h2{color:inherit;font-size:19px}
+#overview #condition,#overview #locmeta,#overview .hero-top .sr-reading-unit{color:var(--muted)}
+#overview .hero-top #dateLabel{background:var(--soft);color:inherit}
+#overview .day-data{padding:0 16px}
+#overview .hero-top #weatherIcon{color:var(--text)}
+#overview .highlights{min-height:0;padding:12px}
+#overview .highlights:has(.sr4-skeleton:not([hidden])){min-height:120px}
+main .panel,body.sr3-compact main .panel{padding:14px 20px}
+main .panel>h3,main .panel>details>summary{font-size:16px;line-height:1.55;min-height:44px}
+main :is(.metric,.sr3-gauge,.sri-stat,.srv-metric,.sourcecard,.model,.rankrow,.sri-box,.srv-row){background:var(--soft);border:none;box-shadow:none;border-radius:16px;color:var(--text)}
+main :is(.sri,.srv,.day-data,.smart-foot,.sr3) :is(table,details,summary){color:inherit}
+main :is(th,td){border-color:var(--line);font-variant-numeric:tabular-nums}
+main :is(input,textarea,select,button){border-color:var(--line)}
+main :is(select,button,input,textarea):not(.day){border-radius:16px}
+main :is(.vista-switch button[aria-pressed=true],.sr3-modes button[aria-pressed=true]){background:var(--accent);color:var(--on)}
+main :is(.sr-fold-button,.sr-icon,.sr-fold-arrow){color:var(--accent)}
+main .sr-folded :is(.rank-details,.more-models){display:none}
+main .panel.sr-folded,main .panel:has(>details:only-child:not([open])){padding-block:7px}
+.sr3-bottom{background:var(--panel);border:1px solid var(--ring-edge);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.sr3-bottom a[data-current]{background:var(--soft)}
+.sr3-bottom a .sr-glyph{color:inherit}
+#status{line-height:1.8;white-space:normal;overflow-wrap:anywhere}
+#smart-skier .smart-foot,.sri,.srv,#smart-skier,.control-deck{--border:var(--line)}
+#forecast-options{margin:0 0 14px}
+#forecast-options .toolbar{position:static}
+#overview,#daily,.vista-strip button,.vista-switch button{scroll-margin:10px}
+body .sr-reading{font-variant-numeric:tabular-nums}
+#days .day .sr-reading-unit{font-size:.77em}
+#tlIcon .wx{width:63px;height:63px}
+#tlStage .tl-flake{display:none}
+footer{padding:18px}
+@media(max-width:900px){
+ .vista-deck{padding:0 16px}
+ .vista-strip button{flex-basis:calc(100% / 7)}
+ .vista-stat{gap:7px}.vista-stat bdi{font-size:19px}.vista-stat .sr-glyph{width:21px}
+ .vista-pin{left:23%}
+ #overview .hero-top{grid-template-columns:1fr}
+ #overview .hero-top #weatherIcon .wx{width:52px;height:52px}
+}
+@media(max-width:680px){
+ main{width:calc(100% - 24px);padding-top:calc(12px + env(safe-area-inset-top))}
+ header,body.aw-scrolled header{gap:5px;min-height:54px}
+ header>svg{width:31px;transform:none}
+ header h1,body.aw-scrolled header h1{font-size:19px}
+ header .brand-credit,header #snowradar-version{font-size:9.8px;line-height:1.45;letter-spacing:0;margin:0}
+ header .smart-toolbar [role=group],#elevChoices.elev-choices{padding:3px}
+ header .smart-toolbar button,#elevChoices.elev-choices button{font-size:12px;padding:4px 10px;min-height:35px}
+ header .glass-tool #glassToggle{min-width:40px;height:41px;width:41px}
+ .report-line{top:calc(69px + env(safe-area-inset-top));width:100%;justify-content:start;gap:5px}
+ .report-line button{font-size:11px;min-height:36px;padding:4px 9px}
+ .report-line .options-toggle{margin-left:auto}
+ .summit-tools{justify-content:center;min-height:313px;padding:46px 0 19px}
+ .vista-focus{gap:8px;align-items:center;max-width:100%}
+ .vista-place{min-height:39px;font-size:18px;padding:6px 12px;gap:7px}
+ .vista-place bdi{font-size:14px}
+ .vista-heading{gap:9px}
+ .vista-heading>bdi{font-size:clamp(56px,15.5vw,76px);letter-spacing:-3px}
+ .vista-heading .wx{width:106px;height:99px}
+ .vista-caption{font-size:14px;background:#102d5540;padding:3px 11px;border-radius:20px;flex-wrap:wrap;justify-content:center}
+ .vista-caption b{font-size:17px}
+ .vista-caption>bdi{font-size:12px}
+ .vista-pin{display:none}
+ #elevChoices.elev-choices button{min-width:77px}
+ #appSky .relief{top:calc(var(--scene-height)*.299);height:calc(var(--scene-height)*.49);background-position:calc(var(--bearing,40%) + 10%) top}
+ #appSky .relief.far{top:calc(var(--scene-height)*.283);height:calc(var(--scene-height)*.43)}
+ #appSky .sky-orb{top:calc(var(--scene-height)*.23)!important;left:-6%!important}
+ #appSky .sky-shade{background:linear-gradient(#09213f99,transparent 58%,var(--wash) 96%),radial-gradient(ellipse at 53% 24%,#102d557a,transparent 56%)}
+ #appSky .cloud2{left:-72%;top:calc(var(--scene-height)*.11);width:118vw;min-width:0}
+ .vista-deck{padding:0 11px;border-radius:24px}
+ .vista-stats{padding:12px 0}
+ .vista-stat{display:block;text-align:center}
+ .vista-stat .sr-glyph{height:21px;margin:0 auto 4px}
+ .vista-stat span{font-size:11px}
+ .vista-stat bdi{font-size:17px}.vista-stat small{font-size:10px}
+ .vista-alert #smart-title{font-size:13px}
+ .vista-title h3,main .panel>h3,main .panel>details>summary{font-size:14px}
+ .vista-strip button{flex-basis:20%;height:131px;padding:6px 0;font-size:14px}
+ .vista-strip .wx{width:34px;height:34px}
+ .vista-title{gap:2px}.vista-title h3{gap:5px}
+ .vista-arrows{gap:4px}
+ .vista-switch{gap:3px}
+ .vista-switch button{padding:3px 10px;min-height:38px;font-size:12px}
+ #days .day{min-width:0;flex:0 0 calc((100% - 14px) / 3);padding:7px 3px!important}
+ #days .day small:first-child{font-size:11px}
+ #days .day>.wx{width:40px;height:40px}
+ #days .day>b{font-size:12px;white-space:normal;max-width:100%}
+ #days .day small:nth-last-child(2){font-size:12px}
+ #daily>h3>small{flex:1 0 100%;text-align:right}
+ #dailySource{font-size:10px}
+ #overview .hero-top{padding:4px 12px;gap:5px}
+ #overview .hero-top .row{flex-wrap:wrap}
+ main .panel,body.sr3-compact main .panel{padding:10px 13px;border-radius:22px}
+ #overview .day-data{padding:0 9px}
+ .vista-alert{gap:4px}
+}
+@media(max-width:390px){
+ header .brand-credit{margin-left:-35px;font-size:9.6px}
+ header>svg{transform:translateY(-7px);width:30px}
+ header .smart-toolbar button{padding:4px 7px}
+ #days .day{flex-basis:calc((100% - 7px) / 2)}
+ .vista-stat bdi{font-size:15px}
+ .vista-heading .wx{width:85px;height:85px}
+ .vista-caption{font-size:12px}
+ .vista-caption b{font-size:14px}
+ .vista-switch button{padding-inline:7px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .vista-strip button,.vista-switch button,header .smart-toolbar button,.vista-arrows button{transition:transform .18s,background-color .2s}
+ .vista-strip button:active,.vista-switch button:active,header .smart-toolbar button:active,.vista-arrows button:active{transform:scale(.96)}
+}
+
+/* The floating rail appears as the brand leaves the viewport, never over the first chart. */
+.sr3-bottom.at-summit:not(:focus-within){transform:translate(-50%,calc(100% + 45px));opacity:0;pointer-events:none}
+@media(prefers-reduced-motion:no-preference){.sr3-bottom{transition:opacity .2s,transform .25s ease-out}}
+.sr-fold-button>span:first-child .sr-glyph{width:20px;height:20px}
+.sr-fold-button>span:first-child{display:inline-flex}
+body .vista-strip button>bdi.sr-reading{font:600 15px/1.45 "Segoe UI",sans-serif}
+body .vista-strip button>time.sr-reading{font:500 13px/1.55 "Segoe UI",sans-serif}
+body .vista-strip button[aria-pressed=true]>time.sr-reading{font-weight:700}
+body .vista-heading .sr-reading>small{font-size:.32em;letter-spacing:0;margin-inline-start:.14em}
+main .panel:not(#daily){background-color:rgba(var(--aw-ink),.03)}
+main .panel:not(#daily):not(.sr-folded),body.sr3-compact main .panel:not(#daily):not(.sr-folded),main .control-deck,main footer{background:linear-gradient(145deg,var(--glint),transparent 80%),var(--panel)}
+main .panel:not(#daily).sr-folded{background:var(--panel)}
+main .panel:not(#daily):not(.sr3-offscreen),main footer{backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px)}
+#days .day .day-description{overflow-wrap:anywhere;white-space:normal}
+#smart-indicators div+div{border:0}
+#smart-title .sr-reading{color:inherit}
+#overview .day-data .metric small{line-height:1.55}
+.vista-alert #smart-warnings{margin:0}
+.vista-switch bdi{margin-right:auto;margin-left:0}
+#appSky .cloud2,#appSky .cloud3{right:auto}
+#appSky .cloud1{right:auto}
+#appSky .sky-moon{width:37px;height:37px}
+#appSky .sky-sun{height:clamp(28px,3.8vw,60px)}
+#appSky .relief.far{opacity:calc(var(--reach)*.21)}
+.day-data .aw-compass,.sr3-gauge{isolation:isolate}
+#periods .period-icon .wx{width:39px;height:39px}
+@media(max-width:680px){
+ #appSky .cloud3{left:58%;min-width:0}
+ #appSky .sky-moon{height:29px;width:29px}
+ #appSky .cloud2{opacity:calc(.48 * var(--light))}
+ #days .day .sr-reading{font-size:12px}
+ body .vista-strip button>bdi.sr-reading{font-size:14px}
+ body .vista-strip button>time.sr-reading{font-size:12px}
+ #days .day{padding-block:5px!important}
+ #daily>h3{margin-bottom:4px}
+ .vista-deck #daily{padding:2px 0 8px}
+ .vista-hours{padding:4px 0 8px}
+ .vista-alert{padding:5px 0}
+ .vista-stats{padding:10px 0}
+ .summit-tools{min-height:290px;padding:43px 0 15px}
+ .vista-focus{gap:7px}
+}
+
+#elevChoices.elev-choices button small{color:inherit!important}
+@media(max-width:680px){
+ header,body.aw-scrolled header{padding:0!important;min-height:54px!important;height:auto!important}
+ .report-line{top:calc(71px + env(safe-area-inset-top))}
+ #days .day>b{line-height:1.55}
+}
+@media(max-width:350px){
+ header .brand-credit{letter-spacing:-.3px;font-size:9.4px}
+}
+
+@media(min-width:850px){#skiProBody.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.vista-heading .wx.unknown{opacity:.68;transform:scale(.62)}
+#csvPanel a{border-radius:16px}
+#appSky .sky-outgoing{position:absolute;inset:0;pointer-events:none;opacity:0}
+</style><!-- srv-style-end --></head><body data-app-sky="clear" data-app-phase="day"><div class="app-sky" id="appSky" aria-hidden="true"><div class="sky-orb sky-sun" id="appSun"></div><div class="sky-orb sky-moon" id="appMoon"></div><div class="sky-stars" id="appStars"></div><div class="sky-cloud cloud1"></div><div class="sky-cloud cloud2"></div><div class="sky-cloud cloud3"></div><div class="sky-cloud cloud4"></div><div class="sky-rain" id="appRain"></div><div class="sky-snow" id="appSnow"></div><div class="sky-fog"><div class="fogband fog1"></div><div class="fogband fog2"></div><div class="fogband fog3"></div></div><div class="sky-flash"></div></div><main><header><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#21364b"/><path d="M4 37 19 10 29 28 34 19 45 37Z" fill="#76d1f5"/><path d="M13 21 19 10 25 21 19 18Z" fill="white"/></svg><div class="grow"><h1>SnowRadar</h1><div class="brand-subline"><small id="snowradar-version" dir="ltr">v2.0 · 20261215.4</small><small class="brand-credit">Created by Farbod Vatanzadeh</small></div></div><div class="glass-tool"><button id="glassToggle" class="icon-button" type="button" aria-label="شفافیت شیشه" title="شفافیت Liquid Glass" aria-expanded="false" aria-controls="glassPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3C8 9 5 12 5 15a7 7 0 0 0 14 0c0-3-3-6-7-12Z"/><path d="M8 15a4 4 0 0 0 4 4"/></svg></button><div id="glassPop" hidden><label for="glassRange">شفافیت شیشه <output id="glassValue" dir="ltr">35%</output></label><input id="glassRange" type="range" min="0" max="80" step="5" value="35"><small>کمتر: خواناتر · بیشتر: آسمان واضح‌تر</small></div></div><button id="theme" class="icon-button" type="button" aria-label="تغییر تم" title="حالت روشن / تاریک">☀</button></header>
 <nav class="jumpnav" aria-label="بخش‌های برنامه"><a href="#daily"><span class="sr-icon sr-daily" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg></span>روزانه</a><a href="#overview"><span class="sr-icon sr-overview" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20 9 7l5 8 3-5 5 10ZM6 13l3 2 2-2"/><circle cx="17" cy="5" r="2"/></svg></span>نمای کلی</a><a href="#timeline"><span class="sr-icon sr-timeline" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M5 8v8m7-11v14m7-11v8"/><circle cx="12" cy="12" r="3" fill="var(--panel)"/></svg></span>خط زمانی</a><a href="#trends"><span class="sr-icon sr-trends" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"/><path d="M17 6h4v4"/></svg></span>نمودارها</a><a href="#uvPanel">☀ UV</a><a href="#compare"><span class="sr-icon sr-compare" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9h4v11m2 0V4h4v16m2 0V13h4v7M2 20h20"/></svg></span>مدل‌ها</a><a href="#settings"><span class="sr-icon sr-settings" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--panel)"/><circle cx="16" cy="12" r="2" fill="var(--panel)"/><circle cx="10" cy="18" r="2" fill="var(--panel)"/></svg></span>تنظیمات</a></nav><section class="control-deck" aria-label="تنظیمات پیش‌بینی"><div class="deck-title"><span class="eyebrow"><span class="sr-icon sr-location" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-8 7-13a7 7 0 0 0-14 0c0 5 7 13 7 13Z"/><circle cx="12" cy="9" r="2"/></svg></span>موقعیت و بازه پیش‌بینی</span><span class="deck-note">به‌روزرسانی هر ۳۰ دقیقه</span></div><div class="row toolbar"><select id="resort" class="grow" aria-label="پیست"></select><select id="horizon" aria-label="بازه"><option value="7">۷ روز</option><option value="10">۱۰ روز</option><option value="16">۱۶ روز</option></select><button class="primary" id="refresh"><span class="refresh-spin">↻</span> بروزرسانی</button></div><div class="elev-deck"><div class="elev-title"><b>ارتفاع پیش‌بینی</b><small id="activeElev" dir="ltr">—</small></div><div id="elevChoices" class="elev-choices"></div><div class="elev-custom"><input id="quickElev" type="number" min="-100" max="9000" step="1" aria-label="ارتفاع دلخواه به متر" placeholder="ارتفاع (m)"><button id="quickApply" type="button">ارتفاع دلخواه</button></div><p class="sub" id="elevNote"></p></div><div id="status" class="muted" role="status" aria-live="polite">در انتظار دریافت اطلاعات واقعی…</div>
 <div class="row" style="margin-top:7px"><label for="displayModel">مدل نمایش:</label><select id="displayModel" class="grow"><option value="auto">خودکار (میانگین چندمدلی)</option></select><button type="button" id="export" class="btnsmall">CSV ↓</button></div></section><section id="csvPanel" class="panel" hidden><h3><span class="sr-icon sr-csv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5Zm10 0v5h4M8 12h8m-8 4h8"/></svg></span>خروجی CSV</h3><p id="csvStatus" role="status" class="muted"></p><div class="row"><button type="button" id="csvShare" hidden>اشتراک‌گذاری / ذخیره در Files</button><a id="csvDownload" class="btnsmall" dir="ltr" hidden>Download CSV</a><button type="button" id="csvCopy" hidden>کپی متن CSV</button><button type="button" id="csvClose">بستن</button></div><textarea id="csvText" readonly dir="ltr" hidden aria-label="CSV" style="width:100%;height:120px;margin-top:8px;font:12px monospace;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px"></textarea></section><section id="daily" class="panel section-daily"><h3><span class="sr-icon sr-daily" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg></span>پیش‌بینی روزانه <small><span id="dailySource">مدل ترکیبی Open-Meteo</span></small></h3><div class="scroll"><div id="days" class="days"></div></div></section><section id="overview" class="panel hero" data-sky="unknown" data-windy="false"><div class="hero-top"><div class="alpine-scene" aria-hidden="true"><div class="snowfall" id="snowLayer"></div><div class="rainfall" id="rainLayer"></div><div class="wind-layer" id="windLayer"></div></div><div class="hero-kicker">خلاصه روز انتخاب‌شده</div><div class="row"><div class="grow"><h2 id="location">توچال</h2><small id="locmeta"></small></div><span class="pill" id="dateLabel">—</span></div><div class="row hero-readout"><div class="grow"><span class="temp" id="temperature">—</span><div id="condition" class="muted">بدون داده</div></div><div id="weatherIcon" style="font-size:50px">☁</div></div></div><div class="hero-info"><div class="grid" id="metrics"></div><p class="note" id="advice"></p></div></section>
 <section class="panel compact-timeline" id="timeline"><h3><span class="sr-icon sr-timeline" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M5 8v8m7-11v14m7-11v8"/><circle cx="12" cy="12" r="3" fill="var(--panel)"/></svg></span>خط زمانی ساعتی <small>Timeline 2D</small></h3><div class="tl-stage" id="tlStage"><div class="tl-head"><div><span id="tlTime" dir="ltr">12:00</span><small id="tlCondition">—</small></div><span id="tlIcon">—</span></div><div id="tlParticles" aria-hidden="true"></div></div><div class="tl-controls"><button id="tlPlay" type="button" aria-label="پخش خط زمانی">▶</button><input type="range" id="tlRange" min="0" max="23" value="12" dir="ltr" aria-label="ساعت پیش‌بینی"><button id="tlPrev" type="button" aria-label="ساعت قبل">−</button><button id="tlNext" type="button" aria-label="ساعت بعد">+</button></div><div class="tl-ticks" dir="ltr"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div><div id="tlMetrics" class="grid"></div><p class="sub">تصویر گرافیکی بر اساس پیش‌بینی مدل است؛ نه نمای زنده پیست.</p></section><section class="panel compact-period" id="periods"><details><summary><span class="sr-icon sr-periods" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></span>مقایسه صبح، بعدازظهر و شب</summary><div id="periodTable"></div><p class="sub">صبح ۰۶–۱۱، بعدازظهر ۱۲–۱۷، شب ۱۸–۰۵ همان تاریخ. دما بیشینه، دید کمینه و بارش مجموع هر بازه است.</p></details></section>
@@ -1550,6 +1838,76 @@ detailDirty=true;renderDetails();
  try{localStorage.setItem(key,'done')}catch{}
 })();
 
+// Shared SVG artwork from the approved standalone prototype. Keep the existing
+// code-to-condition mapping and accessible names for every production renderer.
+(()=>{
+const sky=document.getElementById('appSky');
+const svg=document.createElementNS(document.querySelector('header svg').namespaceURI,'svg');
+svg.setAttribute('width','0');svg.setAttribute('height','0');svg.setAttribute('aria-hidden','true');
+svg.innerHTML='<defs id="art"></defs>';
+sky.append(svg);
+const list=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const gradient=(id,colors)=>'<radialGradient id="'+id+'" cx=".29" cy=".18" r=".88">'+colors.split(' ').map((color,i)=>'<stop offset="'+[0,.32,.61,.86,1][i]+'" stop-color="#'+color+'"/>').join('')+'</radialGradient>';
+const ball=(x,y,r,id)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="url(#'+id+')"/>';
+const rays=list(12,i=>'<rect x="57" y="3" width="6" height="13" rx="3" transform="rotate('+i*30+' 60 60)" fill="url(#gold)"/>');
+const sunshine=rays+ball(60,60,37,'gold')+'<path d="M33 53Q38 28 67 30" stroke="#fff9ce" stroke-width="4" opacity=".8" fill="none" stroke-linecap="round"/>';
+const moon='<path d="M71 12A48 48 0 1 0 108 78A47 47 0 0 1 71 12" fill="url(#luna)"/><path d="M83 29l4 10 10 4-10 4-4 11-4-11-11-4 11-4Z" fill="#fff1bc"/>';
+const cloud='<g>'+ball(81,67,22,'shadow')+ball(48,57,31,'ice')+ball(75,58,23,'ice')+'<rect x="11" y="54" width="99" height="39" rx="19.5" fill="url(#bed)"/>'+ball(30,71,22,'ice')+ball(86,68,25,'ice')+ball(58,57,34,'ice')+'<path d="M15 81Q24 96 53 89Q83 98 104 82Q99 94 87 94H31Q21 94 15 81" fill="#aaccec" opacity=".58"/><path d="M34 47Q42 26 62 28" stroke="white" opacity=".77" stroke-width="4" fill="none" stroke-linecap="round"/></g>';
+const back=(shape,front)=>'<g transform="translate(40 0) scale(.66)">'+shape+'</g><g transform="translate(0 26) scale(.86)">'+front+'</g>';
+const flakes=list(3,i=>'<g transform="translate('+(29+i*31)+' '+(94+(i%2)*9)+')" stroke="#56cdfb" stroke-width="4.3" stroke-linecap="round"><path d="M0 -9V9M-8 -4.5 8 4.5M-8 4.5 8 -4.5"/></g>');
+const front='<g transform="translate(0 -14)">'+cloud+'</g>';
+const icons={clear:sunshine,night:moon,part:back(sunshine,cloud),moon:back(moon,cloud),cloud,snow:front+flakes,fog:front+'<path d="M20 88h61M44 101h57" stroke="#bce3f8" stroke-width="7" stroke-linecap="round"/>',rain:front+'<path d="m31 87-6 14m36-14-6 20m36-20-6 14" stroke="#34bdf6" stroke-width="7" stroke-linecap="round"/>'};
+
+icons.unknown='<path d="M60 11A49 49 0 1 1 59.9 11M44 60H76" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>';
+icons.storm=front+'<path d="M57 71 42 98H59L54 118 80 86H63L70 71Z" fill="#ffbe47"/>';
+$('art').innerHTML=gradient('gold','fffad8 ffe17b ffb42c ff8a12 ffbb3d')+gradient('ice','ffffff f4fbff d7e9fc 90b6dd c8e3f9')+gradient('bed','eef7ff dcecff bcd8ef 9abcd9 aed4f3')+gradient('shadow','accae6 a4c3df 98b6cc 658bb8 b5dcf2')+gradient('luna','ffffff d6efff 9cc4f7 6889cf e1f4ff')+'<linearGradient id="tint" x2="0" y2="1"><stop stop-color="#64c8fd" stop-opacity=".35"/><stop offset="1" stop-color="#49bfff" stop-opacity="0"/></linearGradient>'+Object.entries(icons).map(([k,v])=>'<symbol id="w-'+k+'" viewBox="0 0 120 120">'+v+'</symbol>').join('');
+
+wxIcon=function(code,night=false){
+ const kind=skyType(code),key=kind==='clear'&&night?'night':kind==='partly'?(night?'moon':'part'):kind;
+ const el=document.createElement('span');
+ el.className='wx '+kind;
+ el.setAttribute('role','img');
+ el.setAttribute('aria-label',weather(code)[1]);
+ el.innerHTML='<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#w-'+key+'"/></svg>';
+ return el;
+};
+const terrain=document.createElement('div');
+terrain.className='relief';
+const distant=terrain.cloneNode();
+distant.classList.add('far');
+sky.append(distant,terrain);
+for(const name of ['mist','tone','shade']){
+ const layer=document.createElement('div');
+ layer.className='sky-'+name;
+ sky.append(layer);
+}
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+// Crossfade two static gradients. Animating inherited sky colors would
+// invalidate every snow particle and SVG descendant on every frame.
+const outgoing=document.createElement('div');
+outgoing.className='sky-outgoing';
+sky.prepend(outgoing);
+let gradientBefore='',fade;
+function transitionSky(){
+ const background=getComputedStyle(sky).backgroundImage;
+ if(background===gradientBefore)return;
+ fade?.cancel();
+ if(gradientBefore&&!document.hidden&&!motion.matches&&outgoing.animate){
+  outgoing.style.backgroundImage=gradientBefore;
+  fade=outgoing.animate([{opacity:1},{opacity:0}],{duration:850,easing:'ease-out'});
+ }
+ gradientBefore=background;
+}
+new MutationObserver(transitionSky).observe(document.body,{attributes:true,attributeFilter:['data-app-phase','data-app-sky']});
+transitionSky();
+function pause(){
+ if(document.hidden||motion.matches)fade?.cancel();
+ sky.classList.toggle('at-rest',document.hidden||motion.matches)}
+document.addEventListener('visibilitychange',pause);
+motion.addEventListener('change',pause);
+pause();
+})();
+
 (()=>{const guide=document.getElementById('smart-skier');document.getElementById('overview').after(guide);guide.classList.add('panel');guide.hidden=false;
 function excludedFromWindow(h,i){const at=(i,k)=>h?.[k]?.[i];return at(i,'weather_code')>=95||at(i,'visibility')<1000||at(i,'wind_gusts_10m')>=60}
 function productionQuality(data,day){const h=data?.hourly,ii=dataDays(data)[day]||[],s=summary(data,day),at=(i,k)=>h?.[k]?.[i];let snowHours=ii.filter(i=>finite(at(i,'snowfall'))&&at(i,'snowfall')>0);let temp=snowHours.length&&snowHours.every(i=>finite(at(i,'temperature_2m')))?avg(snowHours.map(i=>at(i,'temperature_2m'))):null;return finite(s.snow)&&s.snow===0?'برف تازه ندارد':finite(temp)?(temp<=-5?'خشک / پودری محتمل':temp<0?'نسبتاً خشک':'مرطوب محتمل'):'—'}
@@ -1658,7 +2016,7 @@ function productionQuality(data,day){const h=data?.hourly,ii=dataDays(data)[day]
   get('smart-reason').textContent=reasons.join(' · ')||'اطلاعات کافی برای جمع‌بندی موجود نیست.';
   get('smart-best').textContent=best;
   const indicators=get('smart-indicators');indicators.replaceChildren();
-  for(const [label,value] of [['❄ برف تازه',measure(s.snow,'cm')],['❅ کیفیت برف',quality],['↝ شدت باد',measure(s.wind,'km/h')],['◉ دید افقی',visibility(s.vis)]]){const box=text('div','',indicators);text('small',label,box);text('strong',value,box)}
+  for(const [label,value] of [['برف تازه',measure(s.snow,'cm')],['کیفیت برف',quality],['شدت باد',measure(s.wind,'km/h')],['دید افقی',visibility(s.vis)]]){const box=text('div','',indicators);text('small',label,box);text('strong',value,box)}
   const warnings=get('smart-warnings');warnings.replaceChildren();
   function warn(title,id,time){const b=text('button',title,warnings);b.type='button';b.onclick=()=>jump(id,time)}
   if(adverse(low))warn(labels[low.level],'visibility-risk',low.time);
@@ -2227,38 +2585,203 @@ if(comparison){
 
 })();
 
-// Shared material library for the native SVG icons and chart strokes.
+// Presentation only. The production dashboard remains the sole source of
+// forecasts, selected date, timeline hour, warnings and stored choices.
 (()=>{
- const sky=document.getElementById('appSky');
- const defs=document.createElementNS(document.querySelector('header svg').namespaceURI,'svg');
- defs.setAttribute('width','0');
- defs.setAttribute('height','0');
- defs.innerHTML=`<defs>
- <radialGradient id="ice-cap" cx=".29" cy=".15" r=".86">
- <stop stop-color="#fff"/><stop offset=".42" stop-color="#f2fcff"/><stop offset=".74" stop-color="#b3dcfa"/><stop offset=".94" stop-color="#6992c0"/><stop offset="1" stop-color="#beddff"/>
- </radialGradient>
- <radialGradient id="solar" cx=".33" cy=".22" r=".82">
- <stop stop-color="#fffef6"/><stop offset=".4" stop-color="#ffe681"/><stop offset=".8" stop-color="#ffb01d"/><stop offset="1" stop-color="#ed6c0b"/>
- </radialGradient>
- <linearGradient id="polar-line"><stop stop-color="#3296eb"/><stop offset="1" stop-color="#11b3a5"/></linearGradient>
- </defs>`;
- sky.append(defs);
- const terrain=document.createElement('div');
- terrain.className='relief';
- sky.append(terrain);
- // Only a transform changes. No scroll listeners, canvas redraws or sensor access.
- const motion=matchMedia('(prefers-reduced-motion: reduce)');
- const stage=document.getElementById('tlStage');
- const observer=new IntersectionObserver(entries=>{
-  for(const entry of entries)entry.target.classList.toggle('at-rest',!entry.isIntersecting);
+const get=id=>document.getElementById(id);
+const q=selector=>document.querySelector(selector);
+const make=(tag,cls,parent,content)=>{
+ const el=document.createElement(tag);el.className=cls;
+ if(parent)parent.append(el);
+ if(content!==undefined)el.textContent=content;
+ return el;
+};
+const paths={settings:'M3 7h3m5 0h10M3 17h10m5 0h3M11 7a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M18 17a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0',close:'M6 6l12 12M6 18 18 6',pin:'M12 22S4 14 4 9a8 8 0 1 1 16 0c0 5-8 13-8 13ZM15 9a3 3 0 1 1-6 0 3 3 0 1 1 6 0',peak:'M2 19 10 4l5 8 3-4 5 11H2Zm5-9 3 2 2-3',down:'m6 9 6 6 6-6',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',left:'m15 6-6 6 6 6',right:'m9 6 6 6-6 6',calendar:'M4 5h16v16H4ZM8 3v4m8-4v4M4 10h16m-12 5h1m5 0h1',snow:'M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3M3 11l4-1-1-4m15 7-4 1 1 4M6 18l1-4-4-1m15-7-1 4 4 1',wind:'M3 8h10a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3',eye:'M2 12q10-15 20 0-10 15-20 0ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',drop:'M12 2Q5 11 5 15a7 7 0 1 0 14 0q0-4-7-13ZM9 15q0 3 3 3',info:'M21 12a9 9 0 1 0-18 0 9 9 0 1 0 18 0M12 11v6M12 7v.5',chart:'M3 4v16h18M6 15l4-6 4 3 7-8'};
+const ico=k=>'<svg aria-hidden="true" viewBox="0 0 24 24" class="sr-glyph"><path d="'+paths[k]+'"/></svg>';
+
+const signs={skiPro:'peak',confidence:'chart',compact16:'calendar',uvPanel:'sun',extraHistory:'clock',dashSettings:'settings',visibilityRisk:'eye',settings:'settings',compare:'chart',skiRanking:'peak',overview:'peak',timeline:'clock',daily:'calendar'};
+paths.sun='M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1';
+const header=q('header'),menu=get('glassPop'),mode=q('.smart-toolbar'),tools=q('.summit-tools'),report=q('.report-line');
+header.querySelector('svg').outerHTML='<svg width="42" height="42" viewBox="0 0 48 48"><path d="M3 38 20 7l9 15 5-7 12 23Z" fill="#94e9ff"/><path d="M3 38 20 7l9 15-7-4-3 6-4-2zM34 15l12 23-10-10-5 3-3-7Z" fill="#fff"/><path d="M3 38l21-10 22 10Z" fill="#4ab7df"/></svg>';
+header.insertBefore(mode,q('.glass-tool'));
+for(const b of mode.querySelectorAll('button'))b.textContent=b.dataset.mode==='simple'?'ساده':'حرفه‌ای';
+get('glassToggle').innerHTML=ico('settings');
+get('glassToggle').setAttribute('aria-label','ظاهر و شفافیت شیشه');
+get('glassToggle').title='ظاهر و شفافیت شیشه';
+const theme=make('div','vista-theme');theme.append('حالت نمایش',get('theme'));menu.prepend(theme);
+report.prepend(get('refresh'));
+report.append(q('.options-toggle'));
+tools.before(report);
+const pick=make('div','vista-place');
+const label=make('span','',pick);
+const height=make('bdi','sr-reading',pick);
+pick.insertAdjacentHTML('afterbegin',ico('pin'));
+pick.insertAdjacentHTML('beforeend',ico('down'));
+pick.append(get('resort'));
+const pin=make('div','vista-pin',tools);
+pin.innerHTML=ico('peak');
+const pinLabel=make('span','',pin);
+const focus=make('div','vista-focus',tools);
+const heading=make('div','vista-heading',focus);
+const picture=make('span','',heading),degrees=make('bdi','sr-reading',heading);
+const caption=make('div','vista-caption',focus);
+const condition=make('b','',caption);
+const apparent=make('span','',caption);
+const stamp=make('bdi','sr-reading',caption);
+focus.prepend(pick);focus.append(get('elevChoices'));
+const daily=get('daily'),guide=get('smart-skier');
+const deck=make('div','vista-deck');
+daily.before(deck);
+const stats=make('div','vista-stats',deck);
+const alert=make('div','vista-alert',deck);
+alert.append(get('smart-title'),get('smart-warnings'));
+deck.append(daily);
+const rail=make('section','vista-hours',deck);
+const title=make('div','vista-title',rail);
+const titleLabel=make('h3','',title);
+titleLabel.innerHTML=ico('clock')+'پیش‌بینی ساعتی';
+const clock=make('bdi','sr-reading',titleLabel);
+const arrows=make('div','vista-arrows',title);
+for(const [id,key,text] of [['tlPrev','left','ساعت قبل'],['tlNext','right','ساعت بعد']]){
+ const b=make('button','',arrows);
+ b.innerHTML=ico(key);b.setAttribute('aria-label',text);b.onclick=()=>get(id).click();
+}
+const fields=[['temperature_2m','دما','°C'],['wind_speed_10m','باد','km/h'],['visibility','دید','km'],['relative_humidity_2m','رطوبت','%']];
+const switches=make('div','vista-switch',rail);
+let field=0;
+fields.forEach(([,name,unit],i)=>{
+ const b=make('button','',switches,name);
+ b.title=unit;b.onclick=()=>{field=i;paintStrip()};
+});
+const units=make('bdi','sr-reading',switches);
+const viewport=make('div','vista-window',rail);
+const strip=make('div','vista-strip',viewport);
+const curve=document.createElementNS(q('header svg').namespaceURI,'svg');
+curve.setAttribute('aria-hidden','true');
+const overview=get('overview');
+// Retain the original day summary and folding controls after the hourly rail.
+for(const section of [overview,guide])section.classList.add('vista-section');
+for(const [id,key] of Object.entries(signs)){
+ const icon=get(id)?.querySelector(':scope > h3 .sr-fold-button>span:first-child,:scope > details > summary .sr-icon');
+ if(icon)icon.innerHTML=ico(key);
+}
+for(const icon of document.querySelectorAll('.sr-icon'))if(!icon.querySelector('svg')&&icon.textContent.trim())icon.innerHTML=ico('info');
+// Replace fallback header characters without touching accessible names or fold state.
+for(const icon of document.querySelectorAll('.sr-fold-button>span:first-child')){
+ if(!icon.querySelector('svg'))icon.innerHTML=ico('info');
+}
+const nav=q('.sr3-bottom');
+if('IntersectionObserver' in window){
+ const watchTop=new IntersectionObserver(([entry])=>nav.classList.toggle('at-summit',entry.isIntersecting));
+ watchTop.observe(header);
+}
+const uv=q('.sr3-bottom a[href="#uvPanel"]');if(uv)uv.innerHTML=ico('sun')+' UV';
+let stored={};
+try{stored=JSON.parse(localStorage.getItem('sr-section-fold-v1')||'{}')||{}}catch{}
+// Minimize secondary surfaces on first use. Never persist an inferred choice.
+for(const id of ['timeline','skiPro','uvPanel','skiRanking']){
+ const section=get(id),b=section.querySelector(':scope > h3 .sr-fold-button');
+ if(typeof stored[id]==='boolean'||!b)continue;
+ section.classList.add('sr-folded');b.setAttribute('aria-expanded','false');
+ b.setAttribute('aria-label','باز کردن '+section.querySelector('h3').innerText.trim());b.title='باز کردن بخش';
+}
+const clockAt=i=>lastData.hourly.time[i].slice(11,16);
+const value=(key,i)=>lastData?.hourly?.[key]?.[i];
+const timeAt=i=>Number(clockAt(i).slice(0,2));
+let indices=[],lastData,lastDate=false,previousHour,points=[],buttons=[];
+const display=(n,unit)=>!finite(n)?'—':number(n,unit,unit==='%'?0:1);
+const toKm=n=>finite(n)?n/1000:null;
+const sample=(key,i)=>key==='visibility'?toKm(value(key,i)):value(key,i);
+const statCells=[['snow','برف روز','cm'],['wind','باد','km/h'],['eye','دید افقی','km'],['drop','رطوبت','%']].map(([key,name,unit])=>{
+ const row=make('div','vista-stat',stats);row.innerHTML=ico(key);
+ const text=make('div','',row);make('span','',text,name);
+ const reading=make('bdi','sr-reading',text);
+ return n=>{reading.textContent=finite(n)?fmt(n,unit==='%'?0:1):'—';if(finite(n))make('small','',reading,' '+unit)};
+});
+function chart(){
+ if(!buttons.length)return;
+ const step=buttons[0].getBoundingClientRect().width;
+ if(!step)return;
+ const valid=points.filter(finite);
+ const lo=Math.min(...valid),hi=Math.max(...valid);
+ let path='',dots='',previous=null;
+ points.forEach((v,j)=>{
+  if(!finite(v)){previous=null;return}
+  const x=(j+.5)*step,y=lo===hi?20:34-26*(v-lo)/(hi-lo);
+  const mid=x-step/2;
+  path+=previous===null?'M'+x+' '+y:'C'+[mid,previous,mid,y,x,y].join(' ');
+  dots+='<circle cx="'+x+'" cy="'+y+'" r="'+(timeAt(indices[j])===tlHour?4.5:2.5)+'"/>';
+  previous=y;
  });
- observer.observe(stage);
- function pause(){sky.classList.toggle('at-rest',document.hidden||motion.matches)}
- document.addEventListener('visibilitychange',pause);
- motion.addEventListener('change',pause);
- pause();
-})();
-</script><!-- srv-script-end --><script id="snowradar-updater">
+ curve.setAttribute('width',String(step*buttons.length));
+ const area=valid.length===points.length&&valid.length>1?'<path d="'+path+'V42H'+step/2+'Z" fill="url(#tint)"/>':'';
+ curve.innerHTML=area+'<path d="'+path+'" stroke="currentColor" fill="none" stroke-width="2"/><g fill="currentColor">'+dots+'</g>';
+}
+function choose(center){
+ const active=buttons.find((b,j)=>timeAt(indices[j])===tlHour);
+ for(const b of buttons)b.setAttribute('aria-pressed',String(b===active));
+ if(active&&center)viewport.scrollLeft=active.offsetLeft-(viewport.clientWidth-active.offsetWidth)/2;
+ clock.textContent=active?clockAt(indices[buttons.indexOf(active)]):'—';
+ arrows.firstChild.disabled=tlHour===0||!buttons.length;
+ arrows.lastChild.disabled=tlHour===23||!buttons.length;
+ chart();
+}
+function paintStrip(){
+ const [key,,unit]=fields[field];
+ units.textContent=unit;
+ switches.querySelectorAll('button').forEach((b,j)=>b.setAttribute('aria-pressed',String(j===field)));
+ strip.replaceChildren();points=indices.map(i=>sample(key,i));
+ buttons=indices.map((i,j)=>{
+  const hour=timeAt(i),code=value('weather_code',i),b=make('button','',strip);
+  make('time','sr-reading',b,clockAt(i));
+  b.append(wxIcon(code,hour<6||hour>=18));
+  const n=points[j];
+  make('bdi','sr-reading',b,finite(n)?fmt(n,unit==='%'?0:1)+(field===0?'°':''):'—');
+  b.setAttribute('aria-label',[clockAt(i),weather(code)[1],display(n,unit)].join(' · '));
+  b.onclick=()=>{get('tlRange').value=hour;get('tlRange').dispatchEvent(new Event('input',{bubbles:true}))};
+  return b;
+ });
+ if(buttons.length)strip.append(curve);else make('p','muted',strip,get('refresh').disabled?'در حال دریافت پیش‌بینی…':'دادهٔ ساعتی در دسترس نیست');
+ choose(true);
+}
+function refresh(){
+ const data=activeData(),changed=data!==lastData||selected!==lastDate||!indices.length;
+ if(changed){
+  indices=selected&&data?(dataDays(data)[selected]||[]):[];
+  lastData=data;lastDate=selected;
+  paintStrip();
+  statCells[0](summarySnow(data));
+  for(const cell of document.querySelectorAll('td.period-icon')){
+   if(cell.querySelector('svg'))continue;
+   const code=[0,2,3,45,61,73,95].find(n=>weather(n)[0]===cell.textContent.trim());
+   if(finite(code))cell.replaceChildren(wxIcon(code));
+  }
+ }else if(previousHour!==tlHour)choose(true);
+ previousHour=tlHour;
+ const i=indices.find(i=>timeAt(i)===tlHour);
+ const location=point(),code=value('weather_code',i);
+ label.textContent=location.name;height.textContent=number(location.elev,'m');
+ pinLabel.textContent=location.name+' · '+number(location.elev,'m');
+ for(const b of get('elevChoices').children){const text=[...b.children].map(c=>c.textContent.trim()).filter(Boolean).join(' · ');b.setAttribute('aria-label',text);b.title=text}
+ const temp=value('temperature_2m',i);
+ degrees.textContent=finite(temp)?fmt(temp,1)+'°':'—';
+ if(finite(temp))make('small','',degrees,'C');
+ picture.replaceChildren(wxIcon(code,tlHour<6||tlHour>=18));
+ condition.textContent=weather(code)[1];
+ apparent.textContent='دمای حسی ';
+ make('bdi','sr-reading',apparent,display(value('apparent_temperature',i),'°C'));
+ stamp.textContent=i===undefined?'—':clockAt(i);
+ statCells[1](value('wind_speed_10m',i));statCells[2](toKm(value('visibility',i)));statCells[3](value('relative_humidity_2m',i));
+}
+function summarySnow(data){return selected&&data?summary(data,selected).snow:null}
+
+const watch=new MutationObserver(refresh);
+for(const id of ['tlTime','days'])watch.observe(get(id),{childList:true});
+watch.observe(get('refresh'),{attributes:true,attributeFilter:['disabled']});
+new ResizeObserver(()=>choose(true)).observe(viewport);
+new MutationObserver(()=>{if(document.body.dataset.skierMode==='simple'&&field){field=0;paintStrip()}}).observe(document.body,{attributes:true,attributeFilter:['data-skier-mode']});
+refresh();
+})();</script><!-- srv-script-end --><script id="snowradar-updater">
 /* App-update lifecycle, isolated from the original forecast/calculation scripts. */
 (()=>{
  'use strict';

@@ -103,7 +103,7 @@
   get('smart-reason').textContent=reasons.join(' · ')||'اطلاعات کافی برای جمع‌بندی موجود نیست.';
   get('smart-best').textContent=best;
   const indicators=get('smart-indicators');indicators.replaceChildren();
-  for(const [label,value] of [['❄ برف تازه',measure(s.snow,'cm')],['❅ کیفیت برف',quality],['↝ شدت باد',measure(s.wind,'km/h')],['◉ دید افقی',visibility(s.vis)]]){const box=text('div','',indicators);text('small',label,box);text('strong',value,box)}
+  for(const [label,value] of [['برف تازه',measure(s.snow,'cm')],['کیفیت برف',quality],['شدت باد',measure(s.wind,'km/h')],['دید افقی',visibility(s.vis)]]){const box=text('div','',indicators);text('small',label,box);text('strong',value,box)}
   const warnings=get('smart-warnings');warnings.replaceChildren();
   function warn(title,id,time){const b=text('button',title,warnings);b.type='button';b.onclick=()=>jump(id,time)}
   if(adverse(low))warn(labels[low.level],'visibility-risk',low.time);
