@@ -1,0 +1,180 @@
+/* V2 ski workspace. The original dashboard stays mounted with its saved state. */
+#skiTabs{display:flex;position:relative;max-width:670px;margin:0 auto 13px;padding:5px;gap:4px;background:linear-gradient(125deg,#183853a8,#071d35ca);border:1px solid #fff4;box-shadow:inset 0 1px #fff2,0 6px 26px #0b264329;border-radius:26px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+#skiTabs button{flex:1;display:grid;justify-items:center;align-content:center;gap:2px;min-width:0;background:none;color:white;border:0;border-radius:21px;padding:7px 1px;font:600 13px/1.26 "Segoe UI",sans-serif}
+#skiTabs small{font-size:11px;color:inherit;opacity:.86}
+#skiTabs svg{width:26px;height:26px;filter:drop-shadow(0 3px 4px #06203970)}
+#skiTabs button[aria-pressed=true]{background:linear-gradient(150deg,#fff,#bceaff);color:#082e50;box-shadow:0 3px 11px #06192f47}
+#skiTabs button[aria-pressed=true] svg{filter:drop-shadow(0 1px 2px #0b304c90) brightness(.83)}
+body[data-ski-view]:not([data-ski-view=weather]) :is(.vista-pin,.vista-heading,.vista-caption,.sr3-bottom),#skiPanel:not([hidden])~*{display:none!important}
+body[data-ski-view]:not([data-ski-view=weather]) .summit-tools{min-height:0;padding:52px 0 16px;justify-content:center}
+body[data-ski-view]:not([data-ski-view=weather]) .vista-focus{flex-direction:row;align-items:center;justify-content:center;flex-wrap:wrap}
+#skiPanel{margin:auto;max-width:950px;background:linear-gradient(145deg,var(--glint),transparent 80%),var(--panel);color:var(--text);border:1px solid var(--ring-edge);border-radius:29px;box-shadow:0 14px 40px #001c3d20,inset 0 1px #fff2;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:10px 24px 18px;font-size:15px}
+#skiPanel :is(button,bdi){color:inherit;font-variant-numeric:tabular-nums}
+#skiPanel button{border:0;box-shadow:none;background:var(--soft);min-height:44px;font-size:14px;padding:6px 14px;border-radius:17px}
+#skiPanel button[aria-pressed=true]{color:var(--on);background:var(--accent)}
+#skiPanel button:disabled{opacity:.42}
+#skiPanel bdi{direction:ltr;unicode-bidi:isolate;white-space:nowrap;display:inline-block;font:600 1.15em/1.45 "Segoe UI",sans-serif}
+#skiPanel bdi small{font-size:.68em;font-weight:500;opacity:.85}
+.ski-context,.ski-context>div,.ski-row,.ski-stage h2,.ski-jumps,.ski-basis{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ski-context{padding-bottom:10px}
+.ski-context>div{flex:1;max-width:335px}
+.ski-context small,.ski-note,.ski-values span,.ski-level .ski-row span:not(.wx),.ski-compare article>small{color:var(--muted);font-size:13px}
+#skiPanel .vista-alert{border-block:1px solid var(--line);padding:10px 0}
+#skiPanel #smart-warnings button{color:var(--warn);background:var(--soft)}
+.ski-stage h2{margin:12px 0 10px;font-size:21px;font-weight:650}
+#skiPanel h2 bdi{font-size:15px;color:var(--accent);letter-spacing:.3px}
+.ski-note{line-height:1.9;margin:11px 0 0}
+.ski-mountain{display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
+.ski-scape{isolation:isolate;position:relative;min-height:325px;background:linear-gradient(172deg,#255783,#97cef2 38%,#18385c 92%);overflow:hidden;border-radius:22px}
+.ski-scape:before,.ski-scape:after,.ski-snow:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1}
+.ski-scape:before{background:var(--peak-image) 40% 100%/auto 84% no-repeat;filter:drop-shadow(0 -5px 13px #fff4)}
+.ski-scape:after{background:radial-gradient(circle at 13% 17%,#fffad9 0 1%,#fff6d988 3%,transparent 23%),linear-gradient(transparent 46%,#103059ba)}
+[data-app-phase=night] .ski-scape{background:linear-gradient(#04122b,#345484 50%,#162d49)}
+[data-app-phase=night] .ski-scape:before{filter:brightness(.58)}
+[data-app-phase=night] .ski-scape:after{background:linear-gradient(transparent,#071f46a8)}
+#skiPanel .ski-scape button{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);white-space:nowrap;color:#fff;background:#082441cf;border:1px solid #fff6;box-shadow:0 4px 16px #041e4044;border-radius:26px;font-size:14px}
+.ski-scape button:before{content:'';display:inline-block;width:8px;height:8px;border-radius:50%;background:#c9f3ff;box-shadow:0 0 0 4px #8ee4ff38;margin-left:10px}
+#skiPanel .ski-scape button[aria-pressed=true]{background:#e2f9ff;color:#113c62}
+.ski-scape button[aria-pressed=true]:before{background:#1380b7}
+.ski-levels{display:grid;gap:7px;align-content:center}
+#skiPanel .ski-level{display:block;width:100%;padding:11px 14px;min-height:66px}
+#skiPanel .ski-level[aria-pressed=true],.ski-current{background:linear-gradient(130deg,#5adfff24,var(--soft));color:inherit;box-shadow:inset 0 0 0 1px var(--accent)}
+.ski-level .wx{width:42px;height:42px}
+.ski-row>strong{font-weight:600}
+.ski-values,.ski-compare,.ski-snow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));text-align:center}
+.ski-values{margin-top:8px}
+.ski-values>div+div,.ski-compare article+article{border-inline-start:1px solid var(--line)}
+.ski-values span,.ski-compare article>small,.ski-weather>span:last-child{display:block}
+.ski-compare{margin-top:12px}
+.ski-compare article{padding:14px 4px;border-radius:20px;min-width:0}
+.ski-compare h3{display:block;font-size:19px;margin:0;text-align:center}
+.ski-weather{display:grid;justify-items:center;gap:4px;padding-top:6px}
+.ski-weather .wx,.ski-empty{width:89px;height:89px;display:grid;place-items:center}
+.ski-weather strong{font-size:25px}
+.ski-compare .ski-values{grid-template-columns:1fr;margin:12px 8px}
+.ski-compare .ski-values>div{display:flex;justify-content:space-between;align-items:center;border:0;border-top:1px solid var(--line);padding:6px 9px}
+.ski-compare article>small{line-height:1.7}
+.ski-jumps{direction:ltr}
+.ski-jumps button,.ski-basis button{flex:1}
+body[data-ski-view=ski] #skiPanel{background:linear-gradient(155deg,#133856f5,#041527f7);color:white;--muted:#deefff;--accent:#94ecff;--soft:#ffffff18;--on:#082341;--line:#ffffff33}
+body.light[data-ski-view=ski] #skiPanel{background:#f3fbfffa;color:#061a30;--muted:#274665;--accent:#005e87;--on:white;--soft:#14456410;--line:#14456426}
+.ski-readout{display:flex;align-items:center;justify-content:center;gap:18px;text-align:center}
+.ski-readout .wx{width:130px;height:130px}
+#skiPanel .ski-readout bdi{font-size:70px;line-height:1.18}
+.ski-readout strong{display:block;font-size:19px}
+body[data-ski-view=ski] .ski-values{grid-template-columns:repeat(4,1fr);margin:18px 0;font-size:23px}
+body[data-ski-view=ski] .ski-values span{font-size:16px}
+body[data-ski-view=ski] #skiPanel button{min-height:59px;font-size:17px;font-weight:650;padding:7px}
+.ski-snow{grid-template-columns:1fr 1fr;border-radius:20px;padding:26px 8px;background:linear-gradient(120deg,#132d4f,#386690);color:#fff;isolation:isolate;position:relative;overflow:hidden;margin-bottom:16px}
+.ski-snow:before{background:linear-gradient(#0b29506b,#0d274be6),var(--peak-image) center top/cover;opacity:.86}
+.ski-bank{padding:0 9px}
+#skiPanel .ski-bank bdi{display:block;font-size:34px;margin:9px auto}
+.ski-bank>div{background:#081c365c;box-shadow:inset 0 1px 3px #0004;border-radius:10px}
+.ski-bank i{display:block;height:11px;border-radius:10px;background:linear-gradient(#fff,#81b7e7)}
+.ski-bank:last-child i{background:linear-gradient(#d3faff,#3ac4ed)}
+.ski-bars{display:flex;height:145px;margin-top:8px}
+#skiPanel .ski-bars button{display:flex;flex-direction:column;justify-content:end;align-items:center;min-width:0;flex:1;background:transparent;padding:4px 0;border-radius:8px;font-size:13px}
+#skiPanel .ski-bars button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent);background:#5adfff22;color:inherit}
+.ski-bars span{display:flex;align-items:end;justify-content:center;background:var(--soft);width:67%;height:100%;border-radius:6px}
+.ski-bars i{border-radius:7px;background:linear-gradient(#cefbff,#3494d7);width:100%}
+.ski-bars small{height:20px}
+
+@media(max-width:780px){
+ #skiTabs{padding:4px;gap:2px;border-radius:20px}
+ #skiTabs button{font-size:clamp(10px,2.7vw,13px);border-radius:16px}
+ #skiTabs svg{width:22px;height:22px}
+ #skiPanel{padding:9px 12px 14px;font-size:14px;border-radius:23px}
+ .ski-context{display:grid;grid-template-columns:1fr;gap:4px}
+ .ski-context>div{max-width:none;gap:4px}
+ .ski-context small{text-align:center;grid-row:3}
+ .ski-context button{width:27%}
+ .ski-context strong{font-size:13px}
+ .ski-mountain{grid-template-columns:1fr;gap:8px}
+ .ski-scape{min-height:218px}
+ .ski-scape:before{background-size:cover;background-position:center 19%;top:12%}
+ .ski-stage h2{font-size:17px}
+ .ski-row{gap:4px}
+ #skiPanel button{padding:6px;font-size:13px}
+ .ski-note,.ski-values span,.ski-compare article>small,.ski-level .ski-row span:not(.wx){font-size:11px}
+ .ski-level .wx{width:30px;height:30px}
+ #skiPanel .ski-level{padding:8px;min-height:48px}
+ .ski-compare h3{font-size:15px}
+ .ski-weather .wx,.ski-empty{width:62px;height:62px}
+ .ski-weather strong{font-size:17px}
+ .ski-compare .ski-values{margin:8px 0}
+ .ski-compare .ski-values>div{display:block;padding:6px 0;font-size:13px}
+ .ski-compare article{padding:10px 1px;font-size:13px}
+ body[data-ski-view=ski] .ski-values{grid-template-columns:1fr 1fr;row-gap:12px;font-size:19px}
+ body[data-ski-view=ski] .ski-values>div:nth-child(3){border:0}
+ .ski-readout .wx{width:98px;height:98px}
+ #skiPanel .ski-readout bdi{font-size:clamp(42px,12vw,60px)}
+ .ski-jumps{gap:4px}
+ body[data-ski-view=ski] #skiPanel button{font-size:14px;min-height:55px;padding:3px}
+ #skiPanel .ski-bank bdi{font-size:23px}
+ .ski-bank{font-size:12px}
+ .ski-bars{overflow-x:auto}
+ #skiPanel .ski-bars button{min-width:24px}
+}
+@media(max-width:365px){
+ #skiTabs button{font-size:9px}
+ .ski-compare article{font-size:11px}
+ .ski-weather strong{font-size:14px}
+ .ski-level .ski-row{flex-wrap:wrap}
+ .ski-context strong{font-size:11px}
+ body[data-ski-view=ski] #skiPanel button{font-size:12px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #skiTabs button,#skiPanel button{transition:transform .15s,background-color .2s}
+ #skiTabs button:active,#skiPanel button:active{transform:scale(.97)}
+ #skiPanel .ski-scape button:active{transform:translate(-50%,-50%) scale(.96)}
+}
+
+.ski-route{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1px 3px #07213e)}
+.ski-context svg{display:none}
+#skiPanel .ski-bank>bdi{line-height:1.3}
+#skiPanel .ski-row>span:not(.wx){max-width:42%}
+#skiPanel .ski-scape button{min-height:44px}
+#skiPanel .ski-compare article>small bdi,#skiPanel .ski-level .ski-row span bdi{font-size:1em}
+@media(min-width:781px){
+ #skiPanel .ski-compare article{padding:9px 10px}
+ .ski-weather .wx,.ski-empty{width:74px;height:74px}
+}
+@media(max-width:780px){
+ body[data-ski-view]:not([data-ski-view=weather]) .summit-tools{padding:44px 0 10px}
+ body[data-ski-view]:not([data-ski-view=weather]) .vista-place{min-height:36px;font-size:16px}
+ .ski-context{grid-template-columns:1.14fr 1fr;gap:3px 8px;padding-bottom:5px}
+ .ski-context small{grid-row:2;grid-column:span 2;font-size:11px}
+ #skiPanel .ski-context button{width:41px;padding:0;display:grid;place-items:center}
+ .ski-context button span{display:none}
+ .ski-context svg{display:block}
+ #skiPanel .vista-alert{padding:6px 0}
+ .ski-stage h2{margin-block:7px}
+ .ski-values{margin-top:5px}
+ .ski-readout .wx{width:86px;height:86px}
+ .ski-scape{min-height:199px}
+ .ski-weather .wx,.ski-empty{width:55px;height:55px}
+ .ski-jumps button{direction:ltr}
+ .ski-note{line-height:1.7;margin-top:8px}
+ .ski-snow{padding-block:18px}
+ .ski-compare article>small bdi{display:block!important}
+ #skiTabs{margin-bottom:9px}
+}
+@media(max-width:390px){
+ #skiPanel .ski-context button{width:33px}
+ .ski-context>div{gap:1px}
+ .ski-context strong{font-size:11px}
+ .ski-context{gap:4px}
+ #skiPanel .ski-level .ski-row>span:not(.wx){max-width:32%}
+}
+
+#skiPanel .ski-site,.ski-compare h3{display:flex;align-items:center;justify-content:center;min-height:44px;background:transparent;font-size:17px;font-weight:650;gap:4px;padding:0;width:100%;margin:0;font-family:inherit}
+#skiPanel .ski-site span{color:var(--accent);font-size:.82em}
+body:is([data-app-sky=fog],[data-app-sky=cloud],[data-app-sky=rain],[data-app-sky=snow],[data-app-sky=storm]) .ski-scape:after{background:linear-gradient(#bacddd44,transparent 45%,#102b4b99)}
+body[data-app-sky=fog] .ski-scape:before{opacity:.52}
+.ski-bars{scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+@media(max-width:780px){
+ #skiPanel .ski-site,.ski-compare h3{font-size:14px}
+ .ski-compare article{padding-block:0 10px}
+ .ski-compare .ski-values>div{padding-block:4px}
+ .ski-snow{margin-bottom:8px}
+}
