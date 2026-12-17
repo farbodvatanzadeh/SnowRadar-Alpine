@@ -81,3 +81,192 @@ Smart skier branch started from production 63ad55e. Adding a local presentation 
 Smart Skier build 20261202.8 complete on feature/smart-skier-experience. 63 regression tests and 5 responsive Edge viewport comparisons passed. Validation: intelligence/docs/SMART_VALIDATION.txt. Local delivery only.
 2026-12-13 · 2.0 audit complete. Verified main bd151e1, SHA-256 578574fbf4593e2e0d5b5feb3b5a1c0c5ceeae3b30b4658adc642769bc49b832. Recovery branch backup/snowradar-20261202.16. Work on feature/snowradar-2. Keep all distinct tools. Consolidate duplicate navigation, redundant scene and conflicting legacy styling.
 SnowRadar 2.0 candidate 20261213.3 complete. 71 tests passed, both browser regressions and seven-width review complete. Audit and release instructions under intelligence/docs/SNOWRADAR_2_*. Review assets in sibling SnowRadar-2-review folder. Await owner approval for publication.
+
+## 2026-12-17 · SnowRadar 2.0 weather graphics · 20261217.7
+
+Local review candidate on `feature/weather-3d-engine`, based on `6b4fb32`.
+Local main and GitHub main matched at inspection. Production metadata was
+`20261215.7`. All work remains uncommitted. No publication or deployment.
+
+### Implementation
+
+The selected forecast hour, coordinates and elevation drive one WebGL scene.
+Solar elevation is approximate and independent of theme. The daily cards keep
+the approved skiing-window summary. The background uses a GLSL volume sampled
+from a packed noise texture, indexed 3D terrain, the existing ridge art and
+depth-scaled Canvas particles. The terrain is illustrative, without surveyed
+resort geometry. Cloud opacity, fog and precipitation intensity are visual
+choices only. Concurrent rain and snow produce mixed artwork. Freezing rain
+uses the rain artwork. No new forecast request or numerical output.
+
+Native WebGL keeps the renderer small without a third-party runtime. A Node
+ray tracer renders geometry into shared transparent PNG layers. CSS animates
+the layers, without creating per-icon contexts. The gallery shows 13 variants.
+The appearance menu saves Auto, Battery Saver or Full 3D under
+`snowradar-graphics-v1`. Auto limits repeated strip motion and adjusts sky
+resolution. Battery Saver and reduced motion render still frames. The approved
+CSS sky remains available when WebGL is unavailable. Runtime graphics are
+embedded in the verified app shell for offline use.
+
+### Changed files
+
+- `index.html`, `ui/approved.js`, `ui/ski.js` integrate hourly and peer artwork.
+- `ui/weather-engine.js`, `ui/weather-engine.css`, `ui/weather-icons.json`
+  contain rendering code, styles and generated layers.
+- `tools/render-weather-icons.mjs`, `tools/build-weather.mjs` generate and embed
+  artwork and produce `weather-gallery.html`.
+- `tools/preview.mjs`, `tools/review.mjs`, `tools/weather.test.mjs` support review.
+- `sw.js`, `version.json`, `update.html` carry release metadata.
+- `DEVELOPMENT_PROGRESS.md` records this handoff.
+
+### Validation and performance
+
+82 tests passed, including all 79 original tests unchanged. The separate Edge
+review passed. Synthetic provider fixtures exercised Simple and Professional,
+the ski views, day and hour changes, graphics settings, reduced motion,
+WebGL disabled, simulated context loss and restoration, local service worker
+control and offline reload with cached data. The review used widths 320, 390,
+428, 768 and 1280 CSS pixels. Seven normal model calls were intercepted at
+startup. No live weather requests were needed for the review. The calculation
+fixtures, release integrity and update tests passed. Rebuilding the graphics
+preserved the exact HTML SHA-256 digest
+`61fd0f6abf6e35ad8be2df104ce554d434ba09580978f2a0a7171d84e0bf82f8`.
+
+| Headless Edge at 428 × 926 | Production | Auto | Auto snow |
+| --- | ---: | ---: | ---: |
+| HTML bytes | 515353 | 601311 | 601311 |
+| gzip bytes | 223743 | 279870 | 279870 |
+| Main thread task time / elapsed | 5.9% | 12.5% | 14.0% |
+| JS heap after sample, decimal MB | 2.15 | 2.30 | 2.65 |
+| Browser animation callbacks / s | 144 | 144 | 144 |
+
+Two-second samples on desktop NVIDIA RTX 2080 via ANGLE. Browser callback
+rate measures scheduling availability. The engine draws precipitation at up to
+about 30 Hz and updates steady cloud cover more slowly. Auto used a 342 px
+drawing buffer width at 428 CSS pixels, Battery Saver 171 and Full 3D 428 at
+DPR 1. Samples vary with workload and garbage collection. GPU utilization,
+VRAM, battery drain and sustained thermal behavior remain unmeasured.
+No physical iPhone, Android or Safari testing. Verify these and the live
+upgrade path before release approval. No production update was attempted.
+
+### Continue on another computer
+
+Start with a clean clone at `6b4fb32` and create the local feature branch.
+Extract the handoff ZIP over that clean checkout. The ZIP contains changed
+files only. Verify `git status` before editing. Use Node 24 from the repository
+root. Run `node tools/preview.mjs` and visit `http://localhost:4173/` or
+`/weather-gallery.html`. Run `node --test intelligence/tests/*.test.mjs tools/weather.test.mjs`
+and, with the preview running, `node tools/review.mjs`. Set `SNOWRADAR_BROWSER`
+to a Chromium executable if Edge is unavailable. Review screenshots go into
+the sibling SnowRadar-3D-review folder.
+
+After artwork changes run `node tools/render-weather-icons.mjs`. Run
+`node tools/build-weather.mjs` after graphics changes. This updates the marked
+graphics regions only. Keep the existing UI source mirrors in sync with their
+inline counterparts. After further HTML edits use `node prepare-release.mjs YYYYMMDD.N`
+with a fresh build number and repeat tests. Await owner approval for Git and
+release actions.
+
+## 2026-12-17 · Cinematic weather · SnowRadar 2.0 build 20261217.10
+
+Local review candidate on `feature/weather-3d-engine`, based on `6b4fb32`.
+This replaces the graphics and measurements in the preceding checkpoint.
+The branch is local, with no commit, push, merge or deployment.
+
+### What changed
+
+- In the existing appearance menu, choose Ultra 3D for the most detailed
+  desktop rendering. Auto is the default and adjusts resolution to frame
+  timing. Full 3D increases the render budget. Battery Saver draws on demand.
+  The existing graphics preference key and reduced-motion behavior are retained.
+- `ui/alpine-renderer.js` uses one WebGL 2 context with custom GLSL. Direct
+  WebGL allows separate render targets and update rates without a scene graph
+  or a Three.js runtime. Terrain is generated locally from warped ridges.
+  Ultra uses a 3072 × 2304 height map, a perspective grid with up to 1250
+  depth rows, surface normals, slope-based snow and rock, microfacet
+  reflections, ambient occlusion and light rays sampled against the terrain.
+- Sky rendering includes approximate atmospheric scattering and extinction,
+  up to 48 samples per cloud ray, directional self-shadowing and twilight.
+  The compositor applies distance fog, drifting cloud shadows, tone mapping
+  and dithering. GPU point sprites model wind, fall speed and depth. The
+  terrain and sky are cached independently of precipitation. If WebGL 2
+  fails, the original lightweight sky remains available.
+- `ui/weather-engine.js` reads the selected model, coordinates, elevation,
+  date and hour. The renderer uses illustrative terrain and approximate solar
+  angles. It does not reconstruct the actual resort or simulate weather physics.
+  The UI theme is independent of the forecast lighting.
+- `tools/render-weather-icons.mjs` generates shared transparent layers with
+  volumetric cloud integration, shadow rays, textured sun and moon, snow
+  crystals and droplets. Layer motion is animated at runtime. The icons use
+  pre-rendered 3D artwork to avoid per-icon WebGL contexts.
+- Four visual passes addressed overly steep spires, snow coverage, midday
+  contrast, cloud sampling, sunlight, nighttime framing and caption readability.
+  The review uses synthetic forecasts. Terrain and sunset captures hide the UI
+  for inspection. The other captures show the integrated interface.
+
+### Files and handoff
+
+The changed-file ZIP includes `index.html`, `version.json`, `update.html`,
+`sw.js`, `DEVELOPMENT_PROGRESS.md`, `weather-gallery.html`, the UI files
+`ui/alpine-renderer.js`, `ui/weather-engine.js`, `ui/weather-engine.css`,
+`ui/weather-icons.json`, `ui/approved.js`, `ui/ski.js` and the tools
+`tools/build-weather.mjs`, `tools/render-weather-icons.mjs`, `tools/preview.mjs`,
+`tools/review.mjs` and `tools/weather.test.mjs`.
+
+On another computer, create the feature branch from a clean checkout of
+`6b4fb32` and extract the changed files over it. Use Node 24. From the root,
+run `node tools/preview.mjs` and visit `http://localhost:4173/`. The standalone
+icon gallery is at `/weather-gallery.html`. Run
+`node --test intelligence/tests/*.test.mjs tools/weather.test.mjs` and, with
+the preview running, `node tools/review.mjs`. Set `SNOWRADAR_BROWSER` if needed.
+The review writes to the sibling SnowRadar-Cinema folder. After source edits
+regenerate icons if applicable, run `node tools/build-weather.mjs` and prepare
+a new build with `node prepare-release.mjs YYYYMMDD.N`. Repeat validation.
+Keep Git and release actions pending owner approval.
+
+### Verification
+
+82 tests passed, including all 79 original tests without edits. These cover
+forecast fixtures, Ski Experience, update guards, tamper rejection and offline
+operation. The worker diff contains only the build and digest. No added weather
+API calls. SHA-256 of the shipped HTML for this candidate is
+`91cbfa0363707df50a074713fdab5a4395cdf5e3a298e76ac5347ec1e5a7b8f6`.
+The shell grew from 515,353 to 640,402 bytes, or 223,743 to 307,136 gzip bytes.
+
+The separate Edge browser review passed. It exercised the forecast strip
+and main scene, all four quality settings, reduced motion, theme changes,
+WebGL loss and restoration, the no-WebGL fallback and an offline reload
+under service worker control. Width checks included 320, 390, 428, 768,
+1280 and 1920 CSS pixels.
+
+### Snowfall performance
+
+Headless Edge on Windows, ANGLE D3D11, GeForce RTX 2080. The comparison
+uses the same synthetic snowfall selection in the production HTML from
+`6b4fb32` and this candidate. The phone viewport uses desktop hardware
+at device scale 1. Samples ran for four seconds each after settling.
+
+| Viewport and mode | Scene draws/s | Sky draws/s | Main thread busy | JS heap MB | GPU median |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 428 × 926 baseline | — | — | 16.5% | 2.55 | 11% |
+| 428 × 926 Auto | 29.0 | 5.7 | 14.0% | 2.76 | 13% |
+| 1920 × 1080 baseline | — | — | 8.4% | 2.56 | 8% |
+| 1920 × 1080 Auto | 29.0 | 6.0 | 14.5% | 2.85 | 10% |
+| 1920 × 1080 Full 3D | 47.9 | 12.0 | 21.6% | 2.76 | 20% |
+| 1920 × 1080 Ultra 3D | 48.1 | 24.2 | 20.4% | 2.79 | 33% |
+
+Draw rates count WebGL submissions. Displayed FPS can differ. The baseline
+uses CSS. No terrain redraws occurred during steady snowfall. Battery Saver
+also stopped scene draws when idle. At 1080p the measured Auto, Full and
+Ultra backing widths were 1687, 1920 and 2592 pixels respectively.
+
+Main thread time and JS heap come from browser performance metrics.
+GPU utilization was sampled every 500 ms with nvidia-smi and includes
+all desktop activity. The samples cannot isolate app VRAM or establish
+sustained performance, power use or a reliable speedup.
+
+### Remaining validation
+
+Physical iPhone Safari and Android testing is still needed for high-DPI
+rendering, sustained frame pacing, memory pressure, battery and thermal
+behavior. Review the visuals with the owner before any release action.
