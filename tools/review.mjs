@@ -88,6 +88,43 @@ async function bench(name){
 }
 console.log('Renderer',await run("(()=>{const gl=document.querySelector('.sr-weather-canvas').getContext('webgl2'),ext=gl.getExtension('WEBGL_debug_renderer_info');return ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)})()"));
 await bench('new');
+// Dashboard interactions must use the existing seven fixture requests.
+const visiblePanels=()=>run("dashDefault.filter(id=>document.getElementById(id).offsetHeight>0)");
+const primary=['timeline','skiPro','uvPanel','skiRanking'];
+assert.deepEqual(await visiblePanels(),primary);
+assert.ok(await run("document.querySelector('.sr-agreement').offsetHeight>0&&document.getElementById('settings').hidden"));
+await click('#days button:nth-child(4)');await wait(300);
+assert.ok(await run("document.getElementById('visibility-risk').hidden&&[...document.querySelectorAll('#smart-warnings button')].filter(b=>b.offsetHeight&&b.textContent.includes('دید')).length>=2"));
+await click('#smart-warnings button');
+assert.ok(await run("document.getElementById('srv-fold').open&&document.getElementById('visibility-risk').offsetHeight>0"));
+await click('.sr-agreement');
+assert.ok(await run("document.getElementById('confidence').offsetHeight>0"));
+await click('.sr3-bottom a[href="#settings"]');
+assert.ok(await run("document.querySelector('#settings details').open&&document.getElementById('settings').offsetHeight>0"));
+await click('#dashSettings summary');
+await click('#dashList .sr-dashrow:nth-child(4) input');
+await click('#dashList + .sr-dashrow input');
+assert.ok((await visiblePanels()).includes('compact16'));
+assert.equal(await run('calls'),7);
+await call('Page.reload');await wait(1500);
+assert.ok((await visiblePanels()).includes('compact16'));
+assert.ok(await run("!document.getElementById('settings').hidden"));
+await click('#dashReset');
+assert.deepEqual(await visiblePanels(),primary);
+await click('#days button:nth-child(2)');await run('setTl(12)');await wait(300);
+// Exercise the presentation with an isolated cache, without turning on collection.
+await run(`(()=>{
+ localStorage.setItem('snowradar-intelligence-v1',JSON.stringify({schema:1,generatedAt:new Date().toISOString(),future:[{site:'tochal-3901',target:selected+'T12:00:00+03:30',variable:'snowfall',disagreementRange:[0,1.4]}]}));
+ document.getElementById('sri-enabled').checked=true;
+ window.dispatchEvent(new StorageEvent('storage',{key:'snowradar-intelligence-v1'}));
+})()`);
+assert.ok(await run("document.querySelector('.sr-snow-note').textContent.includes('1.4')"));
+await run('setTl(13)');await wait(250);
+assert.equal(await run("document.querySelector('.sr-snow-note').textContent"),'');
+await run("document.getElementById('sri-enabled').checked=false;localStorage.removeItem('snowradar-intelligence-v1')");
+assert.equal(await run('calls'),7);
+assert.deepEqual(errors,[]);
+
 const glass=v=>run("(glassRange.value="+v+",glassRange.dispatchEvent(new Event('input')),[glassRange.value,glassValue.textContent,getComputedStyle(document.querySelector('.vista-deck')).backgroundColor,getComputedStyle(document.querySelector('.vista-deck')).backdropFilter])");
 for(let v=0;v<=100;v+=5){
  const result=await glass(v);assert.deepEqual(result.slice(0,2),[String(v),v+'%']);
