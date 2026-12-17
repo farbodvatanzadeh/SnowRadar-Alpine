@@ -13,7 +13,9 @@ const levels=['پایه','میانی','قله'];
 let view='weather',basis=2,cache=new Map(),lastResults,frame,pendingTime;
 const htmlNum=(v,u,d=1)=>'<bdi dir="ltr" class="sr-reading">'+fmt(v,d)+(finite(v)?'<small> '+u+'</small>':'')+'</bdi>';
 const atHour=()=>String(tlHour).padStart(2,'0')+':00';
-const icon=c=>wxIcon(c,tlHour<6||tlHour>=18).outerHTML;
+const icon=r=>wxIcon(r.code,false,tlHour,undefined,{
+ loc:{...resorts[r.site],...custom[r.site]},code:r.code,speed:r.wind,snow:r.fall,rain:r.h?.rain?.[r.h.time.indexOf(selected+'T'+atHour())]
+}).outerHTML;
 const modelLabel=()=>displayModel==='auto'?'SnowRadar':displayModel==='0'?'Best Match':models[Number(displayModel)]?.[0]||'—';
 function levelIndex(){return elevationPresets[idx]?.indexOf(point().elev)??-1}
 function cached(site,height){
@@ -62,7 +64,7 @@ function mountain(){
  const label=r=>levels[elevationPresets[idx]?.indexOf(r.height)]||'ارتفاع انتخابی';
  const pins=rows.map((r,j)=>'<button data-peak="'+r.height+'" aria-pressed="'+r.active+'" style="--x:'+ [47,63,34][j]+'%;--y:'+ [20,48,78][j]+'%">'+label(r)+' '+htmlNum(r.height,'m',0)+'</button>').join('');
  const path=rows.length===3?'<svg class="ski-route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M47 20C41 26 74 35 63 48S29 63 34 78" fill="none" stroke="#fff" vector-effect="non-scaling-stroke" stroke-width="2.5" stroke-dasharray="3 5" stroke-linecap="round"/></svg>':'';
- const list=rows.map(r=>'<button class="ski-level" data-level="'+r.height+'" aria-pressed="'+r.active+'"><div class="ski-row"><strong>'+label(r)+' '+htmlNum(r.height,'m',0)+'</strong><span>'+source(r)+'</span>'+(!r.missing?icon(r.code):'')+htmlNum(r.temp,'°C')+'</div>'+(!r.missing?info(r):'')+'</button>').join('');
+ const list=rows.map(r=>'<button class="ski-level" data-level="'+r.height+'" aria-pressed="'+r.active+'"><div class="ski-row"><strong>'+label(r)+' '+htmlNum(r.height,'m',0)+'</strong><span>'+source(r)+'</span>'+(!r.missing?icon(r):'')+htmlNum(r.temp,'°C')+'</div>'+(!r.missing?info(r):'')+'</button>').join('');
  return title('ارتفاعات','Mountain')+'<div class="ski-mountain"><div class="ski-scape">'+path+pins+'</div><div class="ski-levels">'+list+'</div></div>'+
  note((rows.length===1?'برای این پیست فقط ارتفاع انتخابی در دسترس است.':(levelIndex()<0?'ارتفاع سفارشی در بالای صفحه است. ':'')+'برای تغییر ارتفاع و دریافت پیش‌بینی، نقطه یا ردیف را بزنید. نما شماتیک است. '+cacheNote));
 }
@@ -78,11 +80,11 @@ function compare(){
  const chooser=level<0?'<div class="ski-basis">'+levels.map((s,i)=>'<button data-basis="'+i+'" aria-pressed="'+(tier===i)+'">'+s+'</button>').join('')+'</div>':'';
  return title('مقایسه پیست‌ها','Compare')+chooser+note('ردهٔ '+levels[tier]+' در ساعت یکسان · ارتفاع واقعی پیست‌ها متفاوت است.')+
  '<div class="ski-compare">'+rows.map(r=>'<article class="'+(r.active?'ski-current':'')+'">'+siteTitle(r)+htmlNum(r.height,'m',0)+
- '<div class="ski-weather">'+(r.missing?'<span class="ski-empty">—</span>':icon(r.code))+'<strong>'+htmlNum(r.temp,'°C')+'</strong><span>'+(r.missing?'بدون داده':weather(r.code)[1])+'</span></div>'+info(r)+'<small>'+source(r)+'</small></article>').join('')+'</div>'+
+ '<div class="ski-weather">'+(r.missing?'<span class="ski-empty">—</span>':icon(r))+'<strong>'+htmlNum(r.temp,'°C')+'</strong><span>'+(r.missing?'بدون داده':weather(r.code)[1])+'</span></div>'+info(r)+'<small>'+source(r)+'</small></article>').join('')+'</div>'+
  note('نام پیست را برای دریافت پیش‌بینی در ارتفاع ذخیره‌شدهٔ آن بزنید. '+cacheNote+' هشدارها برای انتخاب فعلی است.');
 }
 function ride(r){
- return title('روز اسکی','Ski Mode')+'<div class="ski-readout">'+icon(r.code)+'<div>'+htmlNum(r.temp,'°C')+'<strong>'+weather(r.code)[1]+'</strong></div></div><div class="ski-values">'+
+ return title('روز اسکی','Ski Mode')+'<div class="ski-readout">'+icon(r)+'<div>'+htmlNum(r.temp,'°C')+'<strong>'+weather(r.code)[1]+'</strong></div></div><div class="ski-values">'+
  measure('دید افقی',r.vis,'km')+measure('سرعت باد',r.wind,'km/h')+measure('تندباد',r.gust,'km/h')+measure('برف این ساعت',r.fall,'cm')+'</div>'+
  '<div class="ski-jumps">'+[8,10,12,14,16].map(h=>'<button data-jump="'+h+'" aria-pressed="'+(tlHour===h)+'" '+(r.h?.time?.includes(selected+'T'+String(h).padStart(2,'0')+':00')?'':'disabled')+'>'+String(h).padStart(2,'0')+':00</button>').join('')+'</div>';
 }

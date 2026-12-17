@@ -147,7 +147,7 @@ function paintStrip(){
  buttons=indices.map((i,j)=>{
   const hour=timeAt(i),code=value('weather_code',i),b=make('button','',strip);
   make('time','sr-reading',b,clockAt(i));
-  b.append(wxIcon(code,hour<6||hour>=18));
+  b.append(wxIcon(code,hour<6||hour>=18,hour,i));
   const n=points[j];
   make('bdi','sr-reading',b,finite(n)?fmt(n,unit==='%'?0:1)+(field===0?'°':''):'—');
   b.setAttribute('aria-label',[clockAt(i),weather(code)[1],display(n,unit)].join(' · '));
@@ -179,7 +179,7 @@ function refresh(){
  const temp=value('temperature_2m',i);
  degrees.textContent=finite(temp)?fmt(temp,1)+'°':'—';
  if(finite(temp))make('small','',degrees,'C');
- picture.replaceChildren(wxIcon(code,tlHour<6||tlHour>=18));
+ picture.replaceChildren(wxIcon(code,tlHour<6||tlHour>=18,tlHour,i));
  condition.textContent=weather(code)[1];
  apparent.textContent='دمای حسی ';
  make('bdi','sr-reading',apparent,display(value('apparent_temperature',i),'°C'));
