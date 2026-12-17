@@ -1,0 +1,28 @@
+/* Compact decision cues share the daily glass surface. */
+body:is(:not([data-ski-view]),[data-ski-view=weather])[data-skier-mode=simple] main>:is(#compare,#trends,#confidence,#snowradar-intelligence,#extraHistory,#sr-dash-11,#sr-dash-6,#compact16).sr-opt-in:not([hidden]){display:block!important}
+body:is(:not([data-ski-view]),[data-ski-view=weather]) main>.panel[hidden]{display:none!important}
+body .confidence-tag{display:none}
+.vista-deck .sr-agreement{
+ display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:2px 9px;width:100%;
+ padding:5px 2px 9px;background:none;color:var(--text);font:inherit;font-size:12px;
+ border:0;border-radius:12px;box-shadow:none;text-shadow:inherit;line-height:1.75;min-height:44px
+}
+.sr-agreement strong{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.sr-agreement strong:before{content:"";width:8px;height:8px;border-radius:100%;background:var(--signal,var(--muted));box-shadow:0 0 7px var(--signal)}
+.sr-agreement[data-level=high]{--signal:#51d9ab}
+.sr-agreement[data-level=medium]{--signal:#ffc461}
+.sr-agreement[data-level=low]{--signal:#ff8268}
+.sr-agreement span{color:var(--muted)}
+.sr-agreement:hover{background:var(--soft)}
+#skiPro:not(.sr-route-expanded) :is(#skiProBody,#sr3Gauges,#awSnow){display:none!important}
+.sr-route>div{display:grid;grid-template-columns:1fr auto;align-items:center;gap:3px 12px;border-bottom:1px solid var(--line);padding:10px 0;font-size:14px}
+.sr-route small{grid-column:1/-1;color:var(--muted)}
+.sr-route .sr-caution{color:var(--warn)}
+#skiPro :is(.sr-route-more,.sr-fog){font:inherit;font-size:13px;color:var(--accent);padding:7px 12px;min-height:44px;background:var(--soft);border:1px solid var(--line);margin:8px 0;border-radius:14px}
+#skiPro .sr-fog{background:none;border:0;padding-inline:0;margin:0}
+#smart-skier .sr-insight{font-size:13px;line-height:1.9;border-inline-start:2px solid var(--accent);padding-inline-start:10px}
+.sr-insight:empty{display:none}
+#dashSettings .sr-dashrow label{min-width:0;overflow-wrap:anywhere}
+@media(max-width:480px){.vista-deck .sr-agreement{font-size:11.5px;line-height:1.65}}
+.sr-snow-note:not(:empty){display:block;font-size:12px;color:var(--text);text-align:center;padding:0 6px 8px}
+#smart-title.sr-repeated-warning{display:none!important}

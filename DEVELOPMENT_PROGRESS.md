@@ -307,3 +307,50 @@ positions, zero panel alpha and blur at 100%, reload and offline persistence,
 WebGL recovery and fallback. Both 390 and 1280 px previews matched all 24
 UV readings and peak 7.4. The fixture retained seven forecast requests.
 Only three screenshots are saved by default. Owner review remains pending.
+
+## 2026-12-17 · Dashboard optimization · 2.0 build 20261217.17
+
+Local feature/dashboard-optimization from origin/main 209ce86. Production
+20261217.13 matched the remote manifest and baseline HTML digest. All changes
+remain uncommitted pending owner approval.
+
+- The daily outlook, timeline, skiing guide, UV and recommended days remain
+  available. The guide's nested today/tomorrow comparison starts closed.
+  The daily summary explains existing model agreement in Persian and links
+  to the original breakdown. It does not estimate a probability of accuracy.
+- Conditions focus on lift disruption and loss of visibility in snow.
+  The technical values remain expandable. Existing fog and whiteout
+  warnings link to details even when the detailed panels are hidden.
+- Uncustomized dashboards hide periods, the compact table, trends, model
+  comparisons, source status, both revision histories and standalone
+  confidence, visibility and Intelligence. Settings opens from navigation.
+  Personalization can pin these sections. Reset restores the new defaults.
+  Existing hidden lists and orders are retained because past preferences
+  cannot distinguish every explicit opt-in. Previously opened sections
+  are honored during first migration where fold state exists.
+- Optional snow notes use only the existing enabled Intelligence cache.
+  They require a matching site, elevation and future forecast hour, data
+  under eight hours old and an experimental probability or distinct model
+  range. No data load or learning operation is triggered.
+
+Files changed include ui/dashboard.js, ui/dashboard.css, tools/build-weather.mjs,
+tools/review.mjs, index.html, version.json, update.html, sw.js and this log.
+The HTML SHA-256 is
+`7752f2a304ee02065404fb1b30b9fc50980bc05d51d55f66a909bf1b02999439`.
+Excluding the two new UI blocks and build labels, the HTML matches
+209ce86 byte for byte. The worker changed only in release metadata.
+
+Node 24 verification passed all 82 tests with
+`node --test intelligence/tests/*.test.mjs tools/weather.test.mjs`.
+With `node tools/preview.mjs` running, run `node tools/review.mjs`
+separately. Edge passed personalization, restore/reset, warning drill-down,
+cached snow context, graphics, UV, fallback, offline reload and seven
+fixture requests with no increase. A separate legacy-layout check preserved
+custom order and hidden choices. Mobile widths were emulated on desktop.
+No live Intelligence deployment, physical phone or production rollout tested.
+
+To continue elsewhere, transfer the uncommitted files over 209ce86.
+Rebuild with `node tools/build-weather.mjs`, then use
+`node prepare-release.mjs YYYYMMDD.N` with a fresh ID after HTML changes.
+Repeat both validations before review. No Git publication or deployment
+without owner approval.

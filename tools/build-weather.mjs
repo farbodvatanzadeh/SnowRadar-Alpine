@@ -15,8 +15,8 @@ function embed(name,source,anchor,comment){
  if(!html.includes(anchor))throw Error(anchor);
  html=html.replace(anchor,()=>first+close+'\n'+source+'\n'+last+close+'\n'+anchor);
 }
-embed('CSS',css,'</style><!-- srv-style-end -->','/*');
-embed('JS',read('ui/alpine-renderer.js')+'\n'+read('ui/weather-engine.js'),'(()=>{const guide=document.getElementById(\'smart-skier\');','//');
+embed('CSS',css+'\n'+read('ui/dashboard.css'),'</style><!-- srv-style-end -->','/*');
+embed('JS',read('ui/alpine-renderer.js')+'\n'+read('ui/weather-engine.js')+'\n'+read('ui/dashboard.js'),'(()=>{const guide=document.getElementById(\'smart-skier\');','//');
 fs.writeFileSync('index.html',html);
 const cards=Object.keys(parts).map(k=>'<article><span class="sr-weather-3d" data-kind="'+k+'" '+(parts[k][1]&&parts[k][1]!=='cloud'?'data-wet':'')+'></span><p>'+k.replace('-',' ')+'</p></article>').join('');
 fs.writeFileSync('weather-gallery.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>SnowRadar weather gallery</title><style>'+css+'body{background:linear-gradient(125deg,#0b2138,#295477) fixed;color:#e5f3ff;font:16px system-ui;margin:5vw auto;width:90%;max-width:1040px}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}article{text-align:center;background:#b3dfff12;border:1px solid #fff2;border-radius:20px;padding:12px;text-transform:capitalize}.sr-weather-3d{width:112px;height:112px}p{margin:4px}</style><h1>SnowRadar · Weather gallery</h1><main>'+cards+'</main><p>Created by Farbod Vatanzadeh</p></html>');
