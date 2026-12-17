@@ -270,3 +270,40 @@ sustained performance, power use or a reliable speedup.
 Physical iPhone Safari and Android testing is still needed for high-DPI
 rendering, sustained frame pacing, memory pressure, battery and thermal
 behavior. Review the visuals with the owner before any release action.
+
+## 2026-12-17 · Final UI refinements · 2.0 build 20261217.13
+
+Local branch `feature/final-ui-refinements` starts at verified origin/main
+`8dc8b2a`. GitHub Pages and the baseline agreed on build 20261217.10 and
+its HTML digest. No commit, push, merge or deployment.
+
+- Graphics now offers Auto, Full 3D and Ultra 3D. Legacy Battery Saver
+  preferences migrate to Auto. Adaptive scaling, reduced motion, context
+  recovery and the lightweight sky remain available.
+- The appearance slider covers 0–100% in 5% increments. Glass tint and blur
+  reach zero at 100%. Text shadows support contrast. Active controls and
+  the settings popover retain contrast. The UI layer stores values above
+  80% with a companion preference to survive the original shell's startup
+  clamp without changing the audited shell or update code.
+- The UV panel reuses the existing 3D sun. Its segmented dial follows the
+  original peak marker. A monotone curve and shaded bands use the original
+  hourly sample positions, retaining data gaps and the 3/6/8/11 breakpoints.
+  Calculations, recommendations, request paths and languages are unchanged.
+- Sources are in `ui/weather-engine.js`, `ui/weather-engine.css` and
+  `ui/alpine-renderer.js`. Rebuild with `node tools/build-weather.mjs`
+  for index.html and weather-gallery.html. Release markers are in index.html,
+  version.json, sw.js and update.html. Candidate HTML SHA-256 is
+  `5f02c501962eb48428d2e3eddef751cf7e607a46c4bfebfc8f10065ed14bc057`.
+
+All 82 tests passed with `node --test intelligence/tests/*.test.mjs tools/weather.test.mjs`.
+Run `node tools/preview.mjs` and `node tools/review.mjs` separately from
+the suite. One concurrent browser run hit the Ski test timeout. Both its
+isolated rerun and the full suite passed. Browser checks use intercepted
+fixtures on desktop Edge with emulated mobile viewports. No physical
+phone or live update rollout was tested.
+
+Edge review passed graphics migration and all three modes, all 21 slider
+positions, zero panel alpha and blur at 100%, reload and offline persistence,
+WebGL recovery and fallback. Both 390 and 1280 px previews matched all 24
+UV readings and peak 7.4. The fixture retained seven forecast requests.
+Only three screenshots are saved by default. Owner review remains pending.
