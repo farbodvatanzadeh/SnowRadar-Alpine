@@ -36,7 +36,7 @@ const cases=[['rain',63,2,0,20],['blizzard',75,0,3,68],['mixed',73,1,1,24],['fog
 for(const [j,m] of fixture.entries()){
  const h=m.hourly;
  for(const [key,arr] of Object.entries(h))h[key]=Array.from({length:7},(_,d)=>arr.map((v,i)=>{
- const values={time:date(d)+('T'+String(i).padStart(2,'0')+':00'),temperature_2m:-11+Math.sin(i/24*Math.PI)*7+d*.7+j*.2,snowfall:d===0?(i<7?1.5:0):d===2?.8:d===4?.3:0,cloud_cover:[24,5,96,60,90,35,20][d],weather_code:[1,0,73,2,71,1,1][d],wind_speed_10m:10+j+d,wind_gusts_10m:18+j+d,visibility:6800+j*300,wind_direction_10m:315};
+ const values={uv_index:Math.round(74*Math.max(0,Math.sin((i-6)*Math.PI/12))**2)/10,time:date(d)+('T'+String(i).padStart(2,'0')+':00'),temperature_2m:-11+Math.sin(i/24*Math.PI)*7+d*.7+j*.2,snowfall:d===0?(i<7?1.5:0):d===2?.8:d===4?.3:0,cloud_cover:[24,5,96,60,90,35,20][d],weather_code:[1,0,73,2,71,1,1][d],wind_speed_10m:10+j+d,wind_gusts_10m:18+j+d,visibility:6800+j*300,wind_direction_10m:315};
  if(d===3&&cases[i-10]){
   const [,code,rain,snow,wind]=cases[i-10];
   Object.assign(values,{rain,snowfall:snow,weather_code:code,wind_speed_10m:wind,cloud_cover:95,visibility:code===45?280:code===75?900:4200});
@@ -72,8 +72,8 @@ const seed='localStorage.setItem("snowradar-apple-appearance","dark");localStora
  await call('Emulation.setDeviceMetricsOverride',{width:428,height:926,deviceScaleFactor:1,mobile:true});
  await call('Page.navigate',{url:pathToFileURL(file).href});
  await wait(1300);
-const output=path.resolve('../SnowRadar-Cinema');fs.mkdirSync(output,{recursive:true});
-const shot=async name=>{await wait(1550);fs.writeFileSync(path.join(output,name+'.jpg'),Buffer.from((await call('Page.captureScreenshot',{format:'jpeg',quality:90})).data,'base64'));};
+const output=path.resolve('../SnowRadar-UI');fs.mkdirSync(output,{recursive:true});
+const shot=async name=>{if(!process.env.SNOWRADAR_ALL_SHOTS&&!['uv-mobile','uv-desktop','glass'].includes(name)){await wait(1550);return}await wait(1550);fs.writeFileSync(path.join(output,name+'.jpg'),Buffer.from((await call('Page.captureScreenshot',{format:'jpeg',quality:90})).data,'base64'));};
 const report=()=>run(`[document.querySelector('#appSky').dataset.error||document.querySelector('#appSky').className,document.querySelectorAll('.sr-weather-3d').length,document.querySelector('.vista-heading .wx')?.dataset.kind,document.documentElement.scrollWidth,window.calls,performance.memory.usedJSHeapSize,document.querySelector('.sr-weather-canvas')?.width]`);
 console.log(await report(),errors);assert.deepEqual(errors,[]);assert.ok((await report())[0].includes('sr-weather-ready'));await shot('mobile');
 await call('Performance.enable');
@@ -88,6 +88,29 @@ async function bench(name){
 }
 console.log('Renderer',await run("(()=>{const gl=document.querySelector('.sr-weather-canvas').getContext('webgl2'),ext=gl.getExtension('WEBGL_debug_renderer_info');return ext&&gl.getParameter(ext.UNMASKED_RENDERER_WEBGL)})()"));
 await bench('new');
+const glass=v=>run("(glassRange.value="+v+",glassRange.dispatchEvent(new Event('input')),[glassRange.value,glassValue.textContent,getComputedStyle(document.querySelector('.vista-deck')).backgroundColor,getComputedStyle(document.querySelector('.vista-deck')).backdropFilter])");
+for(let v=0;v<=100;v+=5){
+ const result=await glass(v);assert.deepEqual(result.slice(0,2),[String(v),v+'%']);
+ if(v===100)assert.deepEqual(result.slice(2),['rgba(11, 33, 57, 0)','none']);
+}
+await shot('glass');
+assert.deepEqual(await run("[...document.querySelector('.sr-graphics-setting select').options].map(o=>o.value)"),['auto','full','ultra']);
+await run("localStorage.setItem('snowradar-graphics-v1','battery')");
+await call('Page.reload');await wait(1500);
+assert.equal(await run("localStorage.getItem('snowradar-graphics-v1')"),'auto');
+assert.equal(await run('glassRange.value'),'100');
+await glass(35);
+await run("if(uvPanel.classList.contains('sr-folded'))uvPanel.querySelector('.sr-fold-button').click()");
+for(const width of [390,1280]){
+ await call('Emulation.setDeviceMetricsOverride',{width,height:840,deviceScaleFactor:1,mobile:width<700});
+ await wait(400);await run("uvPanel.scrollIntoView({block:'center',behavior:'instant'})");
+ await shot(width===390?'uv-mobile':'uv-desktop');
+ assert.deepEqual(await run("[uvMax.textContent,uvLevel.textContent,uvGraph.querySelectorAll('circle').length,uvPanel.getBoundingClientRect().right<=innerWidth,calls]"),['7.4','زیاد',24,true,7]);
+ const readings=await run("[...uvGraph.querySelectorAll('circle')].map(dot=>Math.round((117-dot.cy.baseVal.value)/9*10)/10)");
+ assert.deepEqual(readings,fixture[0].hourly.uv_index.slice(0,24));
+}
+await call('Emulation.setDeviceMetricsOverride',{width:428,height:926,deviceScaleFactor:1,mobile:true});
+await run("scrollTo({top:0,behavior:'instant'})");
 await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
 await wait(300);
 assert.ok(await run("document.querySelectorAll('.sr-weather-3d').length>0 && [...document.querySelectorAll('.sr-weather-3d')].every(e=>e.getAnimations({subtree:true}).length===0)"));
@@ -96,13 +119,12 @@ assert.equal((await report())[0],'app-sky sr-weather-ready');
 assert.equal((await report())[4],7);
 await run("document.getElementById('glassToggle').click()");await shot('settings');
 await run("document.getElementById('glassToggle').click()");
-for(const quality of ['battery','full','ultra','auto']){
+for(const quality of ['full','ultra','auto']){
  await run(`(()=>{const q=document.querySelector('.sr-graphics-setting select');q.value='${quality}';q.dispatchEvent(new Event('change'))})()`);
  await wait(450);assert.equal(await run("localStorage.getItem('snowradar-graphics-v1')"),quality);
+ assert.equal(await run('document.body.dataset.graphics'),quality);
  console.log(quality,await report());
- if(quality==='battery'){
-  await run('framesDrawn=0');await wait(300);assert.equal(await run('framesDrawn'),0);
- }
+
 }
 await run("document.getElementById('theme').click()");await shot('theme');
 await run("document.getElementById('theme').click();setTl(7)");await shot('dawn');
@@ -141,11 +163,13 @@ await call('Page.removeScriptToEvaluateOnNewDocument',{identifier:fallback.ident
 await call('Page.navigate',{url:'http://localhost:4173/'});await wait(3500);
 console.log('PWA',await report(),await run("!!navigator.serviceWorker.controller"));
 assert.ok(await run('!!navigator.serviceWorker.controller'));
+await glass(100);
 await call('Network.enable');
 await call('Network.emulateNetworkConditions',{offline:true,latency:0,downloadThroughput:0,uploadThroughput:0});
 await call('Page.reload',{ignoreCache:false});await wait(2500);console.log('Offline',await report(),errors);assert.equal((await report())[0],'app-sky sr-weather-ready');
 assert.ok((await report())[1]>0);
 
+ assert.equal(await run('glassRange.value'),'100');
  assert.deepEqual(errors,[]);
  await call('Browser.close');socket.close();
  }finally{
@@ -154,7 +178,3 @@ assert.ok((await report())[1]>0);
    fs.rmSync(profile,{recursive:true,force:true,maxRetries:5,retryDelay:150});
  }
 });
-
-
-
-

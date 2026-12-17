@@ -349,19 +349,19 @@ function alpineRenderer(canvas){
   const triangle=()=>gl.drawArrays(gl.TRIANGLES,0,3);
   let previous='',mapSize=0,lastAir=-1000;
   function paint(s,quality,scale,now,clock,drift,force){
-   const ultra=quality==='ultra',full=quality==='full',battery=quality==='battery';
-   const level=ultra?1:full?.68:battery?0:Math.min(.56,scale*.54);
-   const maxPixels=ultra?6600000:full?3400000:battery?390000:1600000;
-   const factor=ultra?Math.min(devicePixelRatio*1.35,2):full?Math.min(devicePixelRatio,1.5):battery?.62:scale;
+   const ultra=quality==='ultra',full=quality==='full';
+   const level=ultra?1:full?.68:Math.min(.56,scale*.54);
+   const maxPixels=ultra?6600000:full?3400000:1600000;
+   const factor=ultra?Math.min(devicePixelRatio*1.35,2):full?Math.min(devicePixelRatio,1.5):scale;
    const ratio=Math.min(factor,Math.sqrt(maxPixels/(innerWidth*innerHeight)),limit/Math.max(innerWidth,innerHeight));
    const w=Math.max(2,Math.round(innerWidth*ratio)),h=Math.max(2,Math.round(innerHeight*ratio));
    const resized=canvas.width!==w||canvas.height!==h;
    if(resized){canvas.width=w;canvas.height=h}
-   const map=Math.min(limit,ultra?3072:full?2048:battery?768:1536);
+   const map=Math.min(limit,ultra?3072:full?2048:1536);
    if(map!==mapSize){
     heightTarget(map,map*.75);gl.useProgram(build.p);triangle();mapSize=map;
    }
-   const rows=ultra?1250:full?840:battery?240:Math.round(590*scale);
+   const rows=ultra?1250:full?840:Math.round(590*scale);
    const cols=Math.floor(rows*Math.min(2.2,w/h)*.93);
    const day=Math.max(0,Math.min(1,(s.phase+.16)/.27));
    const warmth=Math.exp(-Math.abs(s.phase)*5.5);

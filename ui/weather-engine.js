@@ -52,10 +52,10 @@ const canvas=document.createElement('canvas');canvas.className='sr-weather-canva
 sky.prepend(canvas);
 const settingsKey='snowradar-graphics-v1',media=matchMedia('(prefers-reduced-motion: reduce)');
 let quality='auto';try{quality=localStorage.getItem(settingsKey)||quality}catch{}
-if(!['auto','battery','full','ultra'].includes(quality))quality='auto';
+if(!['auto','full','ultra'].includes(quality)){quality='auto';try{localStorage.setItem(settingsKey,quality)}catch{}}
 const field=document.createElement('label');field.className='field sr-graphics-setting';field.textContent='کیفیت گرافیک';
 const select=document.createElement('select');select.setAttribute('aria-label','کیفیت گرافیک');
-for(const [v,label] of [['auto','خودکار · Auto'],['battery','صرفه‌جویی باتری · Battery Saver'],['full','سه‌بعدی کامل · Full 3D'],['ultra','فوق‌العاده · Ultra 3D']]){
+for(const [v,label] of [['auto','خودکار · Auto'],['full','سه‌بعدی کامل · Full 3D'],['ultra','فوق‌العاده · Ultra 3D']]){
  const option=document.createElement('option');option.value=v;option.textContent=label;select.append(option)
 }
 select.value=quality;field.append(select);
@@ -100,7 +100,7 @@ function state(){
 
 function draw(now){
  frame=0;if(!renderer||lost||document.hidden||!visible)return;
- const animate=quality!=='battery'&&!media.matches;
+ const animate=!media.matches;
  if(animate&&last&&now-last<(quality==='ultra'?15:quality==='full'?20:31)){frame=requestAnimationFrame(draw);return}
  const dt=last?Math.min(resting?300:140,now-last):0;last=now;
  if(quality==='auto'&&animate&&dt>0){
@@ -151,3 +151,106 @@ window.addEventListener('pagehide',()=>{stop();release()});
 window.addEventListener('pageshow',e=>{if(e.persisted&&!renderer){init();wake()}});
 })();
 
+
+// The original appearance controller owns the popover and clamps its stored
+// value at 80 on startup. Retain the extended value across that initialization.
+(()=>{
+ const slider=document.getElementById('glassRange'),root=document.documentElement;
+ slider.max='100';
+ const key='snowradar-glass-transparency',extended=key+'-extended';
+ function apply(){
+  const v=slider.valueAsNumber, amount=1-v/100;
+  document.getElementById('glassValue').textContent=v+'%';
+  root.style.setProperty('--glass-opacity',amount/.65);
+  root.style.setProperty('--glass-blur',14*amount+'px');
+  root.style.setProperty('--glass',amount);
+  root.style.setProperty('--glass-filter',amount?'blur('+14*amount+'px)':'none');
+  root.toggleAttribute('data-clear-glass',v>=60);
+  try{
+   localStorage.setItem(key,String(v));
+   if(v>80)localStorage.setItem(extended,String(v));else localStorage.removeItem(extended);
+  }catch{}
+ }
+ try{if(slider.value==='80'&&Number(localStorage.getItem(extended))>80)slider.value=localStorage.getItem(extended)}catch{}
+ slider.addEventListener('input',event=>{event.stopImmediatePropagation();apply()},true);
+ apply();
+})();
+
+// Decorate the forecast's existing SVG. Its bar positions, colors and grid
+// supply the samples and scale, including missing hours and peaks above 12.
+(()=>{
+ const graph=document.getElementById('uvGraph'),marker=document.getElementById('uvMarker');
+ const sun=document.createElement('span');sun.className='sr-weather-3d';sun.dataset.kind='clear';
+ document.querySelector('.uv-sun').replaceChildren(sun);
+ const ns=document.querySelector('#appSky svg,header svg').namespaceURI;
+ const bands=[0,3,6,8,11,12],colors=['#65c98a','#f0ce50','#f29b43','#eb6264','#ba83e9'];
+ function add(parent,name,attrs){
+  const node=document.createElementNS(ns,name);
+  for(const [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+  parent.append(node);return node
+ }
+ const dial=add(document.querySelector('.uv-top'),'svg',{viewBox:'0 0 220 140','aria-hidden':true,class:'uv-dial'});
+ function point(v,r=89){
+  const angle=Math.PI*(.94-v/12*.88);
+  return [110+r*Math.cos(angle),114-r*Math.sin(angle)]
+ }
+ for(let i=0;i<5;i++){
+  const d='M'+point(bands[i]+.063)+' A89 89 0 0 1 '+point(bands[i+1]-.063);
+  for(const [width,stroke,offset] of [[15,'#03152c66',3],[14,colors[i],0],[4,'#ffffff50',-3]])
+   add(dial,'path',{d,fill:'none',stroke,'stroke-width':width,transform:'translate(0 '+offset+')'});
+ }
+ for(const v of bands.slice(0,-1)){
+  const [x,y]=point(v,105);
+  add(dial,'text',{x,y:y+4,'text-anchor':'middle',fill:'currentColor','font-size':11}).textContent=v===11?'11+':v
+ }
+ const dot=add(dial,'circle',{r:8,fill:'#132740',stroke:'white','stroke-width':3});
+ function enhance(){
+  dot.style.display=marker.hidden?'none':'';
+  const [x,y]=point(parseFloat(marker.style.left||0)*.12);
+  dot.setAttribute('cx',x);dot.setAttribute('cy',y);
+  const svg=graph.querySelector('svg');
+  if(!svg||svg.querySelector('defs')||!svg.querySelector('rect'))return;
+  const bars=[...svg.querySelectorAll('rect')],grid=svg.querySelectorAll('line');
+  const base=+grid[0].getAttribute('y1'),unit=(base-grid[1].getAttribute('y1'))/3;
+  const defs=add(svg,'defs',{});
+  const gradient=add(defs,'linearGradient',{id:'uvSpectrum',gradientUnits:'userSpaceOnUse',x1:0,x2:0,y1:base,y2:base-12*unit});
+  colors.forEach((color,i)=>{
+   for(const v of [bands[i],bands[i+1]])add(gradient,'stop',{offset:v/12,'stop-color':color})
+  });
+  const fade=add(defs,'linearGradient',{id:'uvFade',x1:0,x2:0,y1:0,y2:1});
+  add(fade,'stop',{offset:0,'stop-color':'white','stop-opacity':.52});
+  add(fade,'stop',{offset:1,'stop-color':'white','stop-opacity':.025});
+  const mask=add(defs,'mask',{id:'uvMask'});
+  add(mask,'rect',{width:336,height:130,fill:'url(#uvFade)'});
+  for(const line of [...grid].slice(5))line.remove();
+  const samples=bars.map(bar=>({x:+bar.getAttribute('x')+2,y:+bar.getAttribute('y'),color:bar.getAttribute('fill')}));
+  bars.forEach(b=>b.remove());
+  // Harmonic mean slopes keep each segment monotone and flatten at extrema.
+  function tangent(i){
+   const a=samples[i-1],b=samples[i],c=samples[i+1];
+   if(!a||!c||b.x-a.x>13||c.x-b.x>13)return 0;
+   const left=b.y-a.y,right=c.y-b.y;
+   return left*right>0?2*left*right/(left+right):0
+  }
+  let path='',start;
+  samples.forEach(({x,y},i)=>{
+   const prev=samples[i-1],next=samples[i+1];
+   if(!prev||x-prev.x>13){start=x;path='M'+x+','+y}
+   else{
+    const dx=(x-prev.x)/3;
+    path+=' C'+(prev.x+dx)+','+(prev.y+tangent(i-1)/3)+' '+(x-dx)+','+(y-tangent(i)/3)+' '+x+','+y;
+   }
+   if(!next||next.x-x>13){
+    add(svg,'path',{d:path+' V'+base+' H'+start+' Z',fill:'url(#uvSpectrum)',mask:'url(#uvMask)'});
+    add(svg,'path',{d:path,stroke:'url(#uvSpectrum)','stroke-width':2.6,fill:'none'});
+   }
+  });
+  const peak=Math.min(...samples.map(s=>s.y));
+  for(const s of samples){
+   const high=s.y===peak&&peak<base;
+   add(svg,'circle',{cx:s.x,cy:s.y,r:high?3.5:1.75,fill:s.color,stroke:high?'white':'none'})
+  }
+ }
+ new MutationObserver(enhance).observe(graph,{childList:true});
+ enhance();
+})();
