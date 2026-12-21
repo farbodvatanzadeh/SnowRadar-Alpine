@@ -130,7 +130,7 @@ function alpineRenderer(canvas){
  void main(){
   float x=floor(float(gl_VertexID)*.5)/camera.z;
   float y=(float(gl_InstanceID)+float(gl_VertexID&1))/camera.w;
-  vec2 p=vec2((x-.5)*9.,y*7.95-1.98);
+  vec2 p=vec2((x-.5)*9.,y*(5.95+apron)+.02-apron);
   float h=heightAt(p);
   world=vec3(p.x,h,p.y);
   vec2 d=p-vec2(0.,1.35);

@@ -364,3 +364,11 @@ Added offline Skadi DEMs for Tochal, Dizin and Darbandsar, procedural fallback, 
 Node 24 ran 85/85 tests including three new terrain checks. Edge review, render-final and custom interactive, touch, offline and recovery checks passed. The old render-smart-edge harness expects #compare immediately visible in Professional mode. Production reproduces that failure because the panel is now opt-in. No assertions or dashboard defaults changed. The 168-hour Dizin comparison matched. Physical iOS, Android, live provider and public update deployment remain untested.
 
 Evidence and screenshots are in ../SnowRadar-V3/Delivery. Preview the shell from ../SnowRadar-V3/Preview with node "../../Snow Radar/tools/preview.mjs" on 127.0.0.1 port 4173. Run node --test intelligence/tests/*.test.mjs tools/*.test.mjs and node tools/review.mjs from project root. Keep the candidate files together. Rebuild only after editing sources and use a fresh release ID. Owner approval is pending.
+
+## 2026-12-21 • Live location • 20261221.10
+
+Uncommitted on feature/cinematic-environment-v3, baseline 3a83651 / 20261221.7. Remote main d0b250c had the same baseline release digest. New HTML SHA-256 f2d4961ad85905479b647bad376ca021e8a6b393e3db3b258f9cdb211af2a7bd. Preview and release hashes verified. No push or deployment.
+
+Added ui/location.js and tools/location.test.mjs. The Mountain atlas uses the original DEM sampler orientation for Dizin, Tochal and Darbandsar, with opt-in local position, uncertainty, reported device values and optional follow. Dizin has an approximate ring. Other resorts show terrain without perimeter claims. Use http://localhost:4187/ for the local PWA preview.
+
+All 89 Node tests, render-final and isolated graphics review passed. Graphics startup was timing-sensitive under concurrent load. Legacy render-smart-edge still fails the known comparison-panel expectation. Simulated Edge permission, site changes, weak and out-of-range fixes, stop and offline reload passed. Physical GPS, Safari, installed iPhone PWA, Android and battery remain unverified. Review ../SnowRadar-GPS/VALIDATION.md and GPS-*.jpg. Owner approval pending.

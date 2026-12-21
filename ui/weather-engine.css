@@ -113,3 +113,13 @@ body.light[data-alpine-contrast=night] .vista-deck :is(.vista-stat,.vista-title,
 #resortAtlas output{display:block;padding:9px 0;font-size:14px}
 #resortAtlas a{color:inherit}
 @media(max-width:480px){#resortAtlas .atlas-layers button{font-size:11px}#resortAtlas .atlas-layers{gap:3px}#resortAtlas .atlas-top small{font-size:10px}}
+
+#resortAtlas [hidden]{display:none!important}
+.atlas-location{padding:9px 0 3px;text-align:center}
+.atlas-location>div{display:flex;align-items:center;gap:6px;justify-content:center}
+.atlas-location button{display:flex;align-items:center;justify-content:center;gap:4px;flex:1;min-height:44px;border-radius:16px;background:#11375ddb;color:white;padding:3px;font-size:clamp(11px,3vw,14px)}
+.atlas-location button:disabled{opacity:.55}
+.atlas-location button[aria-pressed=true]{background:#075ec9;box-shadow:inset 0 1px 1px #bdeaff80}
+.atlas-location small{margin-top:5px}
+.gps-readings{flex-wrap:wrap;font-size:12px}
+.gps-readings bdi{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
