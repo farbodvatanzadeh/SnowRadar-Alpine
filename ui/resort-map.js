@@ -2,7 +2,8 @@
 // symbols are enlarged for legibility. No positions come from map pixels.
 let resortMap={frame(){},lost(){},sync(){}};
 queueMicrotask(()=>{
- const maps={dizin:'/*DIZIN*/'};
+ const empty={lines:[],points:{},boundary:[]};
+ const maps={tochal:empty,darbandsar:{...empty},dizin:'/*DIZIN*/'};
  const names={g:'تله‌کابین',c:'تله‌سیژ',s:'تله‌اسکی بشقابی یا میله‌ای',p:'اماکن'};
  const colors={g:'#57ffcc',c:'#ffce55',s:'#ff6e79'};
  const directory=['کلبه‌های چوبی','گیشه بلیت','سالن ورودی','مدرسه اسکی','پایگاه اورژانس','پایین کابین دره','پایین کابین شاله','پایین سیژ چمن','پایین کابین چمن','کافه چمن و سالن ویژه','بالای سیژ چمن','بالای کابین چمن','رستوران چمن','ایستگاه شاله · عنوان پایین در فهرست رسمی','پایین کابین قله','پایین سیژ قله','پایین سیژ سیچال','رستوران شاله','اسنک‌بار','رستوران آف پیست','بالای کابین دره','ورودی پارکینگ بالا','بالای کابین قله','بالای سیژ قله','بالای سیژ سیچال','رستوران قله سیچال'];
@@ -29,21 +30,46 @@ queueMicrotask(()=>{
  if(!stage)return;
  stage.before(root);
  const invalidate=()=>{dirty=true;if(visible&&!root.hidden)paint?.()};
+ let glide=0;
+ function cancel(){cancelAnimationFrame(glide);glide=0}
+ function focusFix(fix){
+  cancel();
+  const [x,y]=project(position([fix.lat,fix.lon]));
+  const startX=dx,startY=dy,start=performance.now();
+  function step(now){
+   const f=motion.matches?1:1-Math.pow(1-Math.min(1,(now-start)/320),3);
+   dx=startX-f*(x-W/2)/unit;dy=startY+f*(y-H/2)/unit;
+   invalidate();glide=f<1?requestAnimationFrame(step):0;
+  }
+  step(start);
+ }
+ const gps=atlasLocation(root,{
+  tile:()=>tile,boundary:()=>data.boundary,focus:focusFix,cancel,
+  refresh(){if(tile&&visible&&!root.hidden&&!document.hidden){drawOverlay(performance.now());if(!timer&&!motion.matches)timer=setTimeout(tick,qualityHz);}else g.clearRect(0,0,W,H)}
+ });
  function sync(){
   const p=point(),site=terrainTiles.data.find(t=>t.lat===p.lat&&t.lon===p.lon);
   root.hidden=document.querySelector('.sr-weather-canvas')?.dataset.terrain!==site?.id||document.getElementById('appSky').classList.contains('sr-no-forecast')||!document.getElementById('appSky').classList.contains('sr-weather-ready')||!(document.body.dataset.skiView==='elevation'&&maps[site?.id]&&!document.getElementById('skiPanel').hidden);
-  if(root.hidden){clearTimeout(timer);timer=0;tile=null;return}
+  if(root.hidden){gps.stop();clearTimeout(timer);timer=0;tile=null;return}
   if(data!==maps[site.id]){
-   data=maps[site.id];
+   gps.stop();data=maps[site.id];menu.length=1;
+   angle=dx=0;zoom=1;dy=site.id==='tochal'?-1.35:0;
+   const dizin=site.id==='dizin';
+   const title='نقشهٔ '+({dizin:'دیزین',tochal:'توچال',darbandsar:'دربندسر'})[site.id];
+   root.querySelector('strong').textContent=title;
+   box.setAttribute('aria-label',title+' · حرکت، چرخش و بزرگ‌نمایی');
+   for(const el of root.querySelectorAll('.atlas-layers,select,output,.atlas-top small,output+small'))el.hidden=!dizin;
+   if(dizin){
    data.lines.forEach((l,i)=>menu.add(new Option(names[l.type]+' · '+l.name,'l'+i)));
    directory.forEach((s,i)=>menu.add(new Option((i+1)+' · '+s,'p'+(i+1))));
    explain();
+   }
   }
   invalidate();
  }
  new MutationObserver(sync).observe(stage,{childList:true});
  new ResizeObserver(invalidate).observe(box);
- new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)invalidate()}).observe(root);
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)invalidate();else gps.stop()}).observe(box);
  function explain(){
   const k=menu.value,n=+k.slice(1),line=data.lines[n];
   if(!k)info.textContent='روی خط یا ایستگاه بزنید · برای جابه‌جایی نقشه را بکشید.';
@@ -55,8 +81,7 @@ queueMicrotask(()=>{
   else info.textContent=directory[n-1]+(labels[n]?' · '+labels[n]+' m':'')+(data.points[n]?' · جای تقریبی':' · مختصات تأیید نشده؛ روی نقشه جانمایی نشده است.');
  }
  function position([lat,lon]){
-  const x=(tile.lon-lon)*111320*Math.cos(tile.lat*Math.PI/180)/1800;
-  const z=(tile.range+(tile.lat-lat)*110960)/1800;
+  const [x,z]=atlasPosition(tile,lat,lon);
   const u=(x/12+.5)*tile.width-.5,v=z*40+tile.extra-.5;
   const i=Math.floor(u),j=Math.floor(v),a=u-i,b=v-j;
   const h=(dx,dy)=>{const k=((j+dy)*tile.width+i+dx)*4;return (tile.rgba[k]+tile.rgba[k+1]/255)/64-2};
@@ -67,6 +92,7 @@ queueMicrotask(()=>{
   return [W/2+unit*(x*c+z*s+dx),H/2-unit*((z*c-x*s)*.76+h*.65+dy)];
  }
  function center(){
+  gps.manual();
   const k=menu.value,n=+k.slice(1),l=data.lines[n];
   const p=k[0]==='p'?data.points[n]:l?.path[Math.floor(l.path.length/2)];
   if(p&&tile&&k){
@@ -85,17 +111,18 @@ queueMicrotask(()=>{
  };
  const clamp=(n,lo,hi)=>Math.max(lo,Math.min(hi,n));
  function move(x,y,scale,turn){
+  gps.manual();
   zoom=clamp(zoom*scale,.82,8);angle+=turn;
-  dx=clamp(dx+x/unit,-1.7,1.7);dy=clamp(dy-y/unit,-1.7,1.7);invalidate();
+  dx=clamp(dx+x/unit,-6,6);dy=clamp(dy-y/unit,-6,6);invalidate();
  }
  root.onclick=e=>{
   const b=e.target.closest('button');if(!b)return;
-  const {op,layer}=b.dataset;
+  const {op,layer}=b.dataset;if(!op&&!layer)return;
   if(layer){
    layers[layer]=!layers[layer];b.setAttribute('aria-pressed',layers[layer]);
    if(!layers[layer]){menu.value='';explain()}
    invalidate();
-  }else if(op==='reset'){zoom=1;angle=dx=dy=0;menu.value='';explain();invalidate()}
+  }else if(op==='reset'){gps.manual();zoom=1;angle=dx=0;dy=tile?.id==='tochal'?-1.35:0;menu.value='';explain();invalidate()}
   else move(0,0,op==='in'?1.32:op==='out'?1/1.32:1,op==='left'?-.26:op==='right'?.26:0);
  };
  const fingers=new Map();
@@ -123,7 +150,7 @@ queueMicrotask(()=>{
    const u=c-a,v=d-b,t=clamp(((x-a)*u+(y-b)*v)/(u*u+v*v||1),0,1);
    const dist=Math.hypot(x-a-t*u,y-b-t*v);if(dist<best){best=dist;id=k}
   }
-  menu.value=id;explain();invalidate();
+  if(data.lines.length){menu.value=id;explain();invalidate()}
  };
  overlay.addEventListener('wheel',e=>{e.preventDefault();move(0,0,Math.exp(-e.deltaY*.0012),0)},{passive:false});
  box.onkeydown=e=>{
@@ -154,6 +181,28 @@ queueMicrotask(()=>{
    stroke([[-5,12],[5,12]],colors.c,3);
   }
   g.restore();
+ }
+ function drawLocation({lat,lon,r,heading},time){
+  const [x,y]=project(position([lat,lon]));
+  const pulse=motion.matches?0:.5+.5*Math.sin(time*.003);
+  const sign=tile.bearing===180?-1:1;
+  g.save();g.translate(x,y);
+  // Project a horizontal uncertainty disk using the same camera as the terrain.
+  g.beginPath();g.ellipse(0,0,r*unit/1800,r*unit*.76/1800,0,0,Math.PI*2);
+  g.fillStyle='rgba(20,122,255,'+(.18+.08*pulse)+')';g.fill();
+  g.lineWidth=1;g.strokeStyle='#1574efbf';g.stroke();
+  if(heading!==null){
+   const a=heading*Math.PI/180+angle;
+   g.rotate(Math.atan2(sign*Math.sin(a),sign*.76*Math.cos(a)));
+   g.beginPath();g.moveTo(0,-23);g.lineTo(-7,-10);g.lineTo(7,-10);g.closePath();
+   g.fillStyle='#096afb';g.fill();g.strokeStyle='white';g.stroke();
+  }
+  // A separate halo keeps the dot visible when the true disk is subpixel.
+  g.beginPath();g.arc(0,0,12+pulse*4,0,Math.PI*2);
+  g.fillStyle='rgba(12,115,255,'+(.24-.13*pulse)+')';g.fill();
+  g.beginPath();g.arc(0,0,7+pulse*.7,0,Math.PI*2);
+  g.shadowColor='#002e79';g.shadowBlur=6;g.fillStyle='#057aff';g.fill();
+  g.shadowBlur=0;g.strokeStyle='white';g.lineWidth=2.6;g.stroke();g.restore();
  }
  function drawOverlay(now){
   if(!tile||!visible||root.hidden||document.hidden)return;
@@ -239,12 +288,21 @@ queueMicrotask(()=>{
     g.fillRect(x,y,1+i%2,1+i%2);
    }
   }
-  labelsToDraw.sort((a,b)=>a[3]-b[3]).forEach(args=>badge(...args));
+  const fix=gps.current(),marker=fix&&project(position([fix.lat,fix.lon]));
+  labelsToDraw.sort((a,b)=>a[3]-b[3]).forEach(([x,y,label,selected])=>{
+   if(marker&&Math.abs(marker[0]-x)<64&&Math.abs(marker[1]-y)<34){
+    const shift=marker[1]<H/2?39:-39;
+    stroke([[x,y],[x,marker[1]+shift]],'#254875',1);
+    y=marker[1]+shift;
+   }
+   badge(x,y,label,selected);
+  });
+  if(fix)drawLocation(fix,t);
  }
  function tick(){
-  timer=0;if(root.hidden||!visible||document.hidden||motion.matches)return;
+  timer=0;if(root.hidden||!visible||document.hidden||motion.matches||(!gps.current()&&!data.lines.length&&state.snow<=.01))return;
   drawOverlay(performance.now());
-  timer=setTimeout(tick,qualityHz);
+  timer=setTimeout(tick,data.lines.length||state.snow>.01?qualityHz:125);
  }
  let qualityHz=100;
  function frame(source,s,quality,w,h,clock,drift){
@@ -270,5 +328,5 @@ queueMicrotask(()=>{
  motion.addEventListener?.('change',invalidate);
  root.addEventListener('click',e=>e.stopPropagation());
  paint=()=>window.dispatchEvent(new Event('sr-atlas'));
- resortMap={frame,lost(){root.hidden=true;tile=null;clearTimeout(timer);timer=0},sync};sync();
+ resortMap={frame,lost(){root.hidden=true;gps.stop();tile=null;clearTimeout(timer);timer=0},sync};sync();
 });
