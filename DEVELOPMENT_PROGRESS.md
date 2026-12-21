@@ -354,3 +354,13 @@ Rebuild with `node tools/build-weather.mjs`, then use
 `node prepare-release.mjs YYYYMMDD.N` with a fresh ID after HTML changes.
 Repeat both validations before review. No Git publication or deployment
 without owner approval.
+
+## 2026-12-21 • Cinematic Environment V3 and Dizin map
+
+Local feature/cinematic-environment-v3 from verified origin/main 5e2fb7fc1060931c7410686c55f512c7a1838e75, production 20261217.17. Candidate 20261221.7, SHA-256 c6d3f99a920117da78c901b8687f7a032da3fcba04f9850548e6ccec25d12136. No commit, push or deployment.
+
+Added offline Skadi DEMs for Tochal, Dizin and Darbandsar, procedural fallback, weather-driven snow, fog, cloud shade, lighting, scroll parallax and adaptive glass contrast. The Dizin map is in Mountain only. It shares the context and weather state, with 16 OSM lift ways and 26 directory entries. Eight lack coordinates. See TERRAIN.md for reproduction, map key, attribution, ambiguous anchors and rights still requiring clearance. Do not redistribute resort artwork.
+
+Node 24 ran 85/85 tests including three new terrain checks. Edge review, render-final and custom interactive, touch, offline and recovery checks passed. The old render-smart-edge harness expects #compare immediately visible in Professional mode. Production reproduces that failure because the panel is now opt-in. No assertions or dashboard defaults changed. The 168-hour Dizin comparison matched. Physical iOS, Android, live provider and public update deployment remain untested.
+
+Evidence and screenshots are in ../SnowRadar-V3/Delivery. Preview the shell from ../SnowRadar-V3/Preview with node "../../Snow Radar/tools/preview.mjs" on 127.0.0.1 port 4173. Run node --test intelligence/tests/*.test.mjs tools/*.test.mjs and node tools/review.mjs from project root. Keep the candidate files together. Rebuild only after editing sources and use a fresh release ID. Owner approval is pending.
