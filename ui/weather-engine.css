@@ -89,3 +89,27 @@ body .vista-caption{background:rgb(7 25 42 / calc(.75 * var(--glass,.65)));box-s
  #uvPanel .uv-graph{margin:0}
  #uvPanel .uv-sun{left:-4%}
 }
+
+.sr-terrain-credit{display:block;color:var(--muted);font-size:11px;line-height:1.75}
+body[data-alpine-contrast=snow] :is(.vista-heading,.vista-caption,.vista-place,header .brand-credit,header h1,header #snowradar-version,.report-age){text-shadow:0 1px 3px #06192f,0 1px 10px #0a2445aa}
+body[data-alpine-contrast=snow]:not(.light) .vista-deck :is(.vista-stat,.vista-title,.day:not(.active)),
+body.light[data-alpine-contrast=night] .vista-deck :is(.vista-stat,.vista-title,.day:not(.active)){
+ text-shadow:0 1px 3px var(--halo),0 0 7px var(--halo)
+}
+
+#resortAtlas{margin-block:14px;min-width:0}
+#resortAtlas:not([hidden])~.ski-stage .ski-scape{display:none}
+#resortAtlas:not([hidden])~.ski-stage .ski-mountain{display:block}
+#resortAtlas .atlas-top,#resortAtlas .atlas-layers{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-block:10px}
+#resortAtlas small{font-size:12px;display:block;color:var(--muted)}
+#resortAtlas .atlas-window{position:relative;overflow:hidden;height:clamp(370px,54vh,590px);border-radius:22px;background:#325575;isolation:isolate}
+#resortAtlas canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+#resortAtlas canvas:active{cursor:grabbing}
+.atlas-tools{position:absolute;left:8px;top:8px;display:grid;gap:5px;direction:ltr}
+#resortAtlas .atlas-tools button{border:1px solid #fff4;box-shadow:0 2px 6px #031a3444;background:#071e39d9;color:white;font:22px/1 system-ui;padding:0;width:40px;min-height:42px;border-radius:14px}
+#resortAtlas .atlas-layers button{flex:1;padding:2px;font-size:13px;border-radius:14px;white-space:nowrap;min-width:0;opacity:.65}
+#resortAtlas .atlas-layers button[aria-pressed=true]{background:#102844;color:white;opacity:1;box-shadow:inset 0 -3px var(--key)}
+#resortAtlas select{width:100%;min-height:44px;font:inherit}
+#resortAtlas output{display:block;padding:9px 0;font-size:14px}
+#resortAtlas a{color:inherit}
+@media(max-width:480px){#resortAtlas .atlas-layers button{font-size:11px}#resortAtlas .atlas-layers{gap:3px}#resortAtlas .atlas-top small{font-size:10px}}

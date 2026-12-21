@@ -61,19 +61,42 @@ for(const [v,label] of [['auto','خودکار · Auto'],['full','سه‌بعدی
 select.value=quality;field.append(select);
 document.querySelector('#glassPop')?.append(field);
 
+const credits=document.createElement('small');
+credits.dir='rtl';credits.className='sr-terrain-credit';
+field.append(credits);
+let terrain,requested,decoding=false,pan=0,panGoal=0;
+function describe(){
+ const label=terrain&&renderer&&!lost?'توپوگرافی تقریبی · Mapzen / NASA SRTM':'منظرهٔ نمایشی';
+ credits.textContent=label+' · پوشش برف و مه تصویر تخمینی است، نه مشاهدهٔ میدانی.';
+}
+function terrainForPoint(){
+ const p=point();
+ const site=terrainTiles.data.find(t=>t.lat===p.lat&&t.lon===p.lon);
+ if(site===requested)return;
+ requested=site;terrain=null;decoding=false;resortMap.lost();describe();
+ if(!site||!window.DecompressionStream)return;
+ decoding=true;
+ decodeTerrain(site).then(data=>{
+  if(requested!==site)return;
+  terrain=data;decoding=false;describe();wake();
+ }).catch(()=>{if(requested===site){terrain=null;decoding=false;describe();resortMap.lost();wake()}});
+}
 let renderer,frame=0,last=0,clock=0,drift=0,scale=.92,slow=0,stable=0,timer;
 let visible=true,current,target,resting=false,lost=false,expected=0;
 function stop(){clearTimeout(timer);cancelAnimationFrame(frame);frame=0;last=0;resting=false}
-function release(){renderer?.dispose();renderer=null;sky.classList.remove('sr-weather-ready')}
+function release(){resortMap.lost();renderer?.dispose();renderer=null;sky.classList.remove('sr-weather-ready')}
 function init(){
  lost=false;
  try{renderer=alpineRenderer(canvas)}catch(err){console.warn('Weather renderer',err)}
 }
-function solar(hour,loc=point()){
+function solar(hour,loc=point(),scene=false){
  const date=selected?new Date(selected+'T12:00:00Z'):new Date();
  const day=(date-Date.UTC(date.getUTCFullYear(),0,0))/86400000;
  const rad=Math.PI/180,decl=23.44*Math.sin(2*Math.PI*(day-81)/365)*rad;
- const local=hour+loc.lon/15-(activeData()?.utc_offset_seconds??12600)/3600;
+ // Equation of time in minutes. Preserve the existing day/night rule for icons.
+ const b=2*Math.PI*(day-81)/364;
+ const correction=scene?(9.87*Math.sin(2*b)-7.53*Math.cos(b)-1.5*Math.sin(b))/60:0;
+ const local=hour+correction+loc.lon/15-(activeData()?.utc_offset_seconds??12600)/3600;
  const lat=loc.lat*rad,ha=(local-12)*15*rad;
  return {phase:Math.asin(Math.sin(lat)*Math.sin(decl)+Math.cos(lat)*Math.cos(decl)*Math.cos(ha)),bearing:Math.max(0,Math.min(1,(local-5)/14))};
 }
@@ -81,24 +104,33 @@ function sample(hour=tlHour,i){
  const h=activeData()?.hourly;
  if(i===undefined)i=h?.time?.indexOf(selected+'T'+String(hour).padStart(2,'0')+':00');
  const val=k=>h?.[k]?.[i];
- return {code:val('weather_code'),speed:val('wind_speed_10m')||0,dir:val('wind_direction_10m')??270,cover:val('cloud_cover'),snow:val('snowfall')||0,rain:val('rain')||0,vis:val('visibility')};
+ return {code:val('weather_code'),depth:val('snow_depth'),speed:val('wind_speed_10m')||0,dir:val('wind_direction_10m')??270,cover:val('cloud_cover'),snow:val('snowfall')||0,rain:val('rain')||0,vis:val('visibility')};
 }
 function state(){
- const a=sample(),s=solar(tlHour),kind=iconKind(a.code);
+ const a=sample(),s=solar(tlHour,point(),true),kind=iconKind(a.code);
+ const absent=sky.classList.contains("sr-no-forecast");
  sky.classList.toggle("sr-no-forecast",kind==="unknown"&&!finite(a.cover)&&!a.rain&&!a.snow);
+ if(absent!==sky.classList.contains("sr-no-forecast"))resortMap.sync();
  const snow=['heavy','snow'].includes(kind)||a.snow>0;
  const rain=['storm','rain'].includes(kind)||a.rain>0;
  const wet=snow||rain;
+ const time=selected+'T'+String(tlHour).padStart(2,'0')+':00';
+ const warning=document.querySelector('#srv-timeline [data-time="'+time+'"]')?.dataset.level;
+ const alertMist=warning==='severe'?.82:warning==='poor'?.54:warning==='reduced'?.26:0;
+ // An artistic material parameter, never stored or fed into forecasts.
+ const base=finite(a.depth)&&a.depth>=0?.10+.84*(1-Math.exp(-a.depth*5)):.61;
+ const blanket=Math.min(1,base+.24*(1-Math.exp(-Math.max(0,a.snow)*1.5)));
+ const axis=(270-a.dir)*Math.PI/180+(requested?.bearing===180?Math.PI:0);
  const cover=finite(a.cover)?a.cover/100:kind==='clear'?0:kind==='partly'?.46:kind==='unknown'?0:.94;
  const wind=-Math.sin(a.dir*Math.PI/180)*a.speed/24;
- return {...s,cloud:Math.min(1,Math.max(cover,wet?.68:0)),wind:Math.max(-5,Math.min(5,wind)),
+ return {...s,blanket,axis,cloud:Math.min(1,Math.max(cover,wet?.68:0)),wind:Math.max(-5,Math.min(5,wind)),
   snow:snow?Math.min(1,kind==='heavy'?1:.27+a.snow*.26+a.speed*.005):0,
   rain:rain?Math.min(1,.32+a.rain*.13):0,
-  mist:Math.max(kind==='fog'?.91:0,finite(a.vis)?Math.max(0,1-a.vis/4600):0,snow&&a.speed>38?.65:0),
+  mist:Math.max(alertMist,kind==='fog'?.91:0,finite(a.vis)&&a.vis>=0?Math.max(0,1-a.vis/4600):0,snow&&a.speed>38?.65:0),
   eye:.05+(point().elev-3200)*.000062,shift:.16*Math.sin(point().lat*17+point().lon*11)};
 }
 
-function draw(now){
+function draw(now=performance.now()){
  frame=0;if(!renderer||lost||document.hidden||!visible)return;
  const animate=!media.matches;
  if(animate&&last&&now-last<(quality==='ultra'?15:quality==='full'?20:31)){frame=requestAnimationFrame(draw);return}
@@ -110,15 +142,19 @@ function draw(now){
   else if(resting?now-expected>=21:dt>=39)stable=0;
  }
  if(!current||!animate)current={...target};
- let moving=false;
+ if(!animate)pan=panGoal=0;
+ let moving=Math.abs(panGoal-pan)>.00008;
+ pan=moving?pan+(panGoal-pan)*(1-Math.exp(-dt/145)):panGoal;
  for(const k in target){
   if(Math.abs(target[k]-current[k])>.002){current[k]+=(target[k]-current[k])*(1-Math.exp(-dt/190));moving=true}
   else current[k]=target[k];
  }
- if(animate){clock+=dt/1000;drift+=dt*current.wind/1000}
+ if(animate){clock+=dt/1000;drift+=dt*(current.wind+.085)/1000}
  try{
-  renderer.paint(current,quality,scale,now,clock,drift,!dt||!animate);
-  if(!sky.classList.contains('sr-weather-ready'))sky.classList.add('sr-weather-ready');
+  const prior=canvas.dataset.terrain;
+  renderer.paint(current,quality,scale,now,clock,drift,!dt||!animate,terrain,pan);
+  if(!sky.classList.contains('sr-weather-ready')){sky.classList.add('sr-weather-ready');resortMap.sync()}
+  else if(prior!==canvas.dataset.terrain)resortMap.sync();
  }catch(err){console.warn('Weather frame',err);release();return}
  if(!animate)return;
  resting=!moving&&current.snow+current.rain<.01;
@@ -130,25 +166,41 @@ function draw(now){
  }
 }
 function wake(){
- stop();target=state();document.body.dataset.graphics=quality;
+ stop();terrainForPoint();target=state();
+ const light=target.phase>0&&target.blanket+target.mist*.65>.70;
+ document.body.dataset.alpineContrast=light?'snow':target.phase<0?'night':'sky';document.body.dataset.graphics=quality;
  const phase=target.phase<-.014?'night':target.phase<.18?(tlHour<12?'dawn':'dusk'):'day';
  if(document.body.dataset.appPhase!==phase)document.body.dataset.appPhase=phase;
- if(renderer&&!lost&&!document.hidden&&visible&&!sky.classList.contains('sr-no-forecast'))frame=requestAnimationFrame(draw)
+ if(renderer&&!lost&&!decoding&&!document.hidden&&visible&&!sky.classList.contains('sr-no-forecast')){
+  if(!sky.classList.contains('sr-weather-ready'))draw();
+  else frame=requestAnimationFrame(draw);
+ }
 }
 
+// Reproject the cached depth layer on scroll. No mesh updates or sensor access.
+window.addEventListener('scroll',()=>{
+ if(media.matches||document.hidden||!visible||!renderer||lost||sky.classList.contains('sr-no-forecast'))return;
+ panGoal=.018*Math.tanh(scrollY/540);
+ if(!frame&&Math.abs(panGoal-pan)>.00008){
+  clearTimeout(timer);frame=requestAnimationFrame(draw);
+ }
+},{passive:true});
+const warnings=document.getElementById('srv-timeline');
+if(warnings)new MutationObserver(wake).observe(warnings,{childList:true});
+window.addEventListener('sr-atlas',()=>{if(!renderer||lost||document.hidden||frame||!visible)return;clearTimeout(timer);frame=requestAnimationFrame(draw)});
 select.onchange=()=>{quality=select.value;try{localStorage.setItem(settingsKey,quality)}catch{}wake()};
-canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;stop();renderer=null;sky.classList.remove('sr-weather-ready')});
-canvas.addEventListener('webglcontextrestored',()=>{init();wake()});
+canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;resortMap.lost();stop();renderer=null;describe();sky.classList.remove('sr-weather-ready')});
+canvas.addEventListener('webglcontextrestored',()=>{init();describe();wake()});
 document.addEventListener('visibilitychange',wake);window.addEventListener('resize',wake);media.addEventListener?.('change',wake);
 new MutationObserver(wake).observe(document.body,{attributes:true,attributeFilter:['data-app-sky','data-app-phase','data-ski-view']});
 new MutationObserver(wake).observe(sky,{attributes:true,attributeFilter:['data-hourly']});
 for(const id of ['days','tlTime'])new MutationObserver(wake).observe(document.getElementById(id),{childList:true});
-init();wake();
+terrainForPoint();init();describe();wake();
 if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{
  visible=entry.isIntersecting;wake()
 }).observe(sky);
 window.addEventListener('pagehide',()=>{stop();release()});
-window.addEventListener('pageshow',e=>{if(e.persisted&&!renderer){init();wake()}});
+window.addEventListener('pageshow',e=>{if(e.persisted&&!renderer){init();describe();wake()}});
 })();
 
 

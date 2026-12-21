@@ -13,8 +13,13 @@ function alpineRenderer(canvas){
  precision highp float;
  precision highp int;
  uniform vec2 size;
- uniform vec4 solarData, weatherData, camera;
+ uniform vec4 solarData, weatherData, camera, reliefData;
+ #define surveyed reliefData.x
+ #define blanket reliefData.y
+ #define gustAxis reliefData.z
+ #define pan reliefData.w
  uniform float clock, travel, drift, lod;
+ uniform vec4 mapPose;uniform vec2 mapSlide;uniform float apron;
  uniform sampler2D randomMap, heights, mountains, atmosphere;
  #define phase solarData.x
  #define bearing solarData.y
@@ -36,12 +41,12 @@ function alpineRenderer(canvas){
   return mix(n.r,n.g,f.z);
  }
  float heightAt(vec2 xz){
-  vec2 rg=textureLod(heights,xz/vec2(8.,6.)+vec2(.5,0.),0.).rg;
+  vec2 rg=textureLod(heights,(xz+vec2(0.,apron))/vec2(8.+4.*surveyed,6.+apron)+vec2(.5,0.),0.).rg;
   return dot(rg,vec2(255.,1.))*(4./256.)-2.;
  }
  vec3 sunVector(){
-  float side=mix(-1.,1.,smoothstep(.52,.63,bearing));
-  return normalize(vec3(side*1.14,.11+max(0.,phase)*.93+.35*(1.-day),.29-.55*max(0.,phase)));
+  float side=cos(bearing*3.14159265)*.82-.36;
+  return normalize(vec3(side*1.23,.11+max(0.,phase)*.93+.35*(1.-day),mix(-.58,.46,step(.5,apron))));
  }
  vec3 sunColor(){
   return mix(vec3(.057,.082,.14),mix(vec3(1.,.945,.84),vec3(1.34,.34,.088),warmth),day);
@@ -69,7 +74,7 @@ function alpineRenderer(canvas){
   gl.useProgram(p);
   for(const [i,name] of ['randomMap','heights','mountains','atmosphere'].entries())
    gl.uniform1i(gl.getUniformLocation(p,name),i);
-  for(const k of ['size','solarData','weatherData','camera','clock','travel','drift','lod'])loc[k]=gl.getUniformLocation(p,k);
+  for(const k of ['size','solarData','weatherData','camera','clock','travel','drift','lod','reliefData','mapPose','mapSlide','apron'])loc[k]=gl.getUniformLocation(p,k);
   return {p,...loc}
  }
  // Fractured ridges with domain warping. Smaller scales follow the larger folds.
@@ -111,12 +116,26 @@ function alpineRenderer(canvas){
   float columns=camera.z;
   float x=floor(float(gl_VertexID)*.5)/columns;
   float row=(float(gl_InstanceID)+float(gl_VertexID&1))/camera.w;
-  float z=.48*pow(12.,row);
+  float z=surveyed>.5?.105*pow(54.85,row):.48*pow(12.,row);
   float sx=(x-.5)*min(2.6,aspect);
   vec2 pos=vec2(camera.x+sx*z*.82,z);
   float h=heightAt(pos);
+  if(surveyed>.5)h+=.007*(noise(pos*48.)-.5)+.003*(noise(pos*103.)-.5);
   world=vec3(pos.x,h,pos.y);
-  gl_Position=vec4((2.*x-1.)*z,2.*(h-camera.y)/.82-.14*z,z-.85,z);
+  gl_Position=vec4((2.*x-1.)*z,2.*(h-camera.y)/.82-.14*z,z-mix(.85,.19,surveyed),z);
+ }`;
+ // Orthographic orbit over the same georeferenced height texture.
+ const atlasGrid=`
+ out vec3 world;
+ void main(){
+  float x=floor(float(gl_VertexID)*.5)/camera.z;
+  float y=(float(gl_InstanceID)+float(gl_VertexID&1))/camera.w;
+  vec2 p=vec2((x-.5)*9.,y*7.95-1.98);
+  float h=heightAt(p);
+  world=vec3(p.x,h,p.y);
+  vec2 d=p-vec2(0.,1.35);
+  vec2 xy=vec2(dot(d,mapPose.xy),dot(d,vec2(-mapPose.y,mapPose.x)));
+  gl_Position=vec4((vec2(xy.x,xy.y*.76+h*.65)+mapSlide)*mapPose.zw,(xy.y*.65-h*.76)*.18,1.);
  }`;
  const surface=`
  in vec3 world;out vec4 color;
@@ -131,7 +150,7 @@ function alpineRenderer(canvas){
   return D*F/(4.*mix(k,1.,sat(dot(n,v)))*mix(k,1.,sat(dot(n,l))));
  }
  void main(){
-  vec2 p=world.xz;float eps=camera.w>700.?.002:.0038;
+  vec2 p=world.xz;float eps=surveyed>.5?.0125:(camera.w>700.?.002:.0038);
   float h=heightAt(p);
   vec2 e=vec2(eps,0.);
   vec2 lo=vec2(heightAt(p-e),heightAt(p-e.yx));
@@ -155,19 +174,36 @@ function alpineRenderer(canvas){
   vec3 q=world*vec3(78.,155.,85.);
   float grit=volume(q)*.48+volume(q*2.11)*.29+volume(q*4.3)*.16+volume(q*10.1)*.07;
   float strata=noise(vec2(world.x*18.,(world.y+.29*world.x+grit*.045)*128.));
-  float snow=smoothstep(.39,.585,N.y+.085*h+.45*(grit-.5)+.1*(strata-.5));
+  // Sastrugi follow the selected wind. Sheltered facets retain more snow.
+  vec2 axis=vec2(cos(gustAxis),sin(gustAxis));
+  vec2 streak=vec2(dot(p,axis)*15.,dot(p,vec2(-axis.y,axis.x))*136.);
+  float ripples=noise(streak+grit*.6)-.5;
+  float shelter=-dot(N.xz,axis)*min(abs(wind)*.12,.14);
+  float fracture=abs(noise(p*24.+grit*.38)-.5);
+  float mask=N.y+.16*h+.52*(grit-.5)+.27*(strata-.5)+shelter+.11*ripples-.21*fracture;
+  float edge=mix(1.38,.575,blanket);
+  float snow=smoothstep(edge-.10,edge+.09,mask);
+  N=normalize(N+vec3(grit-.5,ripples*.24,strata-.5)*mix(.65,.27,snow));
   vec3 rock=mix(vec3(.035,.031,.028),vec3(.16,.15,.142),grit*strata+.15);
   vec3 albedo=mix(rock,vec3(.88,.923,.96)*(.84+.23*grit),snow);
   N=normalize(N+vec3(grit-.5,0.,strata-.5)*mix(.48,.085,snow));
   float diffuse=max(0.,dot(N,L));
   float skyLight=(.52+.48*N.y)*ao;
-  vec3 ambient=mix(vec3(.012,.021,.044),vec3(.113,.168,.248),day);
+  vec3 ambient=mix(vec3(.012,.021,.044),vec3(.095,.147,.225),day);
   ambient=mix(ambient,vec3(.24,.294,.36)*(.2+.8*day),cover*cover*.85);
   vec3 direct=sunColor()*shadow*(1.-.94*cover);
   vec3 lit=albedo*(ambient*skyLight+direct*diffuse*1.37);
-  lit+=direct*diffuse*specular(N,L,V,mix(.77,.39,snow),mix(.04,.018,snow));
+  lit+=direct*diffuse*specular(N,L,V,mix(.77,.48-.13*blanket+.065*ripples,snow),mix(.04,.018,snow));
   lit+=snow*direct*.06*sat(dot(-V,L))*ao;
-  color=vec4(sqrt(clamp(lit*.56,0.,1.)),world.z/6.);
+  if(mapPose.z>0.){
+   float band=noise(world.xz*1.6-vec2(drift*.08,0.));
+   lit*=1.-.33*smoothstep(.35,.68,band)*sin(cover*3.14159);
+   float haze=sat(fog*(.41+.38*band-.25*h));
+   lit=mix(lit,vec3(.46,.59,.78)*(.17+.83*day),haze);
+   lit=mix(lit,vec3(.085,.18,.31)*(.19+.81*day),.09);
+   float rim=smoothstep(.86,2.4,length(vec2(p.x,(p.y-1.35)*.7)));
+   color=vec4(pow(lit/(lit+.38),vec3(.4545))*(1.-.24*rim),1.);
+  }else color=vec4(sqrt(clamp(lit*.56,0.,1.)),world.z/6.);
  }`;
 
  const air=`
@@ -188,7 +224,7 @@ function alpineRenderer(canvas){
   vec2 slope=vec2((uv.x-.5)*aspect,uv.y-.43)*.82;
   vec3 ray=normalize(vec3(slope,1.));
   float moon=1.-smoothstep(-.15,-.045,phase);
-  float x=.048+.835*bearing*bearing;
+  float x=.06+.88*bearing;
   if(aspect<.85)x=mix(.068+.15*bearing,.082,moon);
   vec2 sun=vec2(x,min(.95,.626+.42*max(0.,phase)+moon*.215));
   vec2 d=(uv-sun)*vec2(aspect,1.);
@@ -251,8 +287,9 @@ function alpineRenderer(canvas){
  in vec2 uv;out vec4 color;
  vec3 film(vec3 x){return clamp(x*(2.51*x+.03)/(x*(2.43*x+.59)+.14),0.,1.);}
  void main(){
-  vec4 ground=texture(mountains,uv);
-  vec3 c=texture(atmosphere,uv).rgb;
+  vec2 sampleUV=uv+vec2(pan*(.52-uv.y),pan*.21);
+  vec4 ground=texture(mountains,sampleUV);
+  vec3 c=texture(atmosphere,uv+vec2(pan*.04,0.)).rgb;
   c=c*c/.38;
   float distance=ground.a*6.;
   vec3 aerial=mix(vec3(.023,.037,.078),vec3(.44,.55,.68),day);
@@ -260,15 +297,39 @@ function alpineRenderer(canvas){
   if(distance>.001){
    vec3 stone=ground.rgb*ground.rgb/.56;
    float haze=max(0.,distance-1.)*(.019+cover*.029);
-   float valley=1.-smoothstep(.27,.58,uv.y);
-   float wisp=volume(vec3(uv*vec2(4.*aspect,16.)-vec2(drift*.04,0.),3.));
-   haze+=valley*max(0.,wisp-.47)*(.045+.14*cover);
-   // Reconstruct world XZ for moving shadows below broken cloud.
-   vec2 xz=vec2(camera.x+(uv.x-.5)*min(2.6,aspect)*distance*.82,distance);
-   float shadow=volume(vec3(xz*1.6-vec2(drift*.044,0.),4.6));
-   float cloudShadow=smoothstep(.35,.68,shadow)*sin(cover*3.14159);
-   stone*=1.-.39*cloudShadow*day;
+   // Reconstruct metres-relative relief along the actual camera ray.
+   vec2 slope=(sampleUV-vec2(.5,.43))*vec2(min(2.6,aspect),1.)*.82;
+   vec2 xz=vec2(camera.x+slope.x*distance,distance);
+   float altitude=camera.y+slope.y*distance;
+   vec3 light=sunVector();
+   vec2 projected=xz+light.xz*max(.12,1.18-altitude)/max(.4,light.y);
+   vec2 advect=projected*1.82-vec2(drift*.082,0.);
+   float shade=.74*noise(advect)+.26*noise(advect*2.7+12.);
+   float shadow=smoothstep(.75-.48*cover,.91-.48*cover,shade);
+   stone*=mix(vec3(1.),vec3(.43,.56,.73),shadow*sin(cover*3.14159)*day);
+   float vapor=smoothstep(.28,.99,cover)*.45+fog;
+   if(vapor>.015){
+    // Integrate an advected valley inversion up to the visible surface.
+    float layers=3.+floor(4.*lod);
+    float density=0.;
+    for(int j=0;j<7;j++){
+     if(float(j)>=layers)break;
+     float t=distance*(float(j)+.5)/layers;
+     vec3 q=vec3(camera.x+t*slope.x,camera.y+t*slope.y,t);
+     float field=volume(q*vec3(1.6,5.1,1.55)-vec3(drift*.073,0.,0.));
+     float bank=1.-smoothstep(-.36,.18,q.y+.46*(field-.5)-fog*.49);
+     density+=bank*(.32+.94*field);
+    }
+    haze+=distance*vapor*density/layers*(.16+fog*.87);
+   }
    c=mix(stone,aerial,1.-exp(-haze));
+  }
+  // Low cloud veil straddles the skyline, with no synthetic visibility reading.
+  if(cover>.48||fog>.01){
+   float belt=exp(-abs(uv.y-.60)*13.);
+   vec3 coord=vec3(uv*vec2(5.*aspect,18.)-vec2(drift*.062,0.),2.1);
+   float vapor=smoothstep(.39,.72,volume(coord)*.73+.27*volume(coord*2.21));
+   c=mix(c,aerial,belt*vapor*max(fog,.69*smoothstep(.48,.97,cover)));
   }
   if(fog>.01){
    vec3 st=vec3(uv*vec2(aspect*3.4,6.)-vec2(drift*.039,0.),1.);
@@ -337,7 +398,8 @@ function alpineRenderer(canvas){
  try{
   gl.disable(gl.DITHER);
   const limit=Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE),gl.getParameter(gl.MAX_RENDERBUFFER_SIZE));
-  const build=program(quad,elevation),terrain=program(grid,surface),sky=program(quad,air);
+  let build;
+  const terrain=program(grid,surface),sky=program(quad,air);
   const post=program(quad,finish),flakes=program(particleVS,particleFS);
   texture(0,true);
   const bytes=new Uint8Array(256*256*2);
@@ -347,8 +409,8 @@ function alpineRenderer(canvas){
   gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,256,256,0,gl.RG,gl.UNSIGNED_BYTE,bytes);
   const heightTarget=target(1),terrainTarget=target(2,true),skyTarget=target(3);
   const triangle=()=>gl.drawArrays(gl.TRIANGLES,0,3);
-  let previous='',mapSize=0,lastAir=-1000;
-  function paint(s,quality,scale,now,clock,drift,force){
+  let atlas,atlasTarget,lastTile,previous='',mapSize=0,lastAir=-1000;
+  function paint(s,quality,scale,now,clock,drift,force,tile,pan){
    const ultra=quality==='ultra',full=quality==='full';
    const level=ultra?1:full?.68:Math.min(.56,scale*.54);
    const maxPixels=ultra?6600000:full?3400000:1600000;
@@ -357,11 +419,19 @@ function alpineRenderer(canvas){
    const w=Math.max(2,Math.round(innerWidth*ratio)),h=Math.max(2,Math.round(innerHeight*ratio));
    const resized=canvas.width!==w||canvas.height!==h;
    if(resized){canvas.width=w;canvas.height=h}
-   const map=Math.min(limit,ultra?3072:full?2048:1536);
-   if(map!==mapSize){
-    heightTarget(map,map*.75);gl.useProgram(build.p);triangle();mapSize=map;
+   const map=tile?tile.width:Math.min(limit,ultra?3072:full?2048:1536);
+   if(map!==mapSize||tile!==lastTile){
+    if(tile){
+     heightTarget(map,tile.height);gl.activeTexture(gl.TEXTURE1);
+     gl.texSubImage2D(gl.TEXTURE_2D,0,0,0,map,tile.height,gl.RGBA,gl.UNSIGNED_BYTE,tile.rgba);
+    }else{
+    build??=program(quad,elevation);
+    heightTarget(map,map*.75);gl.useProgram(build.p);triangle();
+    }
+    lastTile=tile;mapSize=map;previous='';
+    canvas.dataset.terrain=tile?.id||'procedural';
    }
-   const rows=ultra?1250:full?840:Math.round(590*scale);
+   const rows=tile?(ultra?590:full?420:Math.round(240+115*scale)):(ultra?1250:full?840:Math.round(590*scale));
    const cols=Math.floor(rows*Math.min(2.2,w/h)*.93);
    const day=Math.max(0,Math.min(1,(s.phase+.16)/.27));
    const warmth=Math.exp(-Math.abs(s.phase)*5.5);
@@ -369,10 +439,12 @@ function alpineRenderer(canvas){
     gl.useProgram(p.p);gl.uniform2f(p.size,w,h);
     gl.uniform4f(p.solarData,s.phase,s.bearing,day,warmth);
     gl.uniform4f(p.weatherData,s.cloud,s.mist,s.wind,s.snow);
-    gl.uniform4f(p.camera,(w/h<.9?-.29:0)+s.shift,s.eye+(w/h<.9?.103:0.),p===flakes?s.rain:cols,rows);
+    gl.uniform1f(p.apron,(tile?.extra||0)/40);
+    gl.uniform4f(p.reliefData,tile?1:0,s.blanket,s.axis,pan);
+    gl.uniform4f(p.camera,tile?0:(w/h<.9?-.29:0)+s.shift,tile?s.eye*.27:s.eye+(w/h<.9?.103:0.),p===flakes?s.rain:cols,rows);
     gl.uniform1f(p.lod,level);gl.uniform1f(p.clock,clock);gl.uniform1f(p.drift,drift);gl.uniform1f(p.travel,clock);
    }
-   const key=[w,h,map,s.phase,s.bearing,s.cloud,s.shift,s.eye].join('/');
+   const key=[w,h,map,s.phase,s.bearing,s.cloud,s.shift,s.eye,s.blanket,s.axis,s.wind].join('/');
    if(key!==previous){
     terrainTarget(w,h);use(terrain);
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -383,6 +455,24 @@ function alpineRenderer(canvas){
    if(force||resized||now-lastAir>(ultra?41:full?70:166)){
     const f=ultra?.8:full?.72:.68;
     skyTarget(Math.ceil(w*f),Math.ceil(h*f));use(sky);triangle();lastAir=now;
+   }
+   // Copy the optional resort view before presenting the main scene.
+   const view=resortMap.frame(tile,s,quality,w,h,clock,drift);
+   if(view){
+    atlas??=program(atlasGrid,surface);
+    atlasTarget??=target(4,true);
+    const {width:mw,height:mh,ctx,pose,slide}=view;
+    atlasTarget(mw,mh);use(atlas);
+    const n=ultra?435:full?345:265;
+    gl.uniform4f(atlas.camera,0.,1.,n,n);
+    gl.uniform4fv(atlas.mapPose,pose);gl.uniform2fv(atlas.mapSlide,slide);
+    gl.clearColor(.21,.35,.47,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    gl.enable(gl.DEPTH_TEST);
+    gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,(n+1)*2,n);
+    gl.disable(gl.DEPTH_TEST);
+    gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);
+    gl.blitFramebuffer(0,0,mw,mh,0,0,mw,mh,gl.COLOR_BUFFER_BIT,gl.NEAREST);
+    ctx.drawImage(canvas,0,h-mh,mw,mh,0,0,mw,mh);
    }
    gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.viewport(0,0,w,h);
    use(post);triangle();
