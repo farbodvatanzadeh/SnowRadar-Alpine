@@ -19,6 +19,7 @@ function alpineRenderer(canvas){
  #define gustAxis reliefData.z
  #define pan reliefData.w
  uniform float clock, travel, drift, lod;
+ uniform sampler2D lightMasks;uniform vec2 lightBlend;
  uniform vec4 mapPose;uniform vec2 mapSlide;uniform float apron;
  uniform sampler2D randomMap, heights, mountains, atmosphere;
  #define phase solarData.x
@@ -74,7 +75,8 @@ function alpineRenderer(canvas){
   gl.useProgram(p);
   for(const [i,name] of ['randomMap','heights','mountains','atmosphere'].entries())
    gl.uniform1i(gl.getUniformLocation(p,name),i);
-  for(const k of ['size','solarData','weatherData','camera','clock','travel','drift','lod','reliefData','mapPose','mapSlide','apron'])loc[k]=gl.getUniformLocation(p,k);
+  gl.uniform1i(gl.getUniformLocation(p,'lightMasks'),5);
+  for(const k of ['lightBlend','size','solarData','weatherData','camera','clock','travel','drift','lod','reliefData','mapPose','mapSlide','apron'])loc[k]=gl.getUniformLocation(p,k);
   return {p,...loc}
  }
  // Fractured ridges with domain warping. Smaller scales follow the larger folds.
@@ -203,6 +205,13 @@ function alpineRenderer(canvas){
    lit=mix(lit,vec3(.085,.18,.31)*(.19+.81*day),.09);
    float rim=smoothstep(.86,2.4,length(vec2(p.x,(p.y-1.35)*.7)));
    color=vec4(pow(lit/(lit+.38),vec3(.4545))*(1.-.24*rim),1.);
+   if(lightBlend.y>0.){
+    vec2 st=(world.xz+vec2(0.,apron)-.0125)/vec2(12.,6.+apron)+vec2(.5,0.);
+    vec2 pair=texture(lightMasks,st).rg;
+    float beam=mix(pair.r,pair.g,lightBlend.x);
+    vec3 tint=mix(vec3(.10,.33,.61),vec3(1.,.65,.18),beam);
+    color.rgb=mix(color.rgb,tint*(.56+.58*dot(color.rgb,vec3(.299,.587,.114))),lightBlend.y);
+   }
   }else color=vec4(sqrt(clamp(lit*.56,0.,1.)),world.z/6.);
  }`;
 
@@ -401,6 +410,9 @@ function alpineRenderer(canvas){
   let build;
   const terrain=program(grid,surface),sky=program(quad,air);
   const post=program(quad,finish),flakes=program(particleVS,particleFS);
+  texture(5);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,1,1,0,gl.RG,gl.UNSIGNED_BYTE,null);
+  let lastMask,lastFrom;
   texture(0,true);
   const bytes=new Uint8Array(256*256*2);
   let seed=217;
@@ -463,10 +475,19 @@ function alpineRenderer(canvas){
     atlasTarget??=target(4,true);
     const {width:mw,height:mh,ctx,pose,slide}=view;
     atlasTarget(mw,mh);use(atlas);
+    const sun=view.sun;
+    if(sun&&(lastMask!==sun.active||lastFrom!==sun.from)){
+     const bytes=new Uint8Array(sun.active.length*2);
+     for(let i=0;i<sun.active.length;i++){bytes[2*i]=sun.from[i];bytes[2*i+1]=sun.active[i]}
+     gl.activeTexture(gl.TEXTURE5);
+     gl.texImage2D(gl.TEXTURE_2D,0,gl.RG8,tile.width/2,tile.height/2,0,gl.RG,gl.UNSIGNED_BYTE,bytes);
+     lastMask=sun.active;lastFrom=sun.from;
+    }
+    gl.uniform2f(atlas.lightBlend,sun?.mix??0,sun?.strength??0);
     const n=ultra?435:full?345:265;
     gl.uniform4f(atlas.camera,0.,1.,n,n);
     gl.uniform4fv(atlas.mapPose,pose);gl.uniform2fv(atlas.mapSlide,slide);
-    gl.clearColor(.21,.35,.47,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    if(sun?.strength)gl.clearColor(.18,.19,.21,1);else gl.clearColor(.21,.35,.47,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,(n+1)*2,n);
     gl.disable(gl.DEPTH_TEST);

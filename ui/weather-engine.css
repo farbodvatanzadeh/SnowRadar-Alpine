@@ -123,3 +123,20 @@ body.light[data-alpine-contrast=night] .vista-deck :is(.vista-stat,.vista-title,
 .atlas-location small{margin-top:5px}
 .gps-readings{flex-wrap:wrap;font-size:12px}
 .gps-readings bdi{font-size:14px;font-weight:650;font-variant-numeric:tabular-nums}
+
+#resortAtlas .sun-layer{margin-bottom:9px;border-radius:18px;background:linear-gradient(110deg,#4678af24,#ffe9af17);overflow:hidden}
+#resortAtlas .sun-toggle{width:100%;display:flex;gap:8px;align-items:center;padding:0 12px;color:inherit;font-size:14px;background:transparent;min-height:44px;border:none}
+.sun-toggle span{color:#ffbc45;font:24px system-ui}
+.sun-toggle bdi{margin-inline-start:auto}
+.sun-toggle:after{content:'⌄';font-size:17px}
+.sun-toggle[aria-expanded=true]:after{transform:rotate(180deg)}
+#sunDetails{padding:0 12px 10px;font-size:12px;line-height:1.8}
+.sun-key,.sun-periods{display:flex;gap:8px;align-items:center}
+#sunDetails button{flex:1;font-size:13px;padding:3px;min-height:40px;border-radius:13px}
+#sunDetails button[aria-pressed=true]{color:#192e44;background:#ffda86}
+.sun-key{margin:6px 0;min-height:34px}
+.sun-key span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:5px;background:#ffbd46}
+.sun-key span+span:before{background:#5ca4f6}
+#sunDetails input{flex:1;min-width:54px;width:25%;accent-color:#ffc45a;direction:ltr}
+#sunDetails p{margin:4px 0}
+#sunDetails bdi{font-variant-numeric:tabular-nums;font-weight:650}
