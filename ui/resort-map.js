@@ -31,6 +31,7 @@ queueMicrotask(()=>{
  stage.before(root);
  const invalidate=()=>{dirty=true;if(visible&&!root.hidden)paint?.()};
  const sunlight=mountainSun(root,invalidate,motion);
+ const windLayer=mountainWind(root,invalidate);
  let glide=0;
  function cancel(){cancelAnimationFrame(glide);glide=0}
  function focusFix(fix){
@@ -205,12 +206,34 @@ queueMicrotask(()=>{
   g.shadowColor='#002e79';g.shadowBlur=6;g.fillStyle='#057aff';g.fill();
   g.shadowBlur=0;g.strokeStyle='white';g.lineWidth=2.6;g.stroke();g.restore();
  }
+ // Clip directional symbols to the same DEM perimeter as atlasGrid.
+ let flowBounds,flowKey;
+ function drawFlow(t){
+  if(!windLayer.animated())return;
+  const key=[tile.id,W,H,angle,unit,dx,dy].join();
+  if(key!==flowKey){
+   flowKey=key;flowBounds=new Path2D();
+   const edge=(col,row)=>{
+    const k=4*(row*tile.width+col);
+    const height=(tile.rgba[k]+tile.rgba[k+1]/255)/64-2;
+    flowBounds.lineTo(...project([(col+.5-tile.width/2)/40,height,(row+.5-tile.extra)/40-1.35]));
+   };
+   const end=tile.height-2;
+   for(let x=60;x<420;x++)edge(x,1);
+   for(let y=2;y<=end;y++)edge(419,y);
+   for(let x=418;x>=60;x--)edge(x,end);
+   for(let y=end-1;y>1;y--)edge(60,y);
+   flowBounds.closePath();
+  }
+  g.save();g.clip(flowBounds);windLayer.draw(g,W,H,t,angle);g.restore();
+ }
  function drawOverlay(now){
   if(!tile||!visible||root.hidden||document.hidden)return;
   animTime+=motion.matches?0:Math.min(150,now-stamp);stamp=now;
   const t=animTime;
   hits=[];routeHits=[];
   g.clearRect(0,0,W,H);g.lineJoin=g.lineCap='round';g.direction='ltr';g.textAlign='center';
+  drawFlow(t);
   g.setLineDash([4,5]);stroke(data.boundary.map(p=>project(position(p))),'#173047ae',1.6);g.setLineDash([]);
   const labelsToDraw=[];
   data.lines.forEach((l,i)=>{
@@ -301,14 +324,15 @@ queueMicrotask(()=>{
   if(fix)drawLocation(fix,t);
  }
  function tick(){
-  timer=0;if(root.hidden||!visible||document.hidden||motion.matches||(!gps.current()&&!data.lines.length&&state.snow<=.01))return;
+  timer=0;if(root.hidden||!visible||document.hidden||motion.matches||(!windLayer.animated()&&!gps.current()&&!data.lines.length&&state.snow<=.01))return;
   drawOverlay(performance.now());
-  timer=setTimeout(tick,data.lines.length||state.snow>.01?qualityHz:125);
+  timer=setTimeout(tick,data.lines.length||state.snow>.01||windLayer.animated()?qualityHz:125);
  }
  let qualityHz=100;
  function frame(source,s,quality,w,h,clock,drift){
   if(!source||!maps[source.id]||root.hidden||!visible)return;
-  const hash=[source.id,selected,tlHour,s.phase,s.bearing,s.mist,s.cloud,s.snow,s.wind,s.axis,s.blanket,quality,w,h].join();
+  const windMask=windLayer.update(source);
+  const hash=[source.id,selected,tlHour,windLayer.identity(),s.phase,s.bearing,s.mist,s.cloud,s.snow,s.wind,s.axis,s.blanket,quality,w,h].join();
   if(!dirty&&hash===key&&tile===source)return;
   W=box.clientWidth;H=box.clientHeight;
   if(!W||!H)return;
@@ -319,11 +343,12 @@ queueMicrotask(()=>{
    base.width=width;base.height=height;overlay.width=width;overlay.height=height;
   }
   g.setTransform(width/W,0,0,height/H,0,0);
+  const analysis=windMask||sunlight(source);
   unit=Math.min(W/2.12,H/2.59)*zoom;
   drawOverlay(performance.now());
   qualityHz=quality==='ultra'?50:quality==='full'?67:95;
   if(!timer&&!motion.matches)timer=setTimeout(tick,qualityHz);
-  return {sun:sunlight(source),ctx,width,height,pose:[Math.cos(angle),Math.sin(angle),unit*2/W,unit*2/H],slide:[dx,dy]};
+  return {sun:analysis,ctx,width,height,pose:[Math.cos(angle),Math.sin(angle),unit*2/W,unit*2/H],slide:[dx,dy]};
  }
  document.addEventListener('visibilitychange',invalidate);
  motion.addEventListener?.('change',invalidate);

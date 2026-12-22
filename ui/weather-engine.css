@@ -140,3 +140,21 @@ body.light[data-alpine-contrast=night] .vista-deck :is(.vista-stat,.vista-title,
 #sunDetails input{flex:1;min-width:54px;width:25%;accent-color:#ffc45a;direction:ltr}
 #sunDetails p{margin:4px 0}
 #sunDetails bdi{font-variant-numeric:tabular-nums;font-weight:650}
+
+#resortAtlas .wind-layer{margin-bottom:9px;border-radius:18px;background:linear-gradient(110deg,#4cced928,#8299ca1c);overflow:hidden}
+#resortAtlas .wind-toggle{width:100%;display:flex;gap:8px;align-items:center;padding:0 12px;color:inherit;font-size:14px;background:transparent;min-height:44px;border:none}
+.wind-toggle svg{color:#6edde4}
+.wind-toggle bdi{margin-inline-start:auto}
+.wind-toggle:after{content:'⌄';font-size:17px}
+.wind-toggle[aria-expanded=true]:after{transform:rotate(180deg)}
+#windDetails{padding:0 11px 10px;font-size:12px;line-height:1.85}
+.wind-modes,.wind-key{display:flex;gap:5px;align-items:center;justify-content:space-around}
+#windDetails button{flex:1;font-size:12px;padding:2px;min-height:42px;min-width:0;border-radius:13px}
+#windDetails button[aria-pressed=true]{color:#142c45;background:#93eef4}
+.wind-stats{margin:6px 0;font-size:13px}
+.wind-key{background:#0c233c99;color:white;border-radius:11px;padding:4px}
+.wind-key span:before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;margin-left:5px;background:#ff694e}
+.wind-key span:nth-child(2):before{background:#98add8}
+.wind-key span:last-child:before{background:#18b4b2}
+#windDetails p{margin:4px 0}
+#windDetails bdi{font-weight:650;font-variant-numeric:tabular-nums}

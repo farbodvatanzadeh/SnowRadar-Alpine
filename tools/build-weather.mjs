@@ -17,7 +17,7 @@ function embed(name,source,anchor,comment){
 }
 embed('CSS',css+'\n'+read('ui/dashboard.css'),'</style><!-- srv-style-end -->','/*');
 const terrain=read('ui/terrain.js').replace("'/*TILES*/'",()=>read('ui/terrain.json').trim());
-const atlas=read('ui/sun-exposure.js')+'\n'+read('ui/location.js')+'\n'+read('ui/resort-map.js').replace("'/*DIZIN*/'",()=>JSON.stringify(JSON.parse(read('ui/dizin.json'))));
+const atlas=read('ui/wind-exposure.js')+'\n'+read('ui/sun-exposure.js')+'\n'+read('ui/location.js')+'\n'+read('ui/resort-map.js').replace("'/*DIZIN*/'",()=>JSON.stringify(JSON.parse(read('ui/dizin.json'))));
 embed('JS',terrain+'\n'+atlas+'\n'+read('ui/alpine-renderer.js')+'\n'+read('ui/weather-engine.js')+'\n'+read('ui/dashboard.js'),'(()=>{const guide=document.getElementById(\'smart-skier\');','//');
 fs.writeFileSync('index.html',html);
 const cards=Object.keys(parts).map(k=>'<article><span class="sr-weather-3d" data-kind="'+k+'" '+(parts[k][1]&&parts[k][1]!=='cloud'?'data-wet':'')+'></span><p>'+k.replace('-',' ')+'</p></article>').join('');

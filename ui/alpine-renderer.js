@@ -210,6 +210,11 @@ function alpineRenderer(canvas){
     vec2 pair=texture(lightMasks,st).rg;
     float beam=mix(pair.r,pair.g,lightBlend.x);
     vec3 tint=mix(vec3(.10,.33,.61),vec3(1.,.65,.18),beam);
+    // Negative blend selects the relative terrain wind mask on the same unit.
+    if(lightBlend.x<0.){
+     tint=mix(vec3(.055,.51,.53),vec3(.52,.64,.81),smoothstep(.24,.46,pair.r));
+     tint=mix(tint,vec3(1.,.30,.21),smoothstep(.54,.76,pair.r));
+    }
     color.rgb=mix(color.rgb,tint*(.56+.58*dot(color.rgb,vec3(.299,.587,.114))),lightBlend.y);
    }
   }else color=vec4(sqrt(clamp(lit*.56,0.,1.)),world.z/6.);

@@ -380,3 +380,11 @@ Local feature/slope-sun-exposure from origin/main a5e62c6 (20261221.10). Candida
 Mountain → آفتاب و سایه on all three DEMs. Optional analytical layer shares the map shader, geographic orientation and forecast timeline. ui/sun-exposure.js removes vertical exaggeration for shadow rays, caches 90 m masks and provides approximate aspect summaries. Distant occluders beyond the DEM and actual cloud attenuation are excluded. No new network calls or forecast changes.
 
 92 Node checks passed plus Edge graphics, render-final, touch-sized timeline, lift controls, simulated GPS and cached offline checks. Legacy render-smart-edge retains the known opt-in comparison panel failure. Physical phones and slope observations remain untested. See ../SnowRadar-Sun/VALIDATION.md and Screenshots. Use http://localhost:4173/ with the matching Preview folder. Approval pending.
+
+## 2026-12-22 • Wind exposure • 20261222.4
+
+Local feature/wind-exposure from verified origin/main 62be000 (20261222.2). SHA-256 ecea33d1df5d7611c921a6ffbb3ca8e7c0f1fab682520711cf30838e93f89212. No commit or publication.
+
+Mountain → باد روی دامنه‌ها. Optional relative terrain exposure and forecast-direction arrows on Dizin, Tochal and Darbandsar. Uses the existing DEM, timeline and renderer. No measured local wind, calibrated safety prediction or additional provider calls. Wind and sun colors are mutually exclusive.
+
+96 Node tests passed. Edge graphics, render-final, wind, lift, sun, simulated GPS and cached offline checks passed. Legacy render-smart-edge still fails the known comparison visibility check. Physical phones and field accuracy unverified. See ../SnowRadar-Wind/VALIDATION.md, Screenshots and http://localhost:4193/. Approval pending.
