@@ -19,6 +19,7 @@ function alpineRenderer(canvas){
  #define gustAxis reliefData.z
  #define pan reliefData.w
  uniform float clock, travel, drift, lod;
+ uniform vec4 frostZ,frostT;uniform vec2 frost;
  uniform sampler2D lightMasks;uniform vec2 lightBlend;
  uniform vec4 mapPose;uniform vec2 mapSlide;uniform float apron;
  uniform sampler2D randomMap, heights, mountains, atmosphere;
@@ -76,7 +77,7 @@ function alpineRenderer(canvas){
   for(const [i,name] of ['randomMap','heights','mountains','atmosphere'].entries())
    gl.uniform1i(gl.getUniformLocation(p,name),i);
   gl.uniform1i(gl.getUniformLocation(p,'lightMasks'),5);
-  for(const k of ['lightBlend','size','solarData','weatherData','camera','clock','travel','drift','lod','reliefData','mapPose','mapSlide','apron'])loc[k]=gl.getUniformLocation(p,k);
+  for(const k of ['frost','frostZ','frostT','lightBlend','size','solarData','weatherData','camera','clock','travel','drift','lod','reliefData','mapPose','mapSlide','apron'])loc[k]=gl.getUniformLocation(p,k);
   return {p,...loc}
  }
  // Fractured ridges with domain warping. Smaller scales follow the larger folds.
@@ -133,7 +134,7 @@ function alpineRenderer(canvas){
   float x=floor(float(gl_VertexID)*.5)/camera.z;
   float y=(float(gl_InstanceID)+float(gl_VertexID&1))/camera.w;
   vec2 p=vec2((x-.5)*9.,y*(5.95+apron)+.02-apron);
-  float h=heightAt(p);
+  float h=frost.x<0.?frost.y:heightAt(p);
   world=vec3(p.x,h,p.y);
   vec2 d=p-vec2(0.,1.35);
   vec2 xy=vec2(dot(d,mapPose.xy),dot(d,vec2(-mapPose.y,mapPose.x)));
@@ -152,6 +153,13 @@ function alpineRenderer(canvas){
   return D*F/(4.*mix(k,1.,sat(dot(n,v)))*mix(k,1.,sat(dot(n,l))));
  }
  void main(){
+  // Depth-tested horizontal surface. Fade it away from the terrain intersection.
+  if(frost.x<0.){
+   float gap=world.y-heightAt(world.xz);
+   float veil=1.-smoothstep(.0,.105,abs(gap));
+   color=vec4(.82,.98,1.,veil*(.19+.48*(1.-smoothstep(.0,.009,abs(gap)))));
+   return;
+  }
   vec2 p=world.xz;float eps=surveyed>.5?.0125:(camera.w>700.?.002:.0038);
   float h=heightAt(p);
   vec2 e=vec2(eps,0.);
@@ -216,6 +224,17 @@ function alpineRenderer(canvas){
      tint=mix(tint,vec3(1.,.30,.21),smoothstep(.54,.76,pair.r));
     }
     color.rgb=mix(color.rgb,tint*(.56+.58*dot(color.rgb,vec3(.299,.587,.114))),lightBlend.y);
+   }
+   if(frost.x>1.){
+    for(int i=1;i<4;i++){
+     if(float(i)>=frost.x)break;
+     if(h<frostZ[i-1]||h>frostZ[i])continue;
+     float t=mix(frostT[i-1],frostT[i],(h-frostZ[i-1])/(frostZ[i]-frostZ[i-1]));
+     vec3 zone=mix(vec3(.066,.42,.96),vec3(1.,.47,.105),smoothstep(-.14,.14,t));
+     zone=mix(zone,vec3(.86,.99,1.),1.-smoothstep(.012,.105,abs(t)));
+     color.rgb=mix(color.rgb,zone*(.52+.6*dot(color.rgb,vec3(.299,.587,.114))),.71);
+     break;
+    }
    }
   }else color=vec4(sqrt(clamp(lit*.56,0.,1.)),world.z/6.);
  }`;
@@ -489,12 +508,31 @@ function alpineRenderer(canvas){
      lastMask=sun.active;lastFrom=sun.from;
     }
     gl.uniform2f(atlas.lightBlend,sun?.mix??0,sun?.strength??0);
+    const profile=view.profile;
+    const normalizeHeight=z=>(z-tile.eye)*1.32/1800;
+    gl.uniform2f(atlas.frost,profile?.points.length||0,0);
+    if(profile){
+     const heights=new Float32Array(4),temps=new Float32Array(4);
+     profile.points.forEach(({z,t},i)=>{heights[i]=normalizeHeight(z);temps[i]=t});
+     gl.uniform4fv(atlas.frostZ,heights);gl.uniform4fv(atlas.frostT,temps);
+    }
     const n=ultra?435:full?345:265;
     gl.uniform4f(atlas.camera,0.,1.,n,n);
     gl.uniform4fv(atlas.mapPose,pose);gl.uniform2fv(atlas.mapSlide,slide);
     if(sun?.strength)gl.clearColor(.18,.19,.21,1);else gl.clearColor(.21,.35,.47,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
     gl.enable(gl.DEPTH_TEST);
     gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,(n+1)*2,n);
+    if(profile?.bands.length){
+     gl.depthMask(false);gl.enable(gl.BLEND);
+     gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+     gl.uniform4f(atlas.camera,0,1,1,1);
+     for(const [low,high] of profile.bands){
+      if(low!==high)continue;
+      gl.uniform2f(atlas.frost,-1,normalizeHeight(low));
+      gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,1);
+     }
+     gl.disable(gl.BLEND);gl.depthMask(true);
+    }
     gl.disable(gl.DEPTH_TEST);
     gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER,null);
     gl.blitFramebuffer(0,0,mw,mh,0,0,mw,mh,gl.COLOR_BUFFER_BIT,gl.NEAREST);

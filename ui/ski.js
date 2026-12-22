@@ -35,6 +35,15 @@ function cached(site,height){
  if(cache.size>=6)cache.clear();
  cache.set(key,out);return out;
 }
+// Read-only profile for the atlas, sharing this view's cache and model selection.
+stage.temperatureRows=()=>{
+ if(lastResults!==results){cache.clear();lastResults=results}
+ const active=point().elev;
+ return [...new Set([...(elevationPresets[idx]||[]),active])].sort((a,b)=>a-b).map(z=>{
+  const row=z===active?{data:activeData()}:cached(idx,z);
+  return {z,h:row.data?.hourly,stamp:row.stamp};
+ });
+};
 function reading(site,height){
  const active=site===idx&&height===point().elev;
  const {data,stamp}=active?{data:activeData()}:cached(site,height);

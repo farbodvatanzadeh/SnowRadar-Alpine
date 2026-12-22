@@ -32,6 +32,7 @@ queueMicrotask(()=>{
  const invalidate=()=>{dirty=true;if(visible&&!root.hidden)paint?.()};
  const sunlight=mountainSun(root,invalidate,motion);
  const windLayer=mountainWind(root,invalidate);
+ const freeze=mountainFreezing(root,stage,invalidate,motion);
  let glide=0;
  function cancel(){cancelAnimationFrame(glide);glide=0}
  function focusFix(fix){
@@ -332,7 +333,8 @@ queueMicrotask(()=>{
  function frame(source,s,quality,w,h,clock,drift){
   if(!source||!maps[source.id]||root.hidden||!visible)return;
   const windMask=windLayer.update(source);
-  const hash=[source.id,selected,tlHour,windLayer.identity(),s.phase,s.bearing,s.mist,s.cloud,s.snow,s.wind,s.axis,s.blanket,quality,w,h].join();
+  const profile=freeze.update(source);
+  const hash=[source.id,selected,tlHour,freeze.identity(),windLayer.identity(),s.phase,s.bearing,s.mist,s.cloud,s.snow,s.wind,s.axis,s.blanket,quality,w,h].join();
   if(!dirty&&hash===key&&tile===source)return;
   W=box.clientWidth;H=box.clientHeight;
   if(!W||!H)return;
@@ -348,7 +350,7 @@ queueMicrotask(()=>{
   drawOverlay(performance.now());
   qualityHz=quality==='ultra'?50:quality==='full'?67:95;
   if(!timer&&!motion.matches)timer=setTimeout(tick,qualityHz);
-  return {sun:analysis,ctx,width,height,pose:[Math.cos(angle),Math.sin(angle),unit*2/W,unit*2/H],slide:[dx,dy]};
+  return {profile,sun:analysis,ctx,width,height,pose:[Math.cos(angle),Math.sin(angle),unit*2/W,unit*2/H],slide:[dx,dy]};
  }
  document.addEventListener('visibilitychange',invalidate);
  motion.addEventListener?.('change',invalidate);
