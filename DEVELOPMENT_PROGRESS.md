@@ -372,3 +372,11 @@ Uncommitted on feature/cinematic-environment-v3, baseline 3a83651 / 20261221.7. 
 Added ui/location.js and tools/location.test.mjs. The Mountain atlas uses the original DEM sampler orientation for Dizin, Tochal and Darbandsar, with opt-in local position, uncertainty, reported device values and optional follow. Dizin has an approximate ring. Other resorts show terrain without perimeter claims. Use http://localhost:4187/ for the local PWA preview.
 
 All 89 Node tests, render-final and isolated graphics review passed. Graphics startup was timing-sensitive under concurrent load. Legacy render-smart-edge still fails the known comparison-panel expectation. Simulated Edge permission, site changes, weak and out-of-range fixes, stop and offline reload passed. Physical GPS, Safari, installed iPhone PWA, Android and battery remain unverified. Review ../SnowRadar-GPS/VALIDATION.md and GPS-*.jpg. Owner approval pending.
+
+## 2026-12-22 • Slope sun exposure • 20261222.2
+
+Local feature/slope-sun-exposure from origin/main a5e62c6 (20261221.10). Candidate SHA-256 95981590e6e9e91432aa27b71278b590f1923555fde0b92549f895e569b68367. No commit or publication.
+
+Mountain → آفتاب و سایه on all three DEMs. Optional analytical layer shares the map shader, geographic orientation and forecast timeline. ui/sun-exposure.js removes vertical exaggeration for shadow rays, caches 90 m masks and provides approximate aspect summaries. Distant occluders beyond the DEM and actual cloud attenuation are excluded. No new network calls or forecast changes.
+
+92 Node checks passed plus Edge graphics, render-final, touch-sized timeline, lift controls, simulated GPS and cached offline checks. Legacy render-smart-edge retains the known opt-in comparison panel failure. Physical phones and slope observations remain untested. See ../SnowRadar-Sun/VALIDATION.md and Screenshots. Use http://localhost:4173/ with the matching Preview folder. Approval pending.
