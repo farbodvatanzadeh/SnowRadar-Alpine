@@ -388,3 +388,11 @@ Local feature/wind-exposure from verified origin/main 62be000 (20261222.2). SHA-
 Mountain → باد روی دامنه‌ها. Optional relative terrain exposure and forecast-direction arrows on Dizin, Tochal and Darbandsar. Uses the existing DEM, timeline and renderer. No measured local wind, calibrated safety prediction or additional provider calls. Wind and sun colors are mutually exclusive.
 
 96 Node tests passed. Edge graphics, render-final, wind, lift, sun, simulated GPS and cached offline checks passed. Legacy render-smart-edge still fails the known comparison visibility check. Physical phones and field accuracy unverified. See ../SnowRadar-Wind/VALIDATION.md, Screenshots and http://localhost:4193/. Approval pending.
+
+## 2026-12-22 • Freezing level • 20261222.6
+
+Local feature/freezing-level from verified origin/main cb44bfb, Wind build 20261222.4. SHA-256 1d7297ccd81679467a1ccbf1843e6b20ff8ee31321ccdd82313d14a5b8ee5370. No commit or publication.
+
+Mountain → تراز صفر درجه. ui/freezing-level.js reads selected and cached elevations via the ski view. Exact-hour piecewise linear forecasts support inversions and zero intervals. No level from one sample, no extrapolation and no new weather requests. GLSL displays only supported elevation ranges. This is an air temperature estimate, not a snow or ice boundary.
+
+102 Node tests and graphics, render-final and interactive Edge fixtures passed, including three resorts, GPS, Sun, Wind and offline reload. Identical hourly forecast hashes. Legacy render-smart-edge retains the known opt-in comparison visibility failure. No physical phones or field measurements tested. See ../SnowRadar-Freeze/VALIDATION.md and Screenshots. Preview http://localhost:4196/. Owner approval pending.
