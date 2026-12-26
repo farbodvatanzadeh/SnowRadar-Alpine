@@ -9,7 +9,7 @@ queueMicrotask(()=>{
   if(tag==='button')node.type='button';
   return node
  }
- const secondary=['periods','compact16','trends','compare','sr-dash-6','extraHistory',
+ const secondary=['periods','compact16','trends','sr-dash-6','extraHistory',
   'sr-dash-11','confidence','visibility-risk','snowradar-intelligence'];
  const save=()=>put('sr-dashboard-v2',dashCfg);
  const settings=by('settings');

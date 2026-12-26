@@ -58,7 +58,7 @@ function atlasLocation(root,context){
   const tile=context.tile();if(!tile)return stop();
   const current=atlasFix(tile,position,Date.now());
   if(current.error)return clear(current.error);
-  const {lat,lon,r,speed,heading,altitude}=fix=current;
+  const {lat,lon,r,speed,heading,altitude}=fix={...current,stamp:position.timestamp};
   const boundary=context.boundary();
   const area=!boundary.length?'مرز پیست تأیید نشده':atlasInside([lat,lon],boundary)?'مرز پیست تقریبی است':'خارج از مرز تقریبی پیست';
   say((r>35?'دقت پایین · ':'')+area);
@@ -104,5 +104,5 @@ function atlasLocation(root,context){
  document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
  window.addEventListener('pagehide',()=>stop());
  say('مکان خاموش است');
- return {manual,stop,current:()=>fix};
+ return {manual,stop,current:()=>fix,enabled:()=>tracking,start:()=>{if(!tracking)toggle.click()}};
 }

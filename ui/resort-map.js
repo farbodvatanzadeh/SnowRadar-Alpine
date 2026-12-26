@@ -52,18 +52,19 @@ queueMicrotask(()=>{
   tile:()=>tile,boundary:()=>data.boundary,focus:focusFix,cancel,
   refresh(){if(tile&&visible&&!root.hidden&&!document.hidden){drawOverlay(performance.now());if(!timer&&!motion.matches)timer=setTimeout(tick,qualityHz);}else g.clearRect(0,0,W,H)}
  });
+ const group=mountainGroup(root,box,gps,()=>tile,fix=>{gps.manual();focusFix(fix)},invalidate);
  function sync(){
   const p=point(),site=terrainTiles.data.find(t=>t.lat===p.lat&&t.lon===p.lon);
   root.hidden=document.querySelector('.sr-weather-canvas')?.dataset.terrain!==site?.id||document.getElementById('appSky').classList.contains('sr-no-forecast')||!document.getElementById('appSky').classList.contains('sr-weather-ready')||!(document.body.dataset.skiView==='elevation'&&maps[site?.id]&&!document.getElementById('skiPanel').hidden);
-  if(root.hidden){gps.stop();clearTimeout(timer);timer=0;tile=null;return}
+  if(root.hidden){group?.pause();gps.stop();clearTimeout(timer);timer=0;tile=null;return}
   if(data!==maps[site.id]){
-   gps.stop();data=maps[site.id];menu.length=1;
+   group?.pause();gps.stop();data=maps[site.id];menu.length=1;
    angle=dx=0;zoom=1;dy=site.id==='tochal'?-1.35:0;
    const dizin=site.id==='dizin';
    const title='نقشهٔ '+({dizin:'دیزین',tochal:'توچال',darbandsar:'دربندسر'})[site.id];
    root.querySelector('strong').textContent=title;
    box.setAttribute('aria-label',title+' · حرکت، چرخش و بزرگ‌نمایی');
-   for(const el of root.querySelectorAll('.atlas-layers,select,output,.atlas-top small,output+small'))el.hidden=!dizin;
+   for(const el of root.querySelectorAll('.atlas-layers,:scope > select,output,.atlas-top small,output+small'))el.hidden=!dizin;
    if(dizin){
    data.lines.forEach((l,i)=>menu.add(new Option(names[l.type]+' · '+l.name,'l'+i)));
    directory.forEach((s,i)=>menu.add(new Option((i+1)+' · '+s,'p'+(i+1))));
@@ -74,7 +75,7 @@ queueMicrotask(()=>{
  }
  new MutationObserver(sync).observe(stage,{childList:true});
  new ResizeObserver(invalidate).observe(box);
- new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)invalidate();else gps.stop()}).observe(box);
+ new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)invalidate();else if(!group?.sharing())gps.stop()}).observe(box);
  function explain(){
   const k=menu.value,n=+k.slice(1),line=data.lines[n];
   if(!k)info.textContent='روی خط یا ایستگاه بزنید · برای جابه‌جایی نقشه را بکشید.';
@@ -149,6 +150,7 @@ queueMicrotask(()=>{
  overlay.onpointerup=e=>{
   fingers.delete(e.pointerId);if(!tap)return;tap=null;
   const x=e.offsetX,y=e.offsetY;
+  if(group?.tap(x,y,(x-W/2)/unit-dx,(H/2-y)/unit-dy,angle))return;
   if(kit.tap((x-W/2)/unit-dx,(H/2-y)/unit-dy,angle))return;
   let best=16,id='';
   for(const [a,b,k] of hits){const d=Math.hypot(x-a,y-b);if(d<best){best=d;id=k}}
@@ -327,6 +329,7 @@ queueMicrotask(()=>{
   });
   kit.draw(g,project);
   if(fix)drawLocation(fix,t);
+  group?.draw(g,p=>project(position([p.lat,p.lon])));
  }
  function tick(){
   timer=0;if(root.hidden||!visible||document.hidden||motion.matches||(!windLayer.animated()&&!gps.current()&&!data.lines.length&&state.snow<=.01))return;
@@ -351,6 +354,7 @@ queueMicrotask(()=>{
   g.setTransform(width/W,0,0,height/H,0,0);
   const analysis=windMask||sunlight(source);
   unit=Math.min(W/2.12,H/2.59)*zoom;
+  group?.sync(source);
   kit.update(source);
   drawOverlay(performance.now());
   qualityHz=quality==='ultra'?50:quality==='full'?67:95;

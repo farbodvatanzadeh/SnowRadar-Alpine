@@ -414,3 +414,59 @@ Local feature/dynamic-snow-materials from synchronized origin/main ed24a8c (Adva
 - Existing WebGL 2 background and atlas share seven blended material appearances for Dizin, Tochal and Darbandsar. Forecast-only cues, cached freezing profiles, wind-facing relief, slope lighting and approximate horizon shadows are illustrative. No new texture, data service, forecast logic or weather requests.
 - 113/113 Node tests passed. Chrome graphics and offline, simulated Edge scenarios, GPS, toolkit recovery and direct-launch visibility passed. Legacy Smart Skier 320 px Professional comparison failure matches the previous build. Hourly output digest identical. No physical phone tests. Wider-view GPU redraw median rose from 0.757 to 1.208 ms during the selected-hour transition.
 - Local http://localhost:4188/ and ../SnowRadar-Snow/VALIDATION.md, Screenshots.html, LIVE_SKI_GROUP.md. Cloudflare Workers + Durable Objects Free is a conditional technical candidate only. No Iran eligibility or VPN-free reliability confirmation. No group backend, credentials, subscription or sharing code created.
+
+
+## 2026-12-26 — Live Ski Group V1 — 20261226.8
+
+Continued Astra's uncommitted feature/live-ski-group at verified baseline
+2f45bd35835fc0260bb69a1e562f0a94f7acd5f0 (origin/main). Preserved all 14
+original changed/untracked files. No reset, branch switch, commit, push,
+merge or deployment. Candidate SHA-256
+061450f82da6dd7b68d5de1e1c2904d60e443565eb96db0146f4b33991b4e086.
+
+- Local HTTPS/WSS five-member group, one-use invites, authenticated membership,
+  opt-in foreground sharing and expiry retained. No persistent location history.
+- Fixed offline shell installation: Chrome deferred the fourth asset until
+  its request timeout when earlier response bodies remained unread.
+  Sequential fetch + clone body drain now completes before cache writes.
+  Previous integrity checks and cache isolation retained.
+- 127/127 Node checks, 3/3 real WSS transport checks, five isolated simulated
+  browsers (including 320 px), and full Chrome offline/three-resort/GPS/WebGL
+  regression passed. Baseline/candidate hourly digest identical; 7 normal
+  requests on offline reconnect. Group made no new weather fetches. Smart
+  Skier default comparison visibility change from Astra preserved.
+- Production Pages checked live: 20261226.5, no group code or WSS endpoint.
+  Candidate activates group only on exact https://localhost:4199 top-level.
+- Final review: ../SnowRadar-Group/Build-20261226.8/VALIDATION.md,
+  CLOUDFLARE_SETUP.md, START_PREVIEW.cmd, test scripts/logs and screenshots.
+  Local https://localhost:4199/ verified. No physical device or Iranian
+  eligibility/connectivity proof; Cloudflare adapter/setup remains gated.
+  No external endpoint enabled. Owner approval pending.
+
+
+## 2026-12-26 — Cloudflare Live Ski Group integration (source stage 20261226.9)
+
+Integrated the validated .9 Cloudflare adapter in backend/cloudflare on
+feature/live-ski-group. HEAD remains 2f45bd35835fc0260bb69a1e562f0a94f7acd5f0.
+All 22 baseline files matched exact bytes before appending this entry.
+Root build 20261226.8 and hash 061450f82da6dd7b68d5de1e1c2904d60e443565eb96db0146f4b33991b4e086 unchanged.
+No commit, push, merge, deployment, account or billing action.
+
+- Dedicated Worker/DO source, pinned Wrangler 4.177.0 package lock, protocol,
+  transport and browser tests plus gated setup docs. Runtime, node_modules,
+  generated shell, TLS certificate/key, temporary databases, logs and test
+  screenshots remain external; backend .gitignore and Pages shell allowlist
+  prevent inclusion. Original .9 stage remains separate at localhost:4201.
+- Integrated local-only runtime localhost:4202 generates 20261226.10,
+  HTML SHA-256 eef62b4a4f32db90fd3c3b16c920ba6950b80c01622cd3dc82e865ba0597216d.
+  Only exact loopback origin and generated build labels differ; original
+  protocol and all production source remain unchanged.
+- 127/127 root and 17/17 backend automated tests passed; five Chrome
+  contexts, full Chrome forecast/offline/3-resort/GPS/WebGL checks and Edge
+  offline smoke passed. Real 30s unauth/60s fix expiry, reload invalidation,
+  SQLite internal metadata only, identical baseline/candidate forecast digest.
+- See backend/cloudflare/README.md and docs/INTEGRATION_VALIDATION.md,
+  docs/CLOUDFLARE_SETUP.md. Runtime evidence outside repo. Production live
+  GET confirms build .5, group disabled. Physical mobile, actual Iran service
+  eligibility/connectivity and hosted privacy/cost remain unverified; approval
+  required before any release action.

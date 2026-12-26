@@ -1,0 +1,27 @@
+# Local artifacts must stay outside the repository; defense in depth.
+node_modules/
+.wrangler/
+.local/
+.tools/
+public/
+evidence/
+.preview-browser-profile/
+.env
+.env.*
+.dev.vars
+.dev.vars.*
+*.pem
+*.key
+*.crt
+*.cer
+*.pfx
+*.p12
+*.log
+*.sqlite*
+*.db
+*.db-*
+*.tgz
+*.zip
+*.jpg
+*.webp
+*.png

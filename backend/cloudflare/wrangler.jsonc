@@ -1,0 +1,19 @@
+{
+  "name": "snowradar-live-group-local",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-26",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": false,
+  "preview_urls": false,
+  "observability": {"enabled": false},
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "html_handling": "none"
+  },
+  "durable_objects": {
+    "bindings": [{"name": "GROUPS", "class_name": "SkiGroup"}]
+  },
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["SkiGroup"]}]
+}

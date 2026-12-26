@@ -1,0 +1,1 @@
+export default [{"id":"tochal","lat":35.89,"lon":51.41,"bearing":0,"range":5400,"extra":0},{"id":"dizin","lat":36.03,"lon":51.42,"bearing":180,"range":2700,"extra":80},{"id":"darbandsar","lat":36.021309,"lon":51.465815,"bearing":0,"range":2070,"extra":0}];
