@@ -67,7 +67,7 @@ field.append(credits);
 let terrain,requested,decoding=false,pan=0,panGoal=0;
 function describe(){
  const label=terrain&&renderer&&!lost?'توپوگرافی تقریبی · Mapzen / NASA SRTM':'منظرهٔ نمایشی';
- credits.textContent=label+' · پوشش برف و مه تصویر تخمینی است، نه مشاهدهٔ میدانی.';
+ credits.textContent=label+' · پوشش و بافت برف و مه شبیه‌سازی تخمینی‌اند، نه مشاهدهٔ میدانی.';
 }
 function terrainForPoint(){
  const p=point();
@@ -123,7 +123,8 @@ function state(){
  const axis=(270-a.dir)*Math.PI/180+(requested?.bearing===180?Math.PI:0);
  const cover=finite(a.cover)?a.cover/100:kind==='clear'?0:kind==='partly'?.46:kind==='unknown'?0:.94;
  const wind=-Math.sin(a.dir*Math.PI/180)*a.speed/24;
- return {...s,blanket,axis,cloud:Math.min(1,Math.max(cover,wet?.68:0)),wind:Math.max(-5,Math.min(5,wind)),
+ const material=snowMaterial(activeData()?.hourly,time,terrain?document.querySelector('.ski-stage')?.temperatureRows?.()??[]:[],terrain,selected,tlHour,activeData()?.utc_offset_seconds??12600);
+ return {...s,...material,blanket,axis,cloud:Math.min(1,Math.max(cover,wet?.68:0)),wind:Math.max(-5,Math.min(5,wind)),
   snow:snow?Math.min(1,kind==='heavy'?1:.27+a.snow*.26+a.speed*.005):0,
   rain:rain?Math.min(1,.32+a.rain*.13):0,
   mist:Math.max(alertMist,kind==='fog'?.91:0,finite(a.vis)&&a.vis>=0?Math.max(0,1-a.vis/4600):0,snow&&a.speed>38?.65:0),
@@ -146,7 +147,7 @@ function draw(now=performance.now()){
  let moving=Math.abs(panGoal-pan)>.00008;
  pan=moving?pan+(panGoal-pan)*(1-Math.exp(-dt/145)):panGoal;
  for(const k in target){
-  if(Math.abs(target[k]-current[k])>.002){current[k]+=(target[k]-current[k])*(1-Math.exp(-dt/190));moving=true}
+  if(Math.abs(target[k]-current[k])>(k.startsWith('layerZ')?2:.002)){current[k]+=(target[k]-current[k])*(1-Math.exp(-dt/190));moving=true}
   else current[k]=target[k];
  }
  if(animate){clock+=dt/1000;drift+=dt*(current.wind+.085)/1000}

@@ -1,4 +1,4 @@
-<!doctype html><html lang="fa" dir="rtl"><head><meta name="application-name" content="SnowRadar"><meta name="snowradar-build" content="20261226.3"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SnowRadar"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="author" content="Farbod Vatanzadeh"><meta name="copyright" content="© 2026 Farbod Vatanzadeh. All rights reserved."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.open-meteo.com https://raw.githubusercontent.com 'self'; img-src data: 'self'; worker-src 'self'; manifest-src 'self';"><title>SnowRadar 2.0</title><style>
+<!doctype html><html lang="fa" dir="rtl"><head><meta name="application-name" content="SnowRadar"><meta name="snowradar-build" content="20261226.5"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="SnowRadar"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="author" content="Farbod Vatanzadeh"><meta name="copyright" content="© 2026 Farbod Vatanzadeh. All rights reserved."><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://api.open-meteo.com https://raw.githubusercontent.com 'self'; img-src data: 'self'; worker-src 'self'; manifest-src 'self';"><title>SnowRadar 2.0</title><style>
 :root{color-scheme:dark;--bg:#0c1624;--panel:#16263a;--line:#2b4057;--text:#eaf3fb;--muted:#9eb5c9;--accent:#76d1f5;--good:#77d7ba;--warn:#ffc57d}*{box-sizing:border-box}body.light{color-scheme:light;--bg:#edf3f8;--panel:#fff;--line:#d1dfe9;--text:#16283b;--muted:#506981;--accent:#087ca9;--good:#087b61;--warn:#a55a00}body{margin:0;background:transparent;color:var(--text);font:14px/1.65 Tahoma,Arial,sans-serif}main{max-width:1000px;margin:auto;padding:16px 15px 36px;position:relative;z-index:1}header{display:flex;align-items:center;gap:12px;direction:ltr;margin:0 0 18px}header svg{width:42px;height:42px;flex:none}h1{font:800 23px Arial;margin:0;letter-spacing:1.5px}small,.muted{color:var(--muted);font-size:12px}header small{letter-spacing:1px}header .brand-subline{display:flex;flex-direction:column;gap:2px;align-items:flex-start}header .brand-credit{opacity:.8;font-size:11px;letter-spacing:.3px}button,input,select{font:inherit;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px}button{cursor:pointer}button.primary{background:var(--accent);color:#0b2030;font-weight:bold;border:0}button:disabled{opacity:.55;cursor:wait}a{color:var(--accent)}.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{min-width:0}.grow{flex:1}.hero{background:linear-gradient(135deg,var(--panel),var(--bg));padding:20px}.hero h2{margin:0;font-size:20px}.hero .temp{font:700 45px Arial;direction:ltr;display:inline-block;margin:12px 0}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.metric{padding:10px;border:1px solid var(--line);border-radius:10px}.metric b{display:block;font:700 17px Arial;direction:ltr;text-align:right;margin-top:6px}.metric small{display:block}h3{font-size:15px;margin:0 0 12px}.scroll{overflow-x:auto}.days{display:flex;gap:8px;direction:rtl;padding:2px 1px 8px}.day{min-width:92px;flex:1;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 5px}.day.active{border:2px solid var(--accent);background:var(--bg)}.day .emoji{font-size:22px}.bartrack{height:6px;border-radius:5px;background:var(--line);width:100%;overflow:hidden}.bar{height:100%;background:var(--accent);border-radius:5px}.model{display:grid;grid-template-columns:95px 1fr 65px 65px;gap:8px;align-items:center;direction:ltr;padding:9px 0;border-bottom:1px solid var(--line)}.model:last-child{border:0}.model span{text-align:right;font:13px Arial}.note{color:var(--warn);font-size:12px}.good{color:var(--good)}table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:12px}th,td{border-bottom:1px solid var(--line);padding:9px 8px;text-align:center}th{color:var(--muted);font-weight:normal}td{font-variant-numeric:tabular-nums}details summary{cursor:pointer;font-weight:bold}label{font-size:12px;color:var(--muted)}.field{display:flex;flex-direction:column;gap:4px;flex:1;min-width:80px}input[type=number]{width:100%;direction:ltr}footer{font-size:12px;color:var(--muted);margin-top:20px}#status{min-height:22px}.pill{font-size:11px;padding:3px 7px;border-radius:8px;border:1px solid var(--line);color:var(--accent)}@media(max-width:420px){main{padding:12px 10px}.panel{padding:12px}.grid{gap:5px}.metric{padding:8px}.metric b{font-size:15px}.model{grid-template-columns:85px 1fr 52px 48px;gap:5px}}
 
 body{font-family:Tahoma,Arial,sans-serif}main{max-width:1180px}.panel{box-shadow:0 5px 18px #0000000b}.hero{border-color:var(--accent);position:relative;overflow:hidden}.hero:before{content:"";position:absolute;pointer-events:none;inset:0;background:radial-gradient(ellipse at 0 0,#69c6f51a,transparent 65%)}.hero>*{position:relative}header{margin-bottom:14px}header h1{letter-spacing:2px}.toolbar{position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two>.panel{margin:0}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.tabs button{padding:7px 10px}.tabs button.active{border-color:var(--accent);color:var(--accent)}.chart{display:flex;align-items:end;gap:6px;min-height:158px;overflow-x:auto;padding:10px 0 5px;direction:ltr}.chartcol{min-width:43px;flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;border:0;padding:0;color:var(--text)}.chartcol.active{color:var(--accent);font-weight:bold}.plottrack{height:105px;display:flex;align-items:flex-end;width:100%;justify-content:center;background:var(--bg);border-radius:6px}.plotbar{width:65%;max-width:28px;border-radius:5px 5px 0 0;background:var(--accent);min-height:1px}.plotmissing{font-size:11px;color:var(--muted);align-self:center}.chartlabel{font-size:10px;white-space:nowrap}.sourcecard{display:grid;grid-template-columns:1fr auto;gap:3px 10px;padding:11px 0;border-bottom:1px solid var(--line)}.sourcecard:last-child{border:0}.sourcecard .detail{grid-column:1/-1;overflow-wrap:anywhere}.rankrow{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}.rankrow:last-child{border:0}.rankrow button{font-size:12px}.score{font:700 19px Arial;color:var(--accent);direction:ltr}.linkrow{display:flex;flex-wrap:wrap;gap:8px}.linkrow a{border:1px solid var(--line);border-radius:8px;padding:7px 10px;text-decoration:none;font-size:12px}.day.active{padding:11px 4px}.day{min-width:98px}.statusline{margin:5px 0;overflow-wrap:anywhere}.topmeta{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.hero .temp{font-size:clamp(30px,6vw,48px)}.metric b{white-space:nowrap}.hourride{background:#76d1f50b}.sub{font-size:12px;color:var(--muted);margin:4px 0 10px}.btnsmall{font-size:12px;padding:7px 10px}select{max-width:100%}button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}@media(max-width:680px){.two{grid-template-columns:1fr}.toolbar select{max-width:52%}.chartcol{min-width:40px}}
@@ -1606,7 +1606,7 @@ body .confidence-tag{display:none}
 #smart-title.sr-repeated-warning{display:none!important}
 
 /* WEATHER CSS END */
-</style><!-- srv-style-end --></head><body data-app-sky="clear" data-app-phase="day"><div class="app-sky" id="appSky" aria-hidden="true"><div class="sky-orb sky-sun" id="appSun"></div><div class="sky-orb sky-moon" id="appMoon"></div><div class="sky-stars" id="appStars"></div><div class="sky-cloud cloud1"></div><div class="sky-cloud cloud2"></div><div class="sky-cloud cloud3"></div><div class="sky-cloud cloud4"></div><div class="sky-rain" id="appRain"></div><div class="sky-snow" id="appSnow"></div><div class="sky-fog"><div class="fogband fog1"></div><div class="fogband fog2"></div><div class="fogband fog3"></div></div><div class="sky-flash"></div></div><main><header><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#21364b"/><path d="M4 37 19 10 29 28 34 19 45 37Z" fill="#76d1f5"/><path d="M13 21 19 10 25 21 19 18Z" fill="white"/></svg><div class="grow"><h1>SnowRadar</h1><div class="brand-subline"><small id="snowradar-version" dir="ltr">v2.0 · 20261226.3</small><small class="brand-credit">Created by Farbod Vatanzadeh</small></div></div><div class="glass-tool"><button id="glassToggle" class="icon-button" type="button" aria-label="شفافیت شیشه" title="شفافیت Liquid Glass" aria-expanded="false" aria-controls="glassPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3C8 9 5 12 5 15a7 7 0 0 0 14 0c0-3-3-6-7-12Z"/><path d="M8 15a4 4 0 0 0 4 4"/></svg></button><div id="glassPop" hidden><label for="glassRange">شفافیت شیشه <output id="glassValue" dir="ltr">35%</output></label><input id="glassRange" type="range" min="0" max="80" step="5" value="35"><small>کمتر: خواناتر · بیشتر: آسمان واضح‌تر</small></div></div><button id="theme" class="icon-button" type="button" aria-label="تغییر تم" title="حالت روشن / تاریک">☀</button></header>
+</style><!-- srv-style-end --></head><body data-app-sky="clear" data-app-phase="day"><div class="app-sky" id="appSky" aria-hidden="true"><div class="sky-orb sky-sun" id="appSun"></div><div class="sky-orb sky-moon" id="appMoon"></div><div class="sky-stars" id="appStars"></div><div class="sky-cloud cloud1"></div><div class="sky-cloud cloud2"></div><div class="sky-cloud cloud3"></div><div class="sky-cloud cloud4"></div><div class="sky-rain" id="appRain"></div><div class="sky-snow" id="appSnow"></div><div class="sky-fog"><div class="fogband fog1"></div><div class="fogband fog2"></div><div class="fogband fog3"></div></div><div class="sky-flash"></div></div><main><header><svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="12" fill="#21364b"/><path d="M4 37 19 10 29 28 34 19 45 37Z" fill="#76d1f5"/><path d="M13 21 19 10 25 21 19 18Z" fill="white"/></svg><div class="grow"><h1>SnowRadar</h1><div class="brand-subline"><small id="snowradar-version" dir="ltr">v2.0 · 20261226.5</small><small class="brand-credit">Created by Farbod Vatanzadeh</small></div></div><div class="glass-tool"><button id="glassToggle" class="icon-button" type="button" aria-label="شفافیت شیشه" title="شفافیت Liquid Glass" aria-expanded="false" aria-controls="glassPop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3C8 9 5 12 5 15a7 7 0 0 0 14 0c0-3-3-6-7-12Z"/><path d="M8 15a4 4 0 0 0 4 4"/></svg></button><div id="glassPop" hidden><label for="glassRange">شفافیت شیشه <output id="glassValue" dir="ltr">35%</output></label><input id="glassRange" type="range" min="0" max="80" step="5" value="35"><small>کمتر: خواناتر · بیشتر: آسمان واضح‌تر</small></div></div><button id="theme" class="icon-button" type="button" aria-label="تغییر تم" title="حالت روشن / تاریک">☀</button></header>
 <nav class="jumpnav" aria-label="بخش‌های برنامه"><a href="#daily"><span class="sr-icon sr-daily" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg></span>روزانه</a><a href="#overview"><span class="sr-icon sr-overview" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20 9 7l5 8 3-5 5 10ZM6 13l3 2 2-2"/><circle cx="17" cy="5" r="2"/></svg></span>نمای کلی</a><a href="#timeline"><span class="sr-icon sr-timeline" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M5 8v8m7-11v14m7-11v8"/><circle cx="12" cy="12" r="3" fill="var(--panel)"/></svg></span>خط زمانی</a><a href="#trends"><span class="sr-icon sr-trends" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18M6 15l5-5 4 3 6-7"/><path d="M17 6h4v4"/></svg></span>نمودارها</a><a href="#uvPanel">☀ UV</a><a href="#compare"><span class="sr-icon sr-compare" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9h4v11m2 0V4h4v16m2 0V13h4v7M2 20h20"/></svg></span>مدل‌ها</a><a href="#settings"><span class="sr-icon sr-settings" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h16M4 18h16"/><circle cx="8" cy="6" r="2" fill="var(--panel)"/><circle cx="16" cy="12" r="2" fill="var(--panel)"/><circle cx="10" cy="18" r="2" fill="var(--panel)"/></svg></span>تنظیمات</a></nav><section class="control-deck" aria-label="تنظیمات پیش‌بینی"><div class="deck-title"><span class="eyebrow"><span class="sr-icon sr-location" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-8 7-13a7 7 0 0 0-14 0c0 5 7 13 7 13Z"/><circle cx="12" cy="9" r="2"/></svg></span>موقعیت و بازه پیش‌بینی</span><span class="deck-note">به‌روزرسانی هر ۳۰ دقیقه</span></div><div class="row toolbar"><select id="resort" class="grow" aria-label="پیست"></select><select id="horizon" aria-label="بازه"><option value="7">۷ روز</option><option value="10">۱۰ روز</option><option value="16">۱۶ روز</option></select><button class="primary" id="refresh"><span class="refresh-spin">↻</span> بروزرسانی</button></div><div class="elev-deck"><div class="elev-title"><b>ارتفاع پیش‌بینی</b><small id="activeElev" dir="ltr">—</small></div><div id="elevChoices" class="elev-choices"></div><div class="elev-custom"><input id="quickElev" type="number" min="-100" max="9000" step="1" aria-label="ارتفاع دلخواه به متر" placeholder="ارتفاع (m)"><button id="quickApply" type="button">ارتفاع دلخواه</button></div><p class="sub" id="elevNote"></p></div><div id="status" class="muted" role="status" aria-live="polite">در انتظار دریافت اطلاعات واقعی…</div>
 <div class="row" style="margin-top:7px"><label for="displayModel">مدل نمایش:</label><select id="displayModel" class="grow"><option value="auto">خودکار (میانگین چندمدلی)</option></select><button type="button" id="export" class="btnsmall">CSV ↓</button></div></section><section id="csvPanel" class="panel" hidden><h3><span class="sr-icon sr-csv" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h10l4 4v14H5Zm10 0v5h4M8 12h8m-8 4h8"/></svg></span>خروجی CSV</h3><p id="csvStatus" role="status" class="muted"></p><div class="row"><button type="button" id="csvShare" hidden>اشتراک‌گذاری / ذخیره در Files</button><a id="csvDownload" class="btnsmall" dir="ltr" hidden>Download CSV</a><button type="button" id="csvCopy" hidden>کپی متن CSV</button><button type="button" id="csvClose">بستن</button></div><textarea id="csvText" readonly dir="ltr" hidden aria-label="CSV" style="width:100%;height:120px;margin-top:8px;font:12px monospace;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px"></textarea></section><section id="daily" class="panel section-daily"><h3><span class="sr-icon sr-daily" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h2m4 0h2m-8 3h2"/></svg></span>پیش‌بینی روزانه <small><span id="dailySource">مدل ترکیبی Open-Meteo</span></small></h3><div class="scroll"><div id="days" class="days"></div></div></section><section id="overview" class="panel hero" data-sky="unknown" data-windy="false"><div class="hero-top"><div class="alpine-scene" aria-hidden="true"><div class="snowfall" id="snowLayer"></div><div class="rainfall" id="rainLayer"></div><div class="wind-layer" id="windLayer"></div></div><div class="hero-kicker">خلاصه روز انتخاب‌شده</div><div class="row"><div class="grow"><h2 id="location">توچال</h2><small id="locmeta"></small></div><span class="pill" id="dateLabel">—</span></div><div class="row hero-readout"><div class="grow"><span class="temp" id="temperature">—</span><div id="condition" class="muted">بدون داده</div></div><div id="weatherIcon" style="font-size:50px">☁</div></div></div><div class="hero-info"><div class="grid" id="metrics"></div><p class="note" id="advice"></p></div></section>
 <section class="panel compact-timeline" id="timeline"><h3><span class="sr-icon sr-timeline" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M5 8v8m7-11v14m7-11v8"/><circle cx="12" cy="12" r="3" fill="var(--panel)"/></svg></span>خط زمانی ساعتی <small>Timeline 2D</small></h3><div class="tl-stage" id="tlStage"><div class="tl-head"><div><span id="tlTime" dir="ltr">12:00</span><small id="tlCondition">—</small></div><span id="tlIcon">—</span></div><div id="tlParticles" aria-hidden="true"></div></div><div class="tl-controls"><button id="tlPlay" type="button" aria-label="پخش خط زمانی">▶</button><input type="range" id="tlRange" min="0" max="23" value="12" dir="ltr" aria-label="ساعت پیش‌بینی"><button id="tlPrev" type="button" aria-label="ساعت قبل">−</button><button id="tlNext" type="button" aria-label="ساعت بعد">+</button></div><div class="tl-ticks" dir="ltr"><span>00</span><span>06</span><span>12</span><span>18</span><span>23</span></div><div id="tlMetrics" class="grid"></div><p class="sub">تصویر گرافیکی بر اساس پیش‌بینی مدل است؛ نه نمای زنده پیست.</p></section><section class="panel compact-period" id="periods"><details><summary><span class="sr-icon sr-periods" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2"/></svg></span>مقایسه صبح، بعدازظهر و شب</summary><div id="periodTable"></div><p class="sub">صبح ۰۶–۱۱، بعدازظهر ۱۲–۱۷، شب ۱۸–۰۵ همان تاریخ. دما بیشینه، دید کمینه و بارش مجموع هر بازه است.</p></details></section>
@@ -3452,6 +3452,7 @@ queueMicrotask(()=>{
  const root=document.createElement('section');
  root.id='resortAtlas';root.hidden=true;
  root.innerHTML=`<div class="atlas-top"><strong>نقشهٔ دیزین</strong><small>حرکت نمایشی · وضعیت فعالیت نامشخص</small></div>
+ <small>بافت و پوشش برف شبیه‌سازی تخمینی است؛ بیانگر یخ یا وضعیت پیست نیست.</small>
  <div class="atlas-window" tabindex="0" aria-label="نقشه سه‌بعدی دیزین؛ کشیدن برای جابه‌جایی، دو انگشت برای بزرگ‌نمایی و چرخش">
  <canvas></canvas><canvas></canvas>
  <div class="atlas-tools">${[['in','+','بزرگ‌نمایی'],['out','−','کوچک‌نمایی'],['left','↶','چرخش چپ'],['right','↷','چرخش راست'],['reset','⌂','نمای اولیه']].map(([key,text,label])=>'<button data-op="'+key+'" aria-label="'+label+'">'+text+'</button>').join('')}</div>
@@ -3776,7 +3777,7 @@ queueMicrotask(()=>{
   if(!source||!maps[source.id]||root.hidden||!visible)return;
   const windMask=windLayer.update(source);
   const profile=freeze.update(source);
-  const hash=[source.id,selected,tlHour,freeze.identity(),windLayer.identity(),s.phase,s.bearing,s.mist,s.cloud,s.snow,s.wind,s.axis,s.blanket,quality,w,h].join();
+  const hash=[source.id,selected,tlHour,freeze.identity(),windLayer.identity(),s.phase,s.bearing,s.mist,s.cloud,s.snow,s.wind,s.axis,s.blanket,snowSignature(s),quality,w,h].join();
   if(!dirty&&hash===key&&tile===source)return;
   W=box.clientWidth;H=box.clientHeight;
   if(!W||!H)return;
@@ -3802,6 +3803,49 @@ queueMicrotask(()=>{
  resortMap={frame,lost(){root.hidden=true;gps.stop();tile=null;clearTimeout(timer);timer=0},sync};sync();
 });
 
+// Rendering inputs only. No snowpack, trail or surface safety classification.
+// Never consume snowfall from beyond the selected hour. Gaps contribute no evidence.
+function snowMaterial(h,time,rows,site,date,hour,offset){
+ const i=h?.time?.indexOf(time)??-1;
+ const read=k=>i>=0?h[k]?.[i]:null;
+ const valid=Number.isFinite;
+ const temp=read('temperature_2m'),depth=read('snow_depth'),rain=read('rain');
+ const speed=read('wind_speed_10m'),direction=read('wind_direction_10m');
+ const clamp=x=>Math.max(0,Math.min(1,x));
+ const now=Date.parse(time+'Z');
+ let load=0;
+ for(let j=i;j>=0&&j>i-12;j--){
+  const age=(now-Date.parse(h.time[j]+'Z'))/3600000;
+  const amount=h.snowfall?.[j];
+  if(age>=0&&age<12&&valid(amount)&&amount>0)load+=amount*Math.exp(-age/5);
+ }
+ const fresh=1-Math.exp(-load/2);
+ const drift=valid(speed)&&valid(direction)&&direction>=0&&direction<=360?clamp((speed-16)/34):0;
+ const depthKnown=valid(depth)&&depth>=0;
+ const cover=depthKnown?1-Math.exp(-depth*6):null;
+ const sun=site&&date?alpineSun(site,date,hour,offset):null;
+ const theta=(sun?.elevation??-90)*Math.PI/180;
+ const input={
+  snowTemp:valid(temp)?temp:0,thermal:valid(temp)?1:0,fresh,transport:drift,
+  soaking:valid(rain)?clamp(rain/2):0,
+  // Preserve the cinematic fallback if snow depth is missing.
+  coverage:cover===null?.61+.34*fresh:1-(1-cover)*(1-.83*fresh),
+  lightX:(sun?.x??0)*Math.cos(theta),lightY:Math.sin(theta),lightZ:(sun?.y??0)*Math.cos(theta)
+ };
+ const profile=freezingProfile(freezingSamples(rows,time));
+ for(let k=0;k<4;k++){
+  const p=profile?.points[k]??profile?.points.at(-1);
+  input['layerZ'+k]=p?.z??site?.eye??3000;
+  input['layerT'+k]=p?.t??input.snowTemp;
+ }
+ input.layered=profile?1:0;
+ return input;
+}
+function snowSignature(s){
+ return [s.snowTemp,s.thermal,s.fresh,s.transport,s.soaking,s.coverage,s.lightX,s.lightY,s.lightZ,s.layered,
+  s.layerZ0,s.layerZ1,s.layerZ2,s.layerZ3,s.layerT0,s.layerT1,s.layerT2,s.layerT3].join(',');
+}
+
 // The terrain, atmosphere and particles share one WebGL 2 context.
 // Render the expensive passes into separate targets so snowfall never rebuilds the range.
 function alpineRenderer(canvas){
@@ -3823,6 +3867,7 @@ function alpineRenderer(canvas){
  #define gustAxis reliefData.z
  #define pan reliefData.w
  uniform float clock, travel, drift, lod;
+ uniform vec4 material,packData,levels,degreesC;uniform vec3 realSun;
  uniform vec4 frostZ,frostT;uniform vec2 frost;
  uniform sampler2D lightMasks;uniform vec2 lightBlend;
  uniform vec4 mapPose;uniform vec2 mapSlide;uniform float apron;
@@ -3881,7 +3926,7 @@ function alpineRenderer(canvas){
   for(const [i,name] of ['randomMap','heights','mountains','atmosphere'].entries())
    gl.uniform1i(gl.getUniformLocation(p,name),i);
   gl.uniform1i(gl.getUniformLocation(p,'lightMasks'),5);
-  for(const k of ['frost','frostZ','frostT','lightBlend','size','solarData','weatherData','camera','clock','travel','drift','lod','reliefData','mapPose','mapSlide','apron'])loc[k]=gl.getUniformLocation(p,k);
+  for(const k of ['material','packData','levels','degreesC','realSun','frost','frostZ','frostT','lightBlend','size','solarData','weatherData','camera','clock','travel','drift','lod','reliefData','mapPose','mapSlide','apron'])loc[k]=gl.getUniformLocation(p,k);
   return {p,...loc}
  }
  // Fractured ridges with domain warping. Smaller scales follow the larger folds.
@@ -3971,6 +4016,11 @@ function alpineRenderer(canvas){
   vec2 hi=vec2(heightAt(p+e),heightAt(p+e.yx));
   vec3 N=normalize(vec3(lo.x-hi.x,2.*eps,lo.y-hi.y));
   vec3 V=normalize(vec3(camera.xy,0.)-world),L=sunVector();
+  if(surveyed>.5){
+   vec3 physical=realSun*vec3(1.,1.32,1.);
+   L=normalize(mix(L,physical,smoothstep(-.035,.10,realSun.y)));
+   if(mapPose.z>0.)V=vec3(mapPose.y*.65,.76,-mapPose.x*.65);
+  }
   float shadow=1.,ao=0.;
   float t=.006;
   for(int i=0;i<32;i++){
@@ -3979,6 +4029,17 @@ function alpineRenderer(canvas){
    shadow=min(shadow,sat(1.+(gap+.002)*15./t));
    t*=mix(1.62,1.2,lod);
    if(t>2.||shadow<.001)break;
+  }
+  // Coarse far horizon beyond the local contact-shadow ray, bounded by
+  // the available tile. Never extend the edge texel as a fictitious ridge.
+  if(surveyed>.5&&realSun.y>0.&&realSun.y<.72&&shadow>.01){
+   for(int i=0;i<4;i++){
+    float d=1.1+float(i)*(.78+.14*float(i));
+    vec2 sampleAt=p+d*realSun.xz;
+    if(abs(sampleAt.x)>6.||sampleAt.y< -apron||sampleAt.y>6.)break;
+    float clearance=h+1.32*d*realSun.y-heightAt(sampleAt);
+    shadow=min(shadow,smoothstep(-.018,.024,clearance/d));
+   }
   }
   for(int i=0;i<6;i++){
    vec2 r=vec2(cos(float(i)*2.4),sin(float(i)*2.4))*(.012+float(i)*.026);
@@ -3997,9 +4058,48 @@ function alpineRenderer(canvas){
   float mask=N.y+.16*h+.52*(grit-.5)+.27*(strata-.5)+shelter+.11*ripples-.21*fracture;
   float edge=mix(1.38,.575,blanket);
   float snow=smoothstep(edge-.10,edge+.09,mask);
-  N=normalize(N+vec3(grit-.5,ripples*.24,strata-.5)*mix(.65,.27,snow));
+  // Snow appearance on the decoded DEM. The artistic mesh exaggeration
+  // is removed for elevation, solar incidence and wind-facing slope.
+  float wet=0.,powder=0.,crust=0.,scour=0.,grain=grit;
+  if(surveyed>.5){
+   float metres=packData.z+h*(1800./1.32);
+   float temp=material.x,confidence=material.y;
+   for(int i=1;i<4;i++){
+    float span=levels[i]-levels[i-1];
+    if(span<.5||metres<levels[i-1]||metres>levels[i])continue;
+    float local=mix(degreesC[i-1],degreesC[i],(metres-levels[i-1])/span);
+    temp=mix(temp,local,packData.w);
+    confidence=max(confidence,packData.w);
+    break;
+   }
+   vec3 facet=normalize(N*vec3(1.,1.32,1.));
+   float beam=shadow*sat(dot(facet,realSun))*smoothstep(.0,.14,realSun.y)*(1.-cover);
+   float facing=dot(facet.xz,axis);
+   float windward=sat(.5+.78*facing);
+   if(material.w>.001){
+    float wall=(heightAt(p-axis*.18)-h)/.2376;
+    windward=sat(windward+.22*(1.-ao)-.62*sat(wall));
+   }
+   float loose=material.z;
+   wet=confidence*smoothstep(-.8,3.8,temp+beam*1.35+packData.x*.7);
+   powder=loose*(1.-wet)*mix(.65,1.-smoothstep(-2.,1.8,temp),confidence);
+   crust=confidence*(1.-loose)*(1.-wet)*(1.-smoothstep(-9.,-.6,temp+beam));
+   scour=material.w*windward*(1.-wet);
+   powder*=1.-.78*scour;
+   // Fractional cover and wind redistribution. All breakup is world-locked.
+   float base=mix(1.48,.57,packData.y);
+   float deposit=(.46-windward)*material.w*.36;
+   float localMask=mask-shelter+deposit+scour*ripples*.24+.065*powder-.07*wet*beam;
+   snow=smoothstep(base-.108,base+.095,localMask)*smoothstep(.0,.055,packData.y);
+   grain+=scour*ripples*.92+crust*(strata-.5)*.24;
+  }
+  float textureGain=.27+.11*powder-.13*crust-.105*wet;
+  N=normalize(N+vec3(grain-.5,ripples*(.24+.52*scour),strata-.5)*mix(.65,textureGain,snow));
   vec3 rock=mix(vec3(.035,.031,.028),vec3(.16,.15,.142),grit*strata+.15);
-  vec3 albedo=mix(rock,vec3(.88,.923,.96)*(.84+.23*grit),snow);
+  vec3 iceTone=vec3(.88,.923,.96)+powder*vec3(.113,.087,.07)-crust*vec3(.23,.135,.062);
+  iceTone=mix(iceTone,vec3(.54,.65,.71),wet);
+  iceTone+=scour*(ripples*.42-.072);
+  vec3 albedo=mix(rock,iceTone*(.84+.23*grain),snow);
   N=normalize(N+vec3(grit-.5,0.,strata-.5)*mix(.48,.085,snow));
   float diffuse=max(0.,dot(N,L));
   float skyLight=(.52+.48*N.y)*ao;
@@ -4007,7 +4107,13 @@ function alpineRenderer(canvas){
   ambient=mix(ambient,vec3(.24,.294,.36)*(.2+.8*day),cover*cover*.85);
   vec3 direct=sunColor()*shadow*(1.-.94*cover);
   vec3 lit=albedo*(ambient*skyLight+direct*diffuse*1.37);
-  lit+=direct*diffuse*specular(N,L,V,mix(.77,.48-.13*blanket+.065*ripples,snow),mix(.04,.018,snow));
+  // Packed baseline, broad powder response and narrow wet/frozen highlights.
+  float rough=clamp(.48-.13*blanket+.065*ripples+.33*powder-.14*crust-.175*wet+.08*scour,.19,.85);
+  float reflection=specular(N,L,V,mix(.77,rough,snow),mix(.04,.018+.022*wet+.012*crust,snow));
+  lit+=direct*diffuse*min(reflection,1.45);
+  // Sparse stationary grain glints. No time-varying noise or extra render pass.
+  float flecks=smoothstep(.71,.81,grit)*smoothstep(.46,.79,strata);
+  lit+=direct*diffuse*snow*flecks*(powder+.31*crust)*(1.-wet)*day*.64;
   lit+=snow*direct*.06*sat(dot(-V,L))*ao;
   if(mapPose.z>0.){
    float band=noise(world.xz*1.6-vec2(drift*.08,0.));
@@ -4278,13 +4384,20 @@ function alpineRenderer(canvas){
    function use(p){
     gl.useProgram(p.p);gl.uniform2f(p.size,w,h);
     gl.uniform4f(p.solarData,s.phase,s.bearing,day,warmth);
+    if(p.material){
+     gl.uniform4f(p.material,s.snowTemp,s.thermal,s.fresh,s.transport);
+     gl.uniform4f(p.packData,s.soaking,s.coverage,tile?.eye??0,s.layered);
+     gl.uniform3f(p.realSun,s.lightX,s.lightY,s.lightZ);
+     gl.uniform4f(p.levels,s.layerZ0,s.layerZ1,s.layerZ2,s.layerZ3);
+     gl.uniform4f(p.degreesC,s.layerT0,s.layerT1,s.layerT2,s.layerT3);
+    }
     gl.uniform4f(p.weatherData,s.cloud,s.mist,s.wind,s.snow);
     gl.uniform1f(p.apron,(tile?.extra||0)/40);
     gl.uniform4f(p.reliefData,tile?1:0,s.blanket,s.axis,pan);
     gl.uniform4f(p.camera,tile?0:(w/h<.9?-.29:0)+s.shift,tile?s.eye*.27:s.eye+(w/h<.9?.103:0.),p===flakes?s.rain:cols,rows);
     gl.uniform1f(p.lod,level);gl.uniform1f(p.clock,clock);gl.uniform1f(p.drift,drift);gl.uniform1f(p.travel,clock);
    }
-   const key=[w,h,map,s.phase,s.bearing,s.cloud,s.shift,s.eye,s.blanket,s.axis,s.wind].join('/');
+   const key=[w,h,map,s.phase,s.bearing,s.cloud,s.shift,s.eye,s.blanket,s.axis,s.wind,tile?snowSignature(s):0].join('/');
    if(key!==previous){
     terrainTarget(w,h);use(terrain);
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -4423,7 +4536,7 @@ field.append(credits);
 let terrain,requested,decoding=false,pan=0,panGoal=0;
 function describe(){
  const label=terrain&&renderer&&!lost?'توپوگرافی تقریبی · Mapzen / NASA SRTM':'منظرهٔ نمایشی';
- credits.textContent=label+' · پوشش برف و مه تصویر تخمینی است، نه مشاهدهٔ میدانی.';
+ credits.textContent=label+' · پوشش و بافت برف و مه شبیه‌سازی تخمینی‌اند، نه مشاهدهٔ میدانی.';
 }
 function terrainForPoint(){
  const p=point();
@@ -4479,7 +4592,8 @@ function state(){
  const axis=(270-a.dir)*Math.PI/180+(requested?.bearing===180?Math.PI:0);
  const cover=finite(a.cover)?a.cover/100:kind==='clear'?0:kind==='partly'?.46:kind==='unknown'?0:.94;
  const wind=-Math.sin(a.dir*Math.PI/180)*a.speed/24;
- return {...s,blanket,axis,cloud:Math.min(1,Math.max(cover,wet?.68:0)),wind:Math.max(-5,Math.min(5,wind)),
+ const material=snowMaterial(activeData()?.hourly,time,terrain?document.querySelector('.ski-stage')?.temperatureRows?.()??[]:[],terrain,selected,tlHour,activeData()?.utc_offset_seconds??12600);
+ return {...s,...material,blanket,axis,cloud:Math.min(1,Math.max(cover,wet?.68:0)),wind:Math.max(-5,Math.min(5,wind)),
   snow:snow?Math.min(1,kind==='heavy'?1:.27+a.snow*.26+a.speed*.005):0,
   rain:rain?Math.min(1,.32+a.rain*.13):0,
   mist:Math.max(alertMist,kind==='fog'?.91:0,finite(a.vis)&&a.vis>=0?Math.max(0,1-a.vis/4600):0,snow&&a.speed>38?.65:0),
@@ -4502,7 +4616,7 @@ function draw(now=performance.now()){
  let moving=Math.abs(panGoal-pan)>.00008;
  pan=moving?pan+(panGoal-pan)*(1-Math.exp(-dt/145)):panGoal;
  for(const k in target){
-  if(Math.abs(target[k]-current[k])>.002){current[k]+=(target[k]-current[k])*(1-Math.exp(-dt/190));moving=true}
+  if(Math.abs(target[k]-current[k])>(k.startsWith('layerZ')?2:.002)){current[k]+=(target[k]-current[k])*(1-Math.exp(-dt/190));moving=true}
   else current[k]=target[k];
  }
  if(animate){clock+=dt/1000;drift+=dt*(current.wind+.085)/1000}
