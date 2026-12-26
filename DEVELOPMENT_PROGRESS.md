@@ -406,3 +406,11 @@ Local feature/advanced-mountain-toolkit from synchronized origin/main c84b7ff (2
 - Settings → مدیریت آفلاین پیست‌ها stores per-resort checksummed forecast snapshots and original timestamps separately from the verified shared shell. No additional normal-use fetches. Browser eviction and offline GPS remain device-dependent.
 - 107/107 Node tests, Chrome graphics, direct-launch Edge final visibility, interactive Edge fixtures, offline recovery, simulated GPS, WebGL restoration, expiry/reconnection and worker upgrade passed. Identical hourly forecast hashes. Legacy Edge dump-DOM required direct launch. Smart Skier 320 px Professional comparison assertion produced the identical failure on HEAD. No physical device testing.
 - Local http://localhost:4173/ and ../SnowRadar-Toolkit/VALIDATION.md with screenshots, performance, scripts and logs. Review only.
+
+## 2026-12-26 • Dynamic Snow Materials • 20261226.5
+
+Local feature/dynamic-snow-materials from synchronized origin/main ed24a8c (Advanced Mountain Toolkit). No commit, push, merge or deployment. HTML SHA-256 ff2c9d96e7a2ecad9dcbed9723f7b0e76404869a23bd1ed0996fe645211597b9.
+
+- Existing WebGL 2 background and atlas share seven blended material appearances for Dizin, Tochal and Darbandsar. Forecast-only cues, cached freezing profiles, wind-facing relief, slope lighting and approximate horizon shadows are illustrative. No new texture, data service, forecast logic or weather requests.
+- 113/113 Node tests passed. Chrome graphics and offline, simulated Edge scenarios, GPS, toolkit recovery and direct-launch visibility passed. Legacy Smart Skier 320 px Professional comparison failure matches the previous build. Hourly output digest identical. No physical phone tests. Wider-view GPU redraw median rose from 0.757 to 1.208 ms during the selected-hour transition.
+- Local http://localhost:4188/ and ../SnowRadar-Snow/VALIDATION.md, Screenshots.html, LIVE_SKI_GROUP.md. Cloudflare Workers + Durable Objects Free is a conditional technical candidate only. No Iran eligibility or VPN-free reliability confirmation. No group backend, credentials, subscription or sharing code created.

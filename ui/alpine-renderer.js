@@ -19,6 +19,7 @@ function alpineRenderer(canvas){
  #define gustAxis reliefData.z
  #define pan reliefData.w
  uniform float clock, travel, drift, lod;
+ uniform vec4 material,packData,levels,degreesC;uniform vec3 realSun;
  uniform vec4 frostZ,frostT;uniform vec2 frost;
  uniform sampler2D lightMasks;uniform vec2 lightBlend;
  uniform vec4 mapPose;uniform vec2 mapSlide;uniform float apron;
@@ -77,7 +78,7 @@ function alpineRenderer(canvas){
   for(const [i,name] of ['randomMap','heights','mountains','atmosphere'].entries())
    gl.uniform1i(gl.getUniformLocation(p,name),i);
   gl.uniform1i(gl.getUniformLocation(p,'lightMasks'),5);
-  for(const k of ['frost','frostZ','frostT','lightBlend','size','solarData','weatherData','camera','clock','travel','drift','lod','reliefData','mapPose','mapSlide','apron'])loc[k]=gl.getUniformLocation(p,k);
+  for(const k of ['material','packData','levels','degreesC','realSun','frost','frostZ','frostT','lightBlend','size','solarData','weatherData','camera','clock','travel','drift','lod','reliefData','mapPose','mapSlide','apron'])loc[k]=gl.getUniformLocation(p,k);
   return {p,...loc}
  }
  // Fractured ridges with domain warping. Smaller scales follow the larger folds.
@@ -167,6 +168,11 @@ function alpineRenderer(canvas){
   vec2 hi=vec2(heightAt(p+e),heightAt(p+e.yx));
   vec3 N=normalize(vec3(lo.x-hi.x,2.*eps,lo.y-hi.y));
   vec3 V=normalize(vec3(camera.xy,0.)-world),L=sunVector();
+  if(surveyed>.5){
+   vec3 physical=realSun*vec3(1.,1.32,1.);
+   L=normalize(mix(L,physical,smoothstep(-.035,.10,realSun.y)));
+   if(mapPose.z>0.)V=vec3(mapPose.y*.65,.76,-mapPose.x*.65);
+  }
   float shadow=1.,ao=0.;
   float t=.006;
   for(int i=0;i<32;i++){
@@ -175,6 +181,17 @@ function alpineRenderer(canvas){
    shadow=min(shadow,sat(1.+(gap+.002)*15./t));
    t*=mix(1.62,1.2,lod);
    if(t>2.||shadow<.001)break;
+  }
+  // Coarse far horizon beyond the local contact-shadow ray, bounded by
+  // the available tile. Never extend the edge texel as a fictitious ridge.
+  if(surveyed>.5&&realSun.y>0.&&realSun.y<.72&&shadow>.01){
+   for(int i=0;i<4;i++){
+    float d=1.1+float(i)*(.78+.14*float(i));
+    vec2 sampleAt=p+d*realSun.xz;
+    if(abs(sampleAt.x)>6.||sampleAt.y< -apron||sampleAt.y>6.)break;
+    float clearance=h+1.32*d*realSun.y-heightAt(sampleAt);
+    shadow=min(shadow,smoothstep(-.018,.024,clearance/d));
+   }
   }
   for(int i=0;i<6;i++){
    vec2 r=vec2(cos(float(i)*2.4),sin(float(i)*2.4))*(.012+float(i)*.026);
@@ -193,9 +210,48 @@ function alpineRenderer(canvas){
   float mask=N.y+.16*h+.52*(grit-.5)+.27*(strata-.5)+shelter+.11*ripples-.21*fracture;
   float edge=mix(1.38,.575,blanket);
   float snow=smoothstep(edge-.10,edge+.09,mask);
-  N=normalize(N+vec3(grit-.5,ripples*.24,strata-.5)*mix(.65,.27,snow));
+  // Snow appearance on the decoded DEM. The artistic mesh exaggeration
+  // is removed for elevation, solar incidence and wind-facing slope.
+  float wet=0.,powder=0.,crust=0.,scour=0.,grain=grit;
+  if(surveyed>.5){
+   float metres=packData.z+h*(1800./1.32);
+   float temp=material.x,confidence=material.y;
+   for(int i=1;i<4;i++){
+    float span=levels[i]-levels[i-1];
+    if(span<.5||metres<levels[i-1]||metres>levels[i])continue;
+    float local=mix(degreesC[i-1],degreesC[i],(metres-levels[i-1])/span);
+    temp=mix(temp,local,packData.w);
+    confidence=max(confidence,packData.w);
+    break;
+   }
+   vec3 facet=normalize(N*vec3(1.,1.32,1.));
+   float beam=shadow*sat(dot(facet,realSun))*smoothstep(.0,.14,realSun.y)*(1.-cover);
+   float facing=dot(facet.xz,axis);
+   float windward=sat(.5+.78*facing);
+   if(material.w>.001){
+    float wall=(heightAt(p-axis*.18)-h)/.2376;
+    windward=sat(windward+.22*(1.-ao)-.62*sat(wall));
+   }
+   float loose=material.z;
+   wet=confidence*smoothstep(-.8,3.8,temp+beam*1.35+packData.x*.7);
+   powder=loose*(1.-wet)*mix(.65,1.-smoothstep(-2.,1.8,temp),confidence);
+   crust=confidence*(1.-loose)*(1.-wet)*(1.-smoothstep(-9.,-.6,temp+beam));
+   scour=material.w*windward*(1.-wet);
+   powder*=1.-.78*scour;
+   // Fractional cover and wind redistribution. All breakup is world-locked.
+   float base=mix(1.48,.57,packData.y);
+   float deposit=(.46-windward)*material.w*.36;
+   float localMask=mask-shelter+deposit+scour*ripples*.24+.065*powder-.07*wet*beam;
+   snow=smoothstep(base-.108,base+.095,localMask)*smoothstep(.0,.055,packData.y);
+   grain+=scour*ripples*.92+crust*(strata-.5)*.24;
+  }
+  float textureGain=.27+.11*powder-.13*crust-.105*wet;
+  N=normalize(N+vec3(grain-.5,ripples*(.24+.52*scour),strata-.5)*mix(.65,textureGain,snow));
   vec3 rock=mix(vec3(.035,.031,.028),vec3(.16,.15,.142),grit*strata+.15);
-  vec3 albedo=mix(rock,vec3(.88,.923,.96)*(.84+.23*grit),snow);
+  vec3 iceTone=vec3(.88,.923,.96)+powder*vec3(.113,.087,.07)-crust*vec3(.23,.135,.062);
+  iceTone=mix(iceTone,vec3(.54,.65,.71),wet);
+  iceTone+=scour*(ripples*.42-.072);
+  vec3 albedo=mix(rock,iceTone*(.84+.23*grain),snow);
   N=normalize(N+vec3(grit-.5,0.,strata-.5)*mix(.48,.085,snow));
   float diffuse=max(0.,dot(N,L));
   float skyLight=(.52+.48*N.y)*ao;
@@ -203,7 +259,13 @@ function alpineRenderer(canvas){
   ambient=mix(ambient,vec3(.24,.294,.36)*(.2+.8*day),cover*cover*.85);
   vec3 direct=sunColor()*shadow*(1.-.94*cover);
   vec3 lit=albedo*(ambient*skyLight+direct*diffuse*1.37);
-  lit+=direct*diffuse*specular(N,L,V,mix(.77,.48-.13*blanket+.065*ripples,snow),mix(.04,.018,snow));
+  // Packed baseline, broad powder response and narrow wet/frozen highlights.
+  float rough=clamp(.48-.13*blanket+.065*ripples+.33*powder-.14*crust-.175*wet+.08*scour,.19,.85);
+  float reflection=specular(N,L,V,mix(.77,rough,snow),mix(.04,.018+.022*wet+.012*crust,snow));
+  lit+=direct*diffuse*min(reflection,1.45);
+  // Sparse stationary grain glints. No time-varying noise or extra render pass.
+  float flecks=smoothstep(.71,.81,grit)*smoothstep(.46,.79,strata);
+  lit+=direct*diffuse*snow*flecks*(powder+.31*crust)*(1.-wet)*day*.64;
   lit+=snow*direct*.06*sat(dot(-V,L))*ao;
   if(mapPose.z>0.){
    float band=noise(world.xz*1.6-vec2(drift*.08,0.));
@@ -474,13 +536,20 @@ function alpineRenderer(canvas){
    function use(p){
     gl.useProgram(p.p);gl.uniform2f(p.size,w,h);
     gl.uniform4f(p.solarData,s.phase,s.bearing,day,warmth);
+    if(p.material){
+     gl.uniform4f(p.material,s.snowTemp,s.thermal,s.fresh,s.transport);
+     gl.uniform4f(p.packData,s.soaking,s.coverage,tile?.eye??0,s.layered);
+     gl.uniform3f(p.realSun,s.lightX,s.lightY,s.lightZ);
+     gl.uniform4f(p.levels,s.layerZ0,s.layerZ1,s.layerZ2,s.layerZ3);
+     gl.uniform4f(p.degreesC,s.layerT0,s.layerT1,s.layerT2,s.layerT3);
+    }
     gl.uniform4f(p.weatherData,s.cloud,s.mist,s.wind,s.snow);
     gl.uniform1f(p.apron,(tile?.extra||0)/40);
     gl.uniform4f(p.reliefData,tile?1:0,s.blanket,s.axis,pan);
     gl.uniform4f(p.camera,tile?0:(w/h<.9?-.29:0)+s.shift,tile?s.eye*.27:s.eye+(w/h<.9?.103:0.),p===flakes?s.rain:cols,rows);
     gl.uniform1f(p.lod,level);gl.uniform1f(p.clock,clock);gl.uniform1f(p.drift,drift);gl.uniform1f(p.travel,clock);
    }
-   const key=[w,h,map,s.phase,s.bearing,s.cloud,s.shift,s.eye,s.blanket,s.axis,s.wind].join('/');
+   const key=[w,h,map,s.phase,s.bearing,s.cloud,s.shift,s.eye,s.blanket,s.axis,s.wind,tile?snowSignature(s):0].join('/');
    if(key!==previous){
     terrainTarget(w,h);use(terrain);
     gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);

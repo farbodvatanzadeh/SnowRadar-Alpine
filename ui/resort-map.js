@@ -13,6 +13,7 @@ queueMicrotask(()=>{
  const root=document.createElement('section');
  root.id='resortAtlas';root.hidden=true;
  root.innerHTML=`<div class="atlas-top"><strong>نقشهٔ دیزین</strong><small>حرکت نمایشی · وضعیت فعالیت نامشخص</small></div>
+ <small>بافت و پوشش برف شبیه‌سازی تخمینی است؛ بیانگر یخ یا وضعیت پیست نیست.</small>
  <div class="atlas-window" tabindex="0" aria-label="نقشه سه‌بعدی دیزین؛ کشیدن برای جابه‌جایی، دو انگشت برای بزرگ‌نمایی و چرخش">
  <canvas></canvas><canvas></canvas>
  <div class="atlas-tools">${[['in','+','بزرگ‌نمایی'],['out','−','کوچک‌نمایی'],['left','↶','چرخش چپ'],['right','↷','چرخش راست'],['reset','⌂','نمای اولیه']].map(([key,text,label])=>'<button data-op="'+key+'" aria-label="'+label+'">'+text+'</button>').join('')}</div>
@@ -337,7 +338,7 @@ queueMicrotask(()=>{
   if(!source||!maps[source.id]||root.hidden||!visible)return;
   const windMask=windLayer.update(source);
   const profile=freeze.update(source);
-  const hash=[source.id,selected,tlHour,freeze.identity(),windLayer.identity(),s.phase,s.bearing,s.mist,s.cloud,s.snow,s.wind,s.axis,s.blanket,quality,w,h].join();
+  const hash=[source.id,selected,tlHour,freeze.identity(),windLayer.identity(),s.phase,s.bearing,s.mist,s.cloud,s.snow,s.wind,s.axis,s.blanket,snowSignature(s),quality,w,h].join();
   if(!dirty&&hash===key&&tile===source)return;
   W=box.clientWidth;H=box.clientHeight;
   if(!W||!H)return;
