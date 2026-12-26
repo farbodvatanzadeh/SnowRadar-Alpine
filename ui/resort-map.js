@@ -33,6 +33,7 @@ queueMicrotask(()=>{
  const sunlight=mountainSun(root,invalidate,motion);
  const windLayer=mountainWind(root,invalidate);
  const freeze=mountainFreezing(root,stage,invalidate,motion);
+ const kit=mountainTools(root,box,invalidate);
  let glide=0;
  function cancel(){cancelAnimationFrame(glide);glide=0}
  function focusFix(fix){
@@ -147,6 +148,7 @@ queueMicrotask(()=>{
  overlay.onpointerup=e=>{
   fingers.delete(e.pointerId);if(!tap)return;tap=null;
   const x=e.offsetX,y=e.offsetY;
+  if(kit.tap((x-W/2)/unit-dx,(H/2-y)/unit-dy,angle))return;
   let best=16,id='';
   for(const [a,b,k] of hits){const d=Math.hypot(x-a,y-b);if(d<best){best=d;id=k}}
   if(!id)for(const [[a,b],[c,d],k] of routeHits){
@@ -322,6 +324,7 @@ queueMicrotask(()=>{
    }
    badge(x,y,label,selected);
   });
+  kit.draw(g,project);
   if(fix)drawLocation(fix,t);
  }
  function tick(){
@@ -347,6 +350,7 @@ queueMicrotask(()=>{
   g.setTransform(width/W,0,0,height/H,0,0);
   const analysis=windMask||sunlight(source);
   unit=Math.min(W/2.12,H/2.59)*zoom;
+  kit.update(source);
   drawOverlay(performance.now());
   qualityHz=quality==='ultra'?50:quality==='full'?67:95;
   if(!timer&&!motion.matches)timer=setTimeout(tick,qualityHz);
