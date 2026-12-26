@@ -396,3 +396,13 @@ Local feature/freezing-level from verified origin/main cb44bfb, Wind build 20261
 Mountain → تراز صفر درجه. ui/freezing-level.js reads selected and cached elevations via the ski view. Exact-hour piecewise linear forecasts support inversions and zero intervals. No level from one sample, no extrapolation and no new weather requests. GLSL displays only supported elevation ranges. This is an air temperature estimate, not a snow or ice boundary.
 
 102 Node tests and graphics, render-final and interactive Edge fixtures passed, including three resorts, GPS, Sun, Wind and offline reload. Identical hourly forecast hashes. Legacy render-smart-edge retains the known opt-in comparison visibility failure. No physical phones or field measurements tested. See ../SnowRadar-Freeze/VALIDATION.md and Screenshots. Preview http://localhost:4196/. Owner approval pending.
+
+## 2026-12-26 • Advanced Mountain Toolkit • 20261226.3
+
+Local feature/advanced-mountain-toolkit from synchronized origin/main c84b7ff (20261222.6). No commit, push, merge or deployment. HTML SHA-256 683b630a9beecbdc8b660cd377645af7c9e5cea5ca6cfcfcfd4d33413f7b0170.
+
+- Mountain → ابزارهای کوهستان contains Sun (point horizon and trajectory), Wind, Freezing Level, multi-point measurement, interactive elevation profile and route availability. Uses the existing atlas camera and 45 m terrain. Horizon timing samples every two minutes and excludes cloud attenuation and obstructions beyond the DEM.
+- Smart Ski Route is unavailable for all three resorts pending verified connected trail geometry and reliable operation confirmations. Only synthetic graph tests. No inferred routes.
+- Settings → مدیریت آفلاین پیست‌ها stores per-resort checksummed forecast snapshots and original timestamps separately from the verified shared shell. No additional normal-use fetches. Browser eviction and offline GPS remain device-dependent.
+- 107/107 Node tests, Chrome graphics, direct-launch Edge final visibility, interactive Edge fixtures, offline recovery, simulated GPS, WebGL restoration, expiry/reconnection and worker upgrade passed. Identical hourly forecast hashes. Legacy Edge dump-DOM required direct launch. Smart Skier 320 px Professional comparison assertion produced the identical failure on HEAD. No physical device testing.
+- Local http://localhost:4173/ and ../SnowRadar-Toolkit/VALIDATION.md with screenshots, performance, scripts and logs. Review only.

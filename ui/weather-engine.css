@@ -184,3 +184,26 @@ body.light[data-alpine-contrast=night] .vista-deck :is(.vista-stat,.vista-title,
 #freezeDetails p{margin:5px 0}
 #freezeDetails .freeze-times strong bdi{font-size:12px;line-height:1.35;overflow-wrap:anywhere}
 #freezeDetails .freeze-title bdi{white-space:nowrap}
+
+/* Mountain analysis and offline controls */
+.atlas-kit,.resort-offline{direction:rtl;margin:8px 0;border-radius:19px;background:rgba(127,173,210,.11);color:inherit;line-height:1.9;font-size:13px}
+.atlas-kit summary,.resort-offline summary{cursor:pointer;min-height:44px;padding:10px 14px;font-weight:700;list-style:inside disclosure-closed}
+.atlas-kit details[open]>summary,.atlas-kit[open]>summary,.resort-offline[open]>summary{list-style-type:disclosure-open}
+.kit-grid,.resort-offline[open]{padding:0 10px 10px}
+.kit-grid>details,.kit-horizon{border-top:1px solid #91b6da38}
+.kit-grid>details[open],.kit-horizon[open]{padding-bottom:10px}
+.kit-grid small,.resort-offline small,.sr-cache-age{display:block;font-size:12px;opacity:.85;line-height:1.85;margin-top:6px}
+.sr-cache-age[hidden]{display:none}
+.kit-horizon svg,.kit-chart svg,.kit-chart input{display:block;width:100%;height:auto;max-width:420px;margin:6px auto;touch-action:none}
+.kit-chart input{height:28px;accent-color:#5ac1ff}
+.kit-grid bdi,.resort-offline bdi{font-variant-numeric:tabular-nums;font-weight:650}
+.kit-actions,.kit-points{display:flex;flex-wrap:wrap;gap:5px;margin:6px 0}
+.kit-actions button,.kit-points button,#sunDetails .kit-pick,.resort-offline select{font:inherit;min-height:44px;padding:6px 9px;border-radius:14px;color:inherit;background:#8fb6db26;border:1px solid #a1cee538}
+.kit-actions button{flex:1;white-space:nowrap}
+.kit-points button{min-width:42px}
+.kit-grid .kit-actions [aria-pressed=true],.kit-grid .kit-points [aria-pressed=true]{background:#86d3ff;color:#092443}
+.kit-grid button:disabled,.resort-offline button:disabled{opacity:.5}
+.resort-offline select{width:100%;margin-bottom:6px}
+.kit-values,.kit-chart,.kit-horizon,.kit-route,.resort-offline [role=status]{text-align:start}
+
+.kit-horizon svg{touch-action:pan-y}.kit-chart svg{overflow:visible}.kit-horizon svg{background:linear-gradient(180deg,#73baff08,#7ec1ef24);border-radius:13px}
