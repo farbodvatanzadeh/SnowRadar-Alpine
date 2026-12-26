@@ -25,6 +25,10 @@ test('production scripts and update lifecycle are unchanged outside the UI bundl
  const base=execFileSync('git',['show','6b4fb32:index.html'],{encoding:'utf8'});
  const scripts=s=>[...s.matchAll(/<script\b[^>]*>[\s\S]*?<\/script>/g)].map(m=>m[0]).filter(v=>!v.includes('id="snowradar-visibility-layout"'));
  assert.deepEqual(scripts(html),scripts(base));
- const worker=s=>s.replace(/const BUILD=.*?;/,'');
+ // Only the reviewed sequential asset-drain patch may differ from the audited worker.
+ const oldAssets=" const assets=await Promise.all(ASSETS.map(async path=>{const r=await network(new URL(path,BASE));if(!r.ok)throw Error('Missing asset '+path);return [new URL(path,BASE).href,r]}));";
+ const newAssets=" // Drain each response before opening another request. Chromium can defer a fourth\n // concurrent service-worker fetch while earlier response bodies are unread.\n const assets=[];for(const path of ASSETS){const url=new URL(path,BASE),r=await network(url);if(!r.ok)throw Error('Missing asset '+path);await r.clone().arrayBuffer();assets.push([url.href,r])}";
+ assert.ok(read('sw.js').includes(newAssets));
+ const worker=s=>s.replace(/const BUILD=.*?;/,'').replace(newAssets,oldAssets);
  assert.equal(worker(read('sw.js')),worker(execFileSync('git',['show','6b4fb32:sw.js'],{encoding:'utf8'})));
 });

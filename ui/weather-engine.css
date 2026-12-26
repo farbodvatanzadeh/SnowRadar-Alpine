@@ -207,3 +207,23 @@ body.light[data-alpine-contrast=night] .vista-deck :is(.vista-stat,.vista-title,
 .kit-values,.kit-chart,.kit-horizon,.kit-route,.resort-offline [role=status]{text-align:start}
 
 .kit-horizon svg{touch-action:pan-y}.kit-chart svg{overflow:visible}.kit-horizon svg{background:linear-gradient(180deg,#73baff08,#7ec1ef24);border-radius:13px}
+
+.ski-group{margin:8px 0;background:#80bfee19;border-radius:18px;line-height:1.75;font-size:13px;text-align:right;direction:rtl}
+.ski-group summary{padding:12px 14px;cursor:pointer;font-weight:700}
+.ski-group summary small{float:left;font-weight:400}
+.ski-group [hidden]{display:none!important}
+.sg-body{padding:0 12px 12px;overflow-wrap:anywhere}
+.sg-status,.sg-info{font-weight:650;margin-bottom:6px}
+.sg-body small{display:block;line-height:1.8;font-size:12px;opacity:.88}
+.sg-row,.sg-member{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:6px 0}
+#resortAtlas .ski-group :is(button,input,select){max-width:100%;margin:0;min-height:44px;width:auto;min-width:0;border:1px solid #9ac1de42;border-radius:14px;background:#92c2f122;color:inherit;font:inherit;padding:7px 10px}
+#resortAtlas .ski-group :is(input,select){flex:1 1 90px;width:100%;font-size:16px}
+#resortAtlas .ski-group button{flex:1 0 auto;cursor:pointer}
+#resortAtlas .ski-group [data-sg=share]{width:100%;margin:8px 0;background:#2c80de;color:white;font-weight:700}
+#resortAtlas .ski-group [aria-pressed=true]{background:#a43245}
+#resortAtlas .sg-member button:first-child{flex:1 1 140px;border-inline-start:4px solid var(--pin);text-align:start;font-weight:650}
+#resortAtlas .sg-member button:first-child small{font-weight:400}
+#resortAtlas .sg-member button:disabled{opacity:.82}
+#resortAtlas .sg-member button+button{flex:0 0 auto}
+.sg-body input::placeholder{color:inherit;opacity:.7}
+.sg-body option{color:#19344c;background:white}

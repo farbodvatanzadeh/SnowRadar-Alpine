@@ -1,6 +1,6 @@
 /* SnowRadar application shell only. Weather requests and storage are out of scope. */
 'use strict';
-const BUILD='20261226.5',HTML_HASH='ff2c9d96e7a2ecad9dcbed9723f7b0e76404869a23bd1ed0996fe645211597b9';
+const BUILD='20261226.8',HTML_HASH='061450f82da6dd7b68d5de1e1c2904d60e443565eb96db0146f4b33991b4e086';
 const BASE=new URL('./',self.location.href),INDEX=new URL('index.html',BASE).href;
 const PREFIX='snowradar-shell-v1:'+encodeURIComponent(BASE.pathname)+':',CACHE=PREFIX+BUILD;
 const ASSETS=['manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];
@@ -13,7 +13,9 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
  const response=await network(INDEX);if(!response.ok)throw Error('HTML unavailable');const html=await response.clone().text();
  if(!isApp(html)||!html.includes('<meta name="snowradar-build" content="'+BUILD+'">')||await digest(html)!==HTML_HASH)throw Error('HTML integrity mismatch');
  // Fetch every asset before committing; a failed installation retains the old worker/cache.
- const assets=await Promise.all(ASSETS.map(async path=>{const r=await network(new URL(path,BASE));if(!r.ok)throw Error('Missing asset '+path);return [new URL(path,BASE).href,r]}));
+ // Drain each response before opening another request. Chromium can defer a fourth
+ // concurrent service-worker fetch while earlier response bodies are unread.
+ const assets=[];for(const path of ASSETS){const url=new URL(path,BASE),r=await network(url);if(!r.ok)throw Error('Missing asset '+path);await r.clone().arrayBuffer();assets.push([url.href,r])}
  const cache=await caches.open(CACHE);await cache.put(INDEX,response);for(const [url,r] of assets)await cache.put(url,r);
  await cache.put(new URL('__shell_verified__',BASE).href,new Response(JSON.stringify({build:BUILD,hash:HTML_HASH}),{headers:{'Content-Type':'application/json'}}));
  await self.skipWaiting();
