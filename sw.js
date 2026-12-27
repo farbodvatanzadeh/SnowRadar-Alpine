@@ -1,6 +1,6 @@
 /* SnowRadar application shell only. Weather requests and storage are out of scope. */
 'use strict';
-const BUILD='20261226.8',HTML_HASH='134471e83634ebe89698ef9afedad3dae82109a5fa4ff5635df150f5114fa974';
+const BUILD='20261227.1',HTML_HASH='f3d892231218b64b862e474814527df4a9040632e12e92e410c432b3e2c85afd';
 const BASE=new URL('./',self.location.href),INDEX=new URL('index.html',BASE).href;
 const PREFIX='snowradar-shell-v1:'+encodeURIComponent(BASE.pathname)+':',CACHE=PREFIX+BUILD;
 const ASSETS=['manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png'];

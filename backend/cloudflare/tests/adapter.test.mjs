@@ -12,7 +12,7 @@ const read=(root,p)=>fs.readFileSync(path.join(root,p),'utf8').replaceAll('\r\n'
 test('root and external runtime agree; backend configuration fails closed; only source can enter Git',()=>{
  checkRuntime();
  const meta=JSON.parse(read(repoRoot,'version.json'));
- assert.equal(meta.build,'20261226.8');
+ assert.equal(meta.build,'20261227.1');
  assert.equal(sha(fs.readFileSync(path.join(repoRoot,'index.html'))),meta.htmlSha256);
  for(const p of ['package.json','package-lock.json','wrangler.jsonc','src/worker.mjs','src/group-relay.mjs','src/site-bounds.mjs'])
   assert.deepEqual(fs.readFileSync(path.join(runtimeRoot,p)),fs.readFileSync(path.join(backendRoot,p)),p);
@@ -39,7 +39,7 @@ test('integrated shell only changes loopback port and release identifiers; produ
  const html=read(runtimeRoot,'public/index.html'),base=read(repoRoot,'index.html'),meta=JSON.parse(read(runtimeRoot,'public/version.json'));
  assert.equal(meta.build,stageBuild);assert.equal(sha(fs.readFileSync(path.join(runtimeRoot,'public/index.html'))),meta.htmlSha256);
  assert.ok(read(runtimeRoot,'public/sw.js').includes(meta.htmlSha256));assert.ok(read(runtimeRoot,'public/update.html').includes('sr_build='+meta.build));
- assert.equal(html.replaceAll(stageBuild,'20261226.8').replaceAll('localhost:4202','localhost:4199'),base);
+ assert.equal(html.replaceAll(stageBuild,'20261227.1').replaceAll('localhost:4202','localhost:4199'),base);
  const fnText=read(repoRoot,'ui/live-group.js').replaceAll('localhost:4199','localhost:4202');
  for(const [where,framed] of [['https://farbodvatanzadeh.github.io',false],['http://localhost:4202',false],['https://127.0.0.1:4202',false],['https://localhost:4201',false],['null',false],[origin,true]]){
   const window={};window.top=framed?{}:window;const fn=vm.runInNewContext(fnText+'\nmountainGroup',{location:{origin:where},window});
