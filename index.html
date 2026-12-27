@@ -4102,7 +4102,7 @@ queueMicrotask(()=>{
  motion.addEventListener?.('change',invalidate);
  root.addEventListener('click',e=>e.stopPropagation());
  paint=()=>window.dispatchEvent(new Event('sr-atlas'));
- resortMap={frame,lost(){root.hidden=true;gps.stop();tile=null;clearTimeout(timer);timer=0},sync};sync();
+ resortMap={frame,lost(){group?.pause();root.hidden=true;gps.stop();tile=null;clearTimeout(timer);timer=0},sync};sync();
 });
 
 // Rendering inputs only. No snowpack, trail or surface safety classification.

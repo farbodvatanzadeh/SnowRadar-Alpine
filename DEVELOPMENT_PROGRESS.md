@@ -470,3 +470,33 @@ No commit, push, merge, deployment, account or billing action.
   GET confirms build .5, group disabled. Physical mobile, actual Iran service
   eligibility/connectivity and hosted privacy/cost remain unverified; approval
   required before any release action.
+
+
+## 2026-12-27 — GPS privacy teardown fix (local integration)
+
+Created local branch fix/gps-privacy-teardown from latest main
+fe26ece8a0b7cc588af6d991f5024d606798703c. The previous
+feature/live-ski-group branch and its work remain intact. Copied the five
+byte-validated files from the isolated gps-privacy-stage review into this
+checkout; no commit, push, merge, or deployment.
+
+- Atlas teardown now calls group.pause() before stopping GPS. The browser
+  regression uses synthetic coordinates and verifies a synchronous pause
+  message plus the peer receiving share:false and fix:null before the next
+  one-second UI tick.
+- Rebuilt the embedded local shell. Root version remains 20261226.8 for this
+  review, with HTML SHA-256
+  134471e83634ebe89698ef9afedad3dae82109a5fa4ff5635df150f5114fa974;
+  version.json and sw.js match its exact bytes. The external localhost:4202
+  preview generated build 20261226.10 with HTML SHA-256
+  36aa670361ea2c33d06c7e1b85daa689bf0bf428e9dad367471ef472fbbd1d69.
+  Assign a fresh build identifier and regenerate release metadata before any
+  future production deployment; the reused .8 marker is local-review-only.
+- 127/127 core tests, 17/17 backend tests, and the five-context synthetic GPS
+  browser suite including the new teardown subtest passed. The first backend
+  transport run encountered a local Wrangler SQLite path error in a long
+  external runtime path; a shorter isolated runtime passed all tests.
+- The embedded HTML differs from main only at the teardown call; forecast
+  engine, dashboard, and Intelligence sources are unchanged. The production
+  origin guard is unchanged and the Pages workflow still stages only shell
+  assets. Live Ski Group remains disabled on the public origin.
