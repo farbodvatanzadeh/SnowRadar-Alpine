@@ -1,7 +1,7 @@
 # Cloudflare Live Ski Group V1 — local integration
 
 This backend contains the validated Cloudflare Local Stage .9 implementation,
-integrated alongside SnowRadar 2.0 build 20261226.8. The only Worker difference
+originally integrated alongside SnowRadar 2.0 build 20261226.8. The only Worker difference
 is the exact **local** origin, port 4202, to avoid interfering with the
 validated separate prototype on port 4201. The raw protocol, resort bounds,
 authorization, consent, expiry and meeting-point handling are unchanged.
@@ -17,10 +17,10 @@ From this directory:
 
     node scripts/prepare-local.mjs
 
-That command verifies the root .8 shell hash and copies only an explicit
+That command verifies the root 20261227.1 shell hash and copies only an explicit
 allowlist to an external sibling runtime folder, by default
 SnowRadar-Cloudflare-Integrated-Runtime next to the repository. It also
-generates a **local-only build 20261226.10** and matching hashes. Production
+generates a **local-only build 20261227.2 (reserved for local validation)** and matching hashes. Production
 root assets are never modified. The source code and dependency lockfile
 are copied from this backend and validated at startup.
 

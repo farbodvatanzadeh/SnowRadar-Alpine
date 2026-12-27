@@ -119,6 +119,20 @@ for(const member of group){
  assert.ok(keys.every(k=>k.startsWith('snowradar-shell-v1:')||k.startsWith('snowradar-resorts-v1:')));
 }
 console.log('Invite URL scrubbed, no invitation token in Web Storage; hidden-page pause and cache isolation passed');
+await t.test('map teardown immediately revokes a synthetic GPS fix',async()=>{
+ await a.waitFor("[...document.querySelectorAll('.sg-member')].some(row=>row.textContent.includes('بهار')&&row.querySelector('small'))");
+ const teardown=await b.run(`(()=>{
+  const sent=[],original=WebSocket.prototype.send;
+  WebSocket.prototype.send=function(payload){sent.push(JSON.parse(payload));return original.call(this,payload)};
+  try{
+   resortMap.lost();
+   return {sent,pressed:document.querySelector('[data-sg=share]').getAttribute('aria-pressed')};
+  }finally{WebSocket.prototype.send=original}
+ })()`);
+ assert.equal(teardown.pressed,'false');
+ assert.ok(teardown.sent.some(message=>message.op==='pause'),'teardown must send pause synchronously, before the next UI tick');
+ await a.waitFor("[...document.querySelectorAll('.sg-member')].some(row=>row.textContent.includes('بهار')&&!row.querySelector('small')&&row.textContent.includes('متوقف'))");
+});
 await a.run("document.querySelector('.sg-member:last-child button:last-child').click()");
 await group[4].waitFor("document.querySelector('.sg-active').hidden");
 await a.run("window.confirm=()=>true");await a.act('end');

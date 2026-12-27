@@ -6,7 +6,7 @@ import {backendRoot,repoRoot,runtimeRoot,marker,checkRuntime,stageBuild,origin} 
 const sha=b=>createHash('sha256').update(b).digest('hex');
 const meta=JSON.parse(fs.readFileSync(path.join(repoRoot,'version.json'),'utf8'));
 const base=fs.readFileSync(path.join(repoRoot,'index.html'));
-if(meta.build!=='20261226.8'||sha(base)!==meta.htmlSha256)throw Error('Expected validated .8 root shell; refusing to stage another release.');
+if(meta.build!=='20261227.1'||sha(base)!==meta.htmlSha256)throw Error('Expected validated 20261227.1 root shell; refusing to stage another release.');
 const html=base.toString('utf8');
 if((html.match(/https:\/\/localhost:4199/g)||[]).length!==1||(html.match(/wss:\/\/localhost:4199\/group/g)||[]).length!==1)throw Error('Unexpected root gate');
 // Never accept an unrelated existing directory.

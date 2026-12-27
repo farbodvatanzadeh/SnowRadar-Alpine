@@ -5,7 +5,7 @@ import {createRequire} from 'node:module';
 import {X509Certificate,createHash} from 'node:crypto';
 export const backendRoot=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 export const repoRoot=path.resolve(backendRoot,'../..');
-export const origin='https://localhost:4202',stageBuild='20261226.10';
+export const origin='https://localhost:4202',stageBuild='20261227.2';
 export const runtimeRoot=path.resolve(process.env.SNOWRADAR_BACKEND_RUNTIME||path.join(repoRoot,'../SnowRadar-Cloudflare-Integrated-Runtime'));
 const inside=(root,target)=>{const rel=path.relative(root,target);return rel===''||(!rel.startsWith('..'+path.sep)&&rel!=='..'&&!path.isAbsolute(rel))};
 export function externalPath(p,description){

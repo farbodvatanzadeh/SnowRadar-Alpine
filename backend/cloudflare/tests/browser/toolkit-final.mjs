@@ -70,7 +70,7 @@ const seed='localStorage.setItem("snowradar-apple-appearance","dark");localStora
  const read=selector=>run('document.querySelector('+JSON.stringify(selector)+')?.innerText');
  const dir=output,file=path.join(profile,'view.html');
 const runBuild=async(name,w,h)=>{
- fs.writeFileSync(file,name==='before'?execFileSync('git',['show','HEAD:index.html']):fs.readFileSync('index.html'));
+ fs.writeFileSync(file,name==='before'?execFileSync('git',['show','HEAD:index.html'],{maxBuffer:16*1024*1024}):fs.readFileSync('index.html'));
  await call('Emulation.setDeviceMetricsOverride',{width:w,height:h,mobile:w<750,deviceScaleFactor:1});
  await call('Page.navigate',{url:pathToFileURL(file).href+'?v='+name});
  await wait(1800);

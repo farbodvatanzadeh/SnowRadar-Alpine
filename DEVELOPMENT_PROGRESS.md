@@ -470,3 +470,80 @@ No commit, push, merge, deployment, account or billing action.
   GET confirms build .5, group disabled. Physical mobile, actual Iran service
   eligibility/connectivity and hosted privacy/cost remain unverified; approval
   required before any release action.
+
+
+## 2026-12-27 — GPS privacy teardown fix (local integration)
+
+Created local branch fix/gps-privacy-teardown from latest main
+fe26ece8a0b7cc588af6d991f5024d606798703c. The previous
+feature/live-ski-group branch and its work remain intact. Copied the five
+byte-validated files from the isolated gps-privacy-stage review into this
+checkout; no commit, push, merge, or deployment.
+
+- Atlas teardown now calls group.pause() before stopping GPS. The browser
+  regression uses synthetic coordinates and verifies a synchronous pause
+  message plus the peer receiving share:false and fix:null before the next
+  one-second UI tick.
+- Rebuilt the embedded local shell. Root version remains 20261226.8 for this
+  review, with HTML SHA-256
+  134471e83634ebe89698ef9afedad3dae82109a5fa4ff5635df150f5114fa974;
+  version.json and sw.js match its exact bytes. The external localhost:4202
+  preview generated build 20261226.10 with HTML SHA-256
+  36aa670361ea2c33d06c7e1b85daa689bf0bf428e9dad367471ef472fbbd1d69.
+  Assign a fresh build identifier and regenerate release metadata before any
+  future production deployment; the reused .8 marker is local-review-only.
+- 127/127 core tests, 17/17 backend tests, and the five-context synthetic GPS
+  browser suite including the new teardown subtest passed. The first backend
+  transport run encountered a local Wrangler SQLite path error in a long
+  external runtime path; a shorter isolated runtime passed all tests.
+- The embedded HTML differs from main only at the teardown call; forecast
+  engine, dashboard, and Intelligence sources are unchanged. The production
+  origin guard is unchanged and the Pages workflow still stages only shell
+  assets. Live Ski Group remains disabled on the public origin.
+
+
+## 2026-12-27 - GPS teardown release candidate 20261227.1
+
+Release validation: PASS (local candidate; owner approval required to publish).
+Initial checkout was clean on fix/gps-privacy-teardown at local commit
+8fb649cd80061f5e1bc4486813483a41389e767b (GPS privacy teardown). Base main
+fe26ece8a0b7cc588af6d991f5024d606798703c was confirmed against remote refs.
+No 20261227.1 or 20261227.2 use was found in the inspected repository history,
+refs/tags or local build folders; live Pages metadata remained 20261226.8.
+
+- Prepared SnowRadar 2.0 candidate 20261227.1 with the existing release tool.
+  HTML SHA-256: f3d892231218b64b862e474814527df4a9040632e12e92e410c432b3e2c85afd.
+  index.html build label, version.json, sw.js BUILD/HTML_HASH, cache namespace
+  and update.html recovery target match. HTML is identical to committed GPS
+  fix except the build identifiers. publishedAt records preparation, not a
+  deployment. Production cache: snowradar-shell-v1:%2FSnowRadar-Alpine%2F:20261227.1.
+- Updated pinned adapter setup/test identifiers for this candidate; reserved
+  20261227.2 for a separate LOCAL-ONLY Cloudflare-compatible runtime at
+  E:/FARBOD BACK UP/snow radar/SR-27; HTTPS/WSS localhost:4202 only.
+  Local-stage HTML SHA-256: 565db650d7d6efd6677aacbffa83afb338229d3f484e0a23bc88df6fed67f943.
+  Copied existing pinned dependencies; no account, login, remote mode or
+  billing. Original runtime/validation evidence preserved.
+- 127/127 core and 17/17 backend tests passed (0 failures/skips). Root hash,
+  fail-closed public origin guard, nine-file Pages allowlist, invitation,
+  five-person consent, real 30s unauthenticated/60s stale-fix alarm, room
+  isolation, authorization and cache integrity verified.
+- Browser suites: 2/2 five-context Chrome tests including synchronous GPS
+  revocation, 1/1 full Chrome toolkit forecast/offline/GPS, and 1/1 Edge
+  service-worker/cache smoke passed. Toolkit initially hit Node's 1 MiB
+  git-show output limit; raised only its test harness maxBuffer to 16 MiB
+  and reran successfully. Forecast fixture digest before/after identical:
+  9068bae83b910a5ba8fae45bc0294800c712ac4fe2ec76c8680382371ed6b854.
+  Three resort offline snapshots, simulated GPS, 7 ordinary requests on
+  reconnect, no browser errors in the completed harnesses.
+- Additional Worker reload regression passed: old socket closed, resume
+  token/invitation rejected, no position restored; external Worker restored
+  byte-for-byte, preview responding, then stopped (port 4202 closed).
+- Forecast, Intelligence, UI source including committed GPS fix, Worker
+  protocol/source and GitHub workflow unchanged relative to HEAD. No
+  certificates, secrets, location data, logs, database or dependencies added
+  to Git. Browser test evidence is external, under SR-27/evidence.
+- Production is not changed: Live Ski Group disabled on public origin.
+  No commit, push, merge, or deployment during this release-preparation step.
+  The candidate metadata, version pins, test harness and this report remain
+  uncommitted for review. Actual Iranian HTTPS/WSS, eligibility, mobile
+  testing and hosted operation remain unverified; NO-GO for activating group.
